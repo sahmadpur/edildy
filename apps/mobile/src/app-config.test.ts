@@ -3,6 +3,7 @@ import pkg from '../package.json';
 import eas from '../eas.json';
 import { googleServicesFile, withGoogleServices } from '../app.config';
 import { adoptSceneLifecycle, withSceneManifest } from '../plugins/with-scene-lifecycle';
+import { dropDeprecatedBarColors, freeOrientation } from '../plugins/with-android-play-requirements';
 
 type Plugin = string | [string, Record<string, unknown>];
 const plugins = appJson.expo.plugins as Plugin[];
@@ -125,5 +126,55 @@ describe('iOS scene life cycle (required by iOS 27)', () => {
     expect(() => adoptSceneLifecycle('class AppDelegate: RCTAppDelegate {}')).toThrow(/unexpected shape/);
     const startsElsewhere = templateAppDelegate.replace('#if os(iOS) || os(tvOS)\n    window = UIWindow(frame: UIScreen.main.bounds)\n', '');
     expect(() => adoptSceneLifecycle(startsElsewhere)).toThrow(/unexpected shape/);
+  });
+});
+
+describe('Google Play requirements for Android', () => {
+  it('shrinks and obfuscates release builds with R8', () => {
+    expect(options('expo-build-properties')).toEqual({
+      android: { enableMinifyInReleaseBuilds: true, enableShrinkResourcesInReleaseBuilds: true },
+    });
+  });
+
+  it("keeps iOS portrait but frees Android's main activity and ML Kit's scanner screen to rotate", () => {
+    expect(appJson.expo.orientation).toBe('portrait');
+    expect(plugins).toContain('./plugins/with-android-play-requirements.js');
+    const scanner = 'com.google.mlkit.vision.codescanner.internal.GmsBarcodeScanningDelegateActivity';
+    const manifest = {
+      manifest: {
+        $: { 'xmlns:android': 'http://schemas.android.com/apk/res/android' },
+        application: [
+          {
+            activity: [
+              { $: { 'android:name': '.MainActivity', 'android:screenOrientation': 'portrait', 'android:exported': 'true' } },
+              { $: { 'android:name': 'other.Activity', 'android:screenOrientation': 'portrait' } },
+            ],
+          },
+        ],
+      },
+    };
+    const freed = freeOrientation(manifest);
+    expect(freed.manifest.$['xmlns:tools']).toBe('http://schemas.android.com/tools');
+    expect(freed.manifest.application[0].activity.map((a: { $: Record<string, string> }) => a.$)).toEqual([
+      { 'android:name': '.MainActivity', 'android:exported': 'true' },
+      { 'android:name': 'other.Activity', 'android:screenOrientation': 'portrait' },
+      { 'android:name': scanner, 'tools:remove': 'android:screenOrientation' },
+    ]);
+    expect(freeOrientation(freed).manifest.application[0].activity).toHaveLength(3);
+  });
+
+  it('drops the status and navigation bar colours that Android 15 deprecates from the theme', () => {
+    const item = (name: string, _: string) => ({ $: { name }, _ });
+    const styles = {
+      resources: {
+        style: [
+          {
+            $: { name: 'AppTheme' },
+            item: [item('colorPrimary', '@color/colorPrimary'), item('android:statusBarColor', 'transparent'), item('android:navigationBarColor', 'transparent')],
+          },
+        ],
+      },
+    };
+    expect(dropDeprecatedBarColors(styles).resources.style[0].item).toEqual([item('colorPrimary', '@color/colorPrimary')]);
   });
 });

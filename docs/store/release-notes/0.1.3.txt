@@ -1,0 +1,18 @@
+<az-AZ>
+• Planşet və qatlanan telefonlarda tam ekran dəstəyi; tətbiq indi cihazla birlikdə dönür
+• Tətbiq daha yığcam və optimallaşdırılmışdır
+• Android 15 və 16 üçün ekran təkmilləşdirmələri
+• Kiçik düzəlişlər və sabitlik yaxşılaşdırmaları
+</az-AZ>
+<en-US>
+• Full-screen support on tablets and foldables; the app now rotates with your device
+• Smaller, better-optimised app
+• Display improvements for Android 15 and 16
+• Minor fixes and stability improvements
+</en-US>
+<ru-RU>
+• Полноэкранная поддержка планшетов и складных телефонов; приложение теперь поворачивается вместе с устройством
+• Приложение стало компактнее и лучше оптимизировано
+• Улучшения отображения для Android 15 и 16
+• Небольшие исправления и повышение стабильности
+</ru-RU>
