@@ -2,7 +2,7 @@
   "expo": {
     "name": "Edildy",
     "slug": "taskop",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -127,7 +127,17 @@
         }
       ],
       "./plugins/with-scene-lifecycle.js",
-      "expo-localization"
+      "./plugins/with-android-play-requirements.js",
+      "expo-localization",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
