@@ -1,0 +1,63 @@
+---
+import { Picture } from 'astro:assets';
+import { type Language, strings } from '../../lib/site';
+import { type ScreenId, screen } from '../../lib/screens';
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const t = strings(lang).how;
+const steps: { label: string; body: string; alt: string; id: ScreenId }[] = [
+  { label: t.tab1, body: t.body1, alt: t.alt1, id: '03' },
+  { label: t.tab2, body: t.body2, alt: t.alt2, id: '02' },
+  { label: t.tab3, body: t.body3, alt: t.alt3, id: '05' },
+  { label: t.tab4, body: t.body4, alt: t.alt4, id: '06' },
+];
+---
+
+<!-- tabs-tour: four steps of the web panel, one screen at a time in a frame that stays still (click only) -->
+<section class="section" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="grid tour fill">
+      <div class="span-5 tour__text">
+        <div class="section-head">
+          <h2 id="how-h">{t.title} <span class="muted">{t.titleMuted}</span></h2>
+        </div>
+        <div class="tabs tour__tabs" role="tablist" aria-label={t.tabsLabel}>
+          {
+            steps.map((s, i) => (
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id={`how-tab-${i + 1}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                aria-controls={`how-panel-${i + 1} how-screen-${i + 1}`}
+              >
+                {s.label}
+              </button>
+            ))
+          }
+        </div>
+        {
+          steps.map((s, i) => (
+            <div class="tour__panel" role="tabpanel" id={`how-panel-${i + 1}`} aria-labelledby={`how-tab-${i + 1}`} hidden={i !== 0}>
+              <p>{s.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="frame frame--split frame--fill span-6 start-7 tour__frame">
+        <div class="stage stage--fade-br">
+          {
+            steps.map((s, i) => (
+              <div class="at-corner to-edge shot" id={`how-screen-${i + 1}`} hidden={i !== 0}>
+                <Picture src={screen(lang, s.id)} widths={[1100, 2200]} sizes="1100px" formats={['avif', 'webp']} alt={s.alt} loading="lazy" />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

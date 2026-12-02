@@ -1,0 +1,411 @@
+/* Page CSS for the home page: only what sits inside a visual (the product screenshots, the phones, the store
+   links, the language switch) and the kit lacks. Tokens, grid, sections, buttons and cards: public/assets. */
+
+/* The product screenshots: the app's own window, one radius and a 1px line, never squeezed. */
+.hero-shot picture,
+.shot picture,
+.phone__shot picture,
+.menu-phone picture {
+  display: block;
+}
+.hero-shot img,
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgb(22 34 53 / 0.12);
+  box-shadow:
+    0 1px 2px rgb(2 27 43 / 0.06),
+    0 16px 40px -16px rgb(2 27 43 / 0.28);
+}
+
+/* Hero: the Göstəricilər screen rising out of the lit frame; its top rows (period cards) stand above the fade. */
+.hero--centred .hero__window > .hero-shot {
+  width: min(1040px, calc(100% - 2 * var(--s-7)));
+  top: var(--s-7);
+}
+@media (max-width: 639px) {
+  .hero--centred .hero__window > .hero-shot {
+    width: 760px;
+    left: var(--s-4);
+    top: var(--s-4);
+    transform: none;
+  }
+}
+
+/* Tabs tour and reports: the screen at a readable size, cut by the frame's right and bottom. */
+.stage > .shot {
+  width: 1100px;
+  --ax: 48px;
+  --ay: 48px;
+}
+.stage > .shot[hidden] {
+  display: none;
+}
+@media (max-width: 1279px) {
+  .stage > .shot {
+    width: 960px;
+    --ax: 32px;
+    --ay: 32px;
+  }
+}
+@media (max-width: 639px) {
+  .stage > .shot {
+    width: 720px;
+    right: auto;
+  }
+}
+.tour__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+.tour__panel p {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  max-width: 40ch;
+}
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s-3);
+}
+.facts li {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+/* Mobile band: the store links under the words; three phone screens rising out of one frame. */
+.downloads {
+  display: grid;
+  gap: var(--s-3);
+}
+.card.download {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  color: var(--ink);
+  text-decoration: none;
+}
+.download__ic {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.download__text {
+  display: grid;
+  gap: var(--s-1);
+  font-weight: 500;
+}
+.download__text small {
+  font-size: var(--t-small);
+  font-weight: 400;
+  color: var(--muted);
+}
+.phones.frame {
+  background: var(--surface);
+  border-color: color-mix(in oklab, var(--ink) 14%, transparent);
+}
+.phones .stage > .phones__row {
+  --w: 564px;
+  width: 564px;
+  top: var(--s-7);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+.phones__row picture {
+  display: block;
+}
+.phones__row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  border: 6px solid #0b1520;
+}
+@media (max-width: 1279px) {
+  .phones .stage > .phones__row {
+    --w: 400px;
+    width: 400px;
+    gap: var(--s-4);
+  }
+}
+@media (max-width: 639px) {
+  .phones .stage > .phones__row {
+    left: 0;
+    right: 0;
+    top: var(--s-4);
+    width: auto;
+    padding-inline: calc(50% - 150px);
+    gap: var(--s-4);
+  }
+  .phones__row img {
+    border-radius: 16px;
+    border-width: 4px;
+  }
+}
+
+/* Nav: the language switch before Log in; the menu card's phone. */
+.lang-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.lang-switch a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+.lang-switch a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.lang-switch a:hover:not([aria-current='page']) {
+  color: var(--ink);
+}
+.menu-phone {
+  position: relative;
+  overflow: hidden;
+  background: var(--ground-bg);
+}
+.menu-phone picture {
+  position: absolute;
+  left: 50%;
+  top: var(--s-4);
+  width: 120px;
+  transform: translateX(-50%);
+}
+.menu-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 3px solid #0b1520;
+}
+
+/* Hero: the lead reads in ink. */
+.hero--centred .hero__lead {
+  color: var(--ink);
+}
+
+/* below 1024 the language switch lives in the menu sheet and the footer, not the bar */
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .lang-switch {
+    display: none;
+  }
+  .nav.is-open .lang-switch {
+    justify-self: center;
+    order: 3;
+  }
+}
+
+/* the narrowest phones (320) stack the tour into two screens */
+@media (max-width: 359px) {
+  #how,
+  #mobile {
+    --hm: 2;
+  }
+}
+
+/* FAQ: two lists (the phone's two screens, g2m) read as one list beside the heading on a tablet and desktop */
+@media (min-width: 640px) {
+  #faq > .wrap {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    align-content: start;
+  }
+  #faq > .wrap > .grid {
+    display: contents;
+  }
+  #faq .faq-head {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+  #faq .faq {
+    grid-column: 7 / span 6;
+  }
+  #faq .faq-rest > .faq > .faq__item:first-child {
+    padding-top: var(--s-5);
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #faq .faq-head {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-bottom: var(--s-6);
+  }
+  #faq .faq {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Russian runs wider: the centred h1 gets a little more measure so a longer title still sets in two lines */
+html[lang='ru'] .hero--centred h1 {
+  max-width: 19ch;
+}
+
+/* Proof: the statement beside the phone's "report a problem" screen, rising out of its frame */
+#proof .proof__text {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+#proof .mo-wh__text {
+  font-size: clamp(30px, 1.2rem + 1.6vw, 40px);
+  line-height: 1.18;
+}
+.proof__frame.frame {
+  background: var(--surface);
+}
+.proof__frame .stage > .proof__phone {
+  --w: 300px;
+  width: 300px;
+  top: var(--s-7);
+}
+.proof__phone picture {
+  display: block;
+}
+.proof__phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 32px;
+  border: 7px solid #0b1520;
+}
+@media (max-width: 1023px) {
+  .proof__frame .stage > .proof__phone {
+    --w: 240px;
+    width: 240px;
+  }
+}
+@media (max-width: 639px) {
+  .proof__frame .stage > .proof__phone {
+    left: calc(50% - 90px);
+    right: auto;
+    width: 180px;
+    top: var(--s-4);
+  }
+  .proof__phone img {
+    border-radius: 20px;
+    border-width: 5px;
+  }
+}
+
+/* The closing button at its own width (the owner's ask), full width only on a phone */
+@media (min-width: 640px) {
+  .closing__cta.close--type > .btn {
+    width: auto;
+    align-self: flex-start;
+    justify-self: start;
+  }
+}
+
+/* Privacy policy and terms: a reading page on the home page's system (tokens, type, links) */
+.legal {
+  padding-block: calc(var(--nav) + var(--s-8)) var(--s-9);
+}
+.legal__head {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 62ch;
+  margin-bottom: var(--s-8);
+}
+.legal__head h1 {
+  font-size: clamp(36px, 1.5rem + 2.4vw, 56px);
+}
+.legal__updated {
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+.legal__body {
+  align-items: start;
+}
+.legal__toc {
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.legal__toc h2 {
+  font: 500 var(--t-label) / 1.4 var(--font-text);
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-bottom: var(--s-3);
+}
+.legal__toc ol {
+  margin: 0;
+  padding-left: var(--s-5);
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-small);
+}
+.legal__toc a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.legal__toc a:hover {
+  color: var(--action);
+  text-decoration: underline;
+}
+.legal__text {
+  display: grid;
+  gap: var(--s-7);
+  max-width: 68ch;
+}
+.legal__text section {
+  display: grid;
+  gap: var(--s-3);
+  scroll-margin-top: calc(var(--nav) + var(--s-5));
+}
+.legal__text h2 {
+  font-size: var(--t-h3);
+  line-height: 1.25;
+}
+.legal__text p,
+.legal__text li {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.legal__text ul {
+  margin: 0;
+  padding-left: var(--s-5);
+  display: grid;
+  gap: var(--s-2);
+}
+.legal__text a {
+  color: var(--action);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1023px) {
+  .legal__toc,
+  .legal__text {
+    grid-column: 1 / -1;
+  }
+  .legal__text {
+    margin-top: var(--s-7);
+  }
+}
+.legal__text ul {
+  list-style: disc;
+}
+.legal__toc ol {
+  list-style: decimal;
+}
+.legal__text li::marker,
+.legal__toc li::marker {
+  color: var(--muted);
+}

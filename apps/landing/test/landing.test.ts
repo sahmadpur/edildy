@@ -15,7 +15,7 @@ describe('landing page', () => {
     const html = await render('az');
     expect(html).toContain('<html lang="az"');
     expect(html).toContain(`<title>${az.landing.meta.title}</title>`);
-    for (const id of ['features', 'how', 'mobile', 'faq']) expect(html).toContain(`id="${id}"`);
+    for (const id of ['how', 'proof', 'reports', 'faq', 'mobile']) expect(html).toContain(`id="${id}"`);
     expect(html).toContain(az.landing.hero.title);
     expect(html).toContain(az.landing.faq.q1.q);
   });
@@ -38,13 +38,19 @@ describe('landing page', () => {
     expect(english).toMatch(/href="\/en\/" hreflang="en"[^>]*aria-current="page"/);
   });
 
-  it('points Login and Sign up at the platform URL from the environment', async () => {
+  it('points Log in at the platform URL from the environment and the main action at Edildy by email', async () => {
     const html = await render('az');
     expect(html).toContain('href="https://platform.example.test/login" data-testid="login"');
-    expect(html).toContain('href="https://platform.example.test/login" data-testid="hero-login"');
-    // No self-registration: the second hero button writes to Edildy.
+    // No self-registration: the main action writes to Edildy.
     expect(html).toContain('href="mailto:hello@edildy.com" data-testid="hero-contact"');
     expect(html).not.toContain('/signup');
+  });
+
+  it('links both app downloads: the App Store listing and the Android APK redirect', async () => {
+    const html = await render('en');
+    expect(html).toContain('href="https://apps.apple.com/app/id6820003053" data-testid="download-ios"');
+    expect(html).toContain('href="/download/android" data-testid="download-android"');
+    expect(html).toContain(en.landing.mobile.androidMeta);
   });
 
 });

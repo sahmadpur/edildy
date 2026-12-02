@@ -1,0 +1,45 @@
+---
+import { Picture } from 'astro:assets';
+import { type Language, strings } from '../../lib/site';
+import { screen } from '../../lib/screens';
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const t = strings(lang).hero;
+const contact = `mailto:${strings(lang).footer.email}`;
+---
+
+<!-- hero centred: the h1, the lead, two buttons, then the web panel's
+     Göstəricilər screen rising out of a lit frame that fades at the hero's foot -->
+<section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="hero__c">
+        <h1 id="hero-h">{t.title}</h1>
+        <p class="hero__lead">{t.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={contact} data-testid="hero-contact"
+            >{t.primary}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"
+              ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg
+            ></a
+          >
+          <a class="btn btn--secondary" href="#mobile" data-testid="hero-download">{t.download}</a>
+        </div>
+      </div>
+      <div class="hero__window">
+        <div class="ly-piece hero-shot">
+          <Picture
+            src={screen(lang, '01')}
+            widths={[640, 960, 1280, 1760]}
+            sizes="(max-width: 639px) 760px, min(1040px, calc(100vw - 208px))"
+            formats={['avif', 'webp']}
+            alt={t.windowLabel}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

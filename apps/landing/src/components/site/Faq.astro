@@ -1,0 +1,45 @@
+---
+import { type Language, strings } from '../../lib/site';
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const t = strings(lang).faq;
+const first = [t.q1];
+const rest = [t.q2, t.q3, t.q4, t.q5];
+---
+
+<!-- faq: the page's split, every answer open -->
+<section class="section g2m" id="faq" aria-labelledby="faq-h" >
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5 stack-4 faq-head">
+        <h2 id="faq-h">{t.title}</h2>
+        <p class="t-lead">{t.lead}</p>
+        <p><a class="link" href={`mailto:${strings(lang).footer.email}`}>{t.email}</a></p>
+      </div>
+      <div class="faq span-6 start-7">
+        {
+          first.map((item) => (
+            <div class="faq__item">
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="grid faq-rest">
+      <div class="faq span-6 start-7">
+        {
+          rest.map((item) => (
+            <div class="faq__item">
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

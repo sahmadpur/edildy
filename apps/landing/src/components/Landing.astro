@@ -1,27 +1,35 @@
 ---
 import type { Language } from '../lib/site';
-import Base from '../layouts/Base.astro';
-import Faq from './Faq.astro';
-import Features from './Features.astro';
-import Footer from './Footer.astro';
-import Header from './Header.astro';
-import Hero from './Hero.astro';
-import HowItWorks from './HowItWorks.astro';
-import MobileApp from './MobileApp.astro';
+import Kit from '../layouts/Kit.astro';
+import Closing from './site/Closing.astro';
+import Faq from './site/Faq.astro';
+import Hero from './site/Hero.astro';
+import How from './site/How.astro';
+import Mobile from './site/Mobile.astro';
+import Nav from './site/Nav.astro';
+import Reports from './site/Reports.astro';
+import Statement from './site/Statement.astro';
+import '../styles/landing.css';
 interface Props {
   lang: Language;
 }
 const { lang } = Astro.props;
 ---
 
-<Base lang={lang}>
-  <Header lang={lang} />
-  <main id="main">
+<Kit lang={lang}>
+  <!-- type: software (site-kind software)
+       deal: hero centred, nav nav-mega, close close-type, footer footer-statement, rhythm dark-band, buttons arrow,
+       mark: the client's own logo (@edildy/brand); palette: Edildy's own colours via start.mjs brand; type: IBM Plex Sans
+       (the product's face; Chivo, the dealt pairing, has no Cyrillic for /ru/); ground: sky
+       moments: word-highlight in #proof -->
+  <Nav lang={lang} />
+  <main id="top">
     <Hero lang={lang} />
-    <Features lang={lang} />
-    <HowItWorks lang={lang} />
-    <MobileApp lang={lang} />
+    <How lang={lang} />
+    <Statement lang={lang} />
+    <Reports lang={lang} />
     <Faq lang={lang} />
+    <Mobile lang={lang} />
   </main>
-  <Footer lang={lang} />
-</Base>
+  <Closing lang={lang} />
+</Kit>

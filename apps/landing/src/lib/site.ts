@@ -21,3 +21,8 @@ export const siteUrl = 'https://edildy.com';
 export const absolute = (path: string): string => `${siteUrl}${path}`;
 
 export const fill = (template: string, vars: Record<string, string | number>): string => interpolate(template, vars);
+
+/** The App Store listing (ASC app id 6820003053). */
+export const appStoreUrl = 'https://apps.apple.com/app/id6820003053';
+/** The Android APK: the landing's Caddy redirects this to the current release's file (apps/landing/Caddyfile). */
+export const androidApkPath = '/download/android';
