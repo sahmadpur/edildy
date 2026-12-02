@@ -1,0 +1,32 @@
+---
+import { Picture } from 'astro:assets';
+import { type Language, strings } from '../../lib/site';
+import { screen } from '../../lib/screens';
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const t = strings(lang).statement;
+const alt = strings(lang).mobile.alt4;
+---
+
+<!-- word-highlight (the page's one moment): the statement turns from half ink to ink word by word as it crosses
+     the middle of the screen, one strong word in the accent; beside it the phone's "report a problem" screen,
+     the proof it describes (photo and video from the camera, the place) -->
+<section class="section statement" id="proof" data-moment="word-highlight" aria-labelledby="proof-label">
+  <div class="wrap">
+    <div class="grid fill">
+      <div class="span-5 proof__text">
+        <p class="t-label" id="proof-label">{t.label}</p>
+        <p class="mo-wh__text">{t.before} <strong>{t.strong}</strong> {t.after}</p>
+      </div>
+      <div class="frame frame--fill span-6 start-7 proof__frame">
+        <div class="stage stage--fade-b">
+          <div class="at-rise proof__phone">
+            <Picture src={screen(lang, '10')} widths={[320, 640]} sizes="(max-width: 639px) 60vw, 300px" formats={['avif', 'webp']} alt={alt} loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

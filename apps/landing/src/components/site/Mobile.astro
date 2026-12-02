@@ -1,0 +1,48 @@
+---
+import { Picture } from 'astro:assets';
+import { androidApkPath, appStoreUrl, type Language, strings } from '../../lib/site';
+import { type ScreenId, screen } from '../../lib/screens';
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const t = strings(lang).mobile;
+const phones: { id: ScreenId; alt: string }[] = [
+  { id: '07', alt: t.alt1 },
+  { id: '08', alt: t.alt2 },
+];
+---
+
+<!-- the dark band: the mobile app and its two downloads (App Store, the Android APK) beside two of its screens,
+     rising out of one frame -->
+<section class="section ground-inverse" id="mobile" aria-labelledby="mobile-h">
+  <div class="wrap">
+    <div class="grid fill">
+      <div class="span-5 split-col">
+        <h2 id="mobile-h">{t.title}</h2>
+        <p class="t-lead">{t.lead}</p>
+        <div class="downloads">
+          <a class="card download" href={appStoreUrl} data-testid="download-ios">
+            <img class="ic ic-ink download__ic" src="/assets/icons/apple.svg" alt="" width="20" height="24" />
+            <span class="download__text"><span>{t.appStore}</span><small>{t.appStoreMeta}</small></span>
+          </a>
+          <a class="card download" href={androidApkPath} data-testid="download-android">
+            <img class="ic download__ic" src="/assets/icons/android-icon.svg" alt="" width="24" height="14" />
+            <span class="download__text"><span>{t.android}</span><small>{t.androidMeta}</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="frame frame--fill span-6 start-7 phones">
+        <div class="stage stage--fade-b">
+          <div class="at-rise phones__row">
+            {
+              phones.map((p) => (
+                <Picture src={screen(lang, p.id)} widths={[300, 600]} sizes="(max-width: 639px) 45vw, 270px" formats={['avif', 'webp']} alt={p.alt} loading="lazy" />
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -11,3 +11,6 @@ playwright-report/
 test-results/
 .expo/
 .astro/
+
+# design-skill scratch (deals, checker shots, Chrome profile)
+.taste-skill/

@@ -1,0 +1,111 @@
+---
+/**
+ * Every page's shell: the design kit in public/assets (system.css and friends, copied from the
+ * taste skill; never edited here) plus Edildy's own colours and IBM Plex Sans. The kit sizes every
+ * `main > section` to whole screens, so the legal pages wrap their text in an <article> instead.
+ */
+import '@fontsource-variable/ibm-plex-sans';
+import { absolute, type Language, LANGUAGES, localePath, strings } from '../lib/site';
+interface Props {
+  lang: Language;
+  /** The page's path without the locale prefix ('' for the home page, 'privacy/' ...). */
+  path?: string;
+  title?: string;
+  description?: string;
+}
+const { lang, path = '', title, description } = Astro.props;
+const t = strings(lang);
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
+const canonical = absolute(localePath(lang, path));
+const ogLocale = { az: 'az_AZ', en: 'en_GB', ru: 'ru_RU' }[lang];
+---
+
+<!doctype html>
+<html lang={lang} data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    {LANGUAGES.map((l) => <link rel="alternate" hreflang={l} href={absolute(localePath(l, path))} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(localePath('az', path))} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Edildy" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute('/og-image.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={absolute('/og-image.png')} />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <!-- Edildy's own colours (@edildy/brand: canvas, ink, Caspian blue; the deep navy for the dark band) through
+         start.mjs brand, and IBM Plex Sans, the face of the product itself. Kept after the links. -->
+    <style is:inline>
+      :root {
+        --p-bg: #f4f7fb; --p-surface: #ffffff; --p-ink: #162235; --p-muted: #5f6a7b;
+        --p-accent: #005e8c; --p-accent-ink: #ffffff; --p-action: #005e8c; --p-action-ink: #ffffff;
+        --p-inv-bg: #021b2b; --p-inv-surface: #0d2a3d; --p-inv-ink: #f4f7fb; --p-inv-muted: #9fb3c2;
+        --p-inv-accent: #f4f7fb; --p-inv-accent-ink: #021b2b; --p-inv-action: #f4f7fb; --p-inv-action-ink: #021b2b;
+        --font-display: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
+        --font-text: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
+        --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --display-weight: 500;
+        --display-tracking: -0.025em;
+        --display-tracking-xl: -0.035em;
+      }
+    </style>
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+    <script is:inline>
+      document.documentElement.classList.add('mo-js');
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+    </script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+    <script is:inline>
+      // A visitor who chose a language earlier lands on the root in it. Only on the root, only once per session, and
+      // never when a language was chosen by URL (a /en/ or /ru/ link). Everything else works without JavaScript.
+      (function () {
+        try {
+          if (location.pathname !== '/' || sessionStorage.getItem('edildy.landing.redirected')) return;
+          var l = localStorage.getItem('edildy.language');
+          if (l === 'en' || l === 'ru') {
+            sessionStorage.setItem('edildy.landing.redirected', '1');
+            location.replace('/' + l + '/' + location.search + location.hash);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script is:inline type="module" src="/assets/system.js"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/layout/layout.js"></script>
+  </body>
+</html>

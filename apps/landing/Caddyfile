@@ -23,6 +23,10 @@
 		-Server
 	}
 
+	# The Android APK is too big for git and the image (145 MB): it is a GitHub Release asset. The site links
+	# /download/android, so a new version changes only this line. 302, so browsers never cache an old version.
+	redir /download/android https://github.com/sahmadpur/edildy/releases/download/android-v0.1.3/edildy-0.1.3.apk 302
+
 	# Each page is a folder with an index.html (trailingSlash: 'always'), so /en → /en/ → /en/index.html.
 	file_server
 }

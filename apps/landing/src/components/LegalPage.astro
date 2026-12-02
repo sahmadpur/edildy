@@ -2,9 +2,10 @@
 import type { Language } from '../lib/site';
 import { fill, localePath, strings } from '../lib/site';
 import { LEGAL, linkEmails } from '../legal';
-import Base from '../layouts/Base.astro';
-import Footer from './Footer.astro';
-import Header from './Header.astro';
+import Kit from '../layouts/Kit.astro';
+import Closing from './site/Closing.astro';
+import Nav from './site/Nav.astro';
+import '../styles/landing.css';
 interface Props {
   lang: Language;
   kind: 'privacy' | 'terms';
@@ -14,101 +15,58 @@ const t = strings(lang);
 const title = kind === 'privacy' ? t.legal.privacyTitle : t.legal.termsTitle;
 const texts = LEGAL[lang];
 const doc = texts[kind];
+const path = `${kind}/`;
 ---
 
-<Base lang={lang} path={`${kind}/`} title={`${title} — Edildy`}>
-  <Header lang={lang} path={`${kind}/`} sections={false} />
-  <main id="main" class="wrap section legal">
-    <header class="head">
-      <h1>{title}</h1>
-      <p class="updated">{fill(t.legal.updated, { date: texts.updatedOn })}</p>
-    </header>
-    {doc.intro.map((p) => <p class="lead">{p}</p>)}
-    <nav class="toc" aria-label={t.legal.contents}>
-      <h2>{t.legal.contents}</h2>
-      <ol>
-        {doc.sections.map((s) => (
-          <li>
-            <a href={`#${s.id}`}>{s.title}</a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-    {doc.sections.map((s, i) => (
-      <section id={s.id} aria-labelledby={`${s.id}-title`}>
-        <h2 id={`${s.id}-title`}>{`${i + 1}. ${s.title}`}</h2>
-        {s.body.map((block) =>
-          typeof block === 'string' ? (
-            <p>{linkEmails(block).map((part) => (part.email ? <a href={`mailto:${part.text}`}>{part.text}</a> : part.text))}</p>
-          ) : (
-            <ul>
-              {block.list.map((item) => (
-                <li>{linkEmails(item).map((part) => (part.email ? <a href={`mailto:${part.text}`}>{part.text}</a> : part.text))}</li>
-              ))}
-            </ul>
-          ),
-        )}
-      </section>
-    ))}
-    <a class="back" href={localePath(lang)}>{t.legal.back}</a>
+<!-- The privacy policy and the terms on the home page's design: the same bar, type, colours and footer. The text
+     sits in an <article>, not in `main > section`s, so the kit does not size it to whole screens. -->
+<Kit lang={lang} path={path} title={`${title}: Edildy`}>
+  <Nav lang={lang} path={path} />
+  <main id="top">
+    <article class="legal" aria-labelledby="legal-title">
+      <div class="wrap">
+        <header class="legal__head">
+          <h1 id="legal-title">{title}</h1>
+          <p class="legal__updated">{fill(t.legal.updated, { date: texts.updatedOn })}</p>
+          {doc.intro.map((p) => <p class="t-lead">{p}</p>)}
+        </header>
+        <div class="grid legal__body">
+          <nav class="legal__toc span-4" aria-label={t.legal.contents}>
+            <h2>{t.legal.contents}</h2>
+            <ol>
+              {
+                doc.sections.map((s) => (
+                  <li>
+                    <a href={`#${s.id}`}>{s.title}</a>
+                  </li>
+                ))
+              }
+            </ol>
+          </nav>
+          <div class="legal__text span-7 start-6">
+            {
+              doc.sections.map((s, i) => (
+                <section id={s.id} aria-labelledby={`${s.id}-title`}>
+                  <h2 id={`${s.id}-title`}>{`${i + 1}. ${s.title}`}</h2>
+                  {s.body.map((block) =>
+                    typeof block === 'string' ? (
+                      <p>{linkEmails(block).map((part) => (part.email ? <a href={`mailto:${part.text}`}>{part.text}</a> : part.text))}</p>
+                    ) : (
+                      <ul>
+                        {block.list.map((item) => (
+                          <li>{linkEmails(item).map((part) => (part.email ? <a href={`mailto:${part.text}`}>{part.text}</a> : part.text))}</li>
+                        ))}
+                      </ul>
+                    ),
+                  )}
+                </section>
+              ))
+            }
+            <p><a class="link" href={localePath(lang)}>{t.legal.back}</a></p>
+          </div>
+        </div>
+      </div>
+    </article>
   </main>
-  <Footer lang={lang} />
-</Base>
-
-<style>
-  .legal {
-    display: grid;
-    gap: 1.25rem;
-    min-height: 50vh;
-    align-content: start;
-    max-width: 46rem;
-  }
-  .head {
-    display: grid;
-    gap: 0.5rem;
-  }
-  .updated {
-    color: var(--tp-ink2);
-    font-size: 0.95rem;
-  }
-  .toc {
-    border-block: 1px solid var(--tp-line);
-    padding-block: 1rem;
-  }
-  .toc h2 {
-    font-size: 1rem;
-    letter-spacing: 0;
-  }
-  .toc ol {
-    margin: 0.5rem 0 0;
-    padding-left: 1.4rem;
-    columns: 2 16rem;
-    column-gap: 2rem;
-  }
-  .toc li {
-    padding-block: 0.15rem;
-    break-inside: avoid;
-  }
-  section {
-    display: grid;
-    gap: 0.75rem;
-    padding-top: 1rem;
-    scroll-margin-top: 5rem;
-  }
-  section h2 {
-    font-size: 1.3rem;
-    letter-spacing: -0.01em;
-  }
-  ul {
-    margin: 0;
-    padding-left: 1.25rem;
-    display: grid;
-    gap: 0.5rem;
-  }
-  section a {
-    overflow-wrap: anywhere;
-  }
-  .back {
-    margin-top: 1rem;
-  }
-</style>
+  <Closing lang={lang} path={path} />
+</Kit>

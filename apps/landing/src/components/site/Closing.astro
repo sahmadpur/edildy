@@ -1,0 +1,73 @@
+---
+import { androidApkPath, appStoreUrl, fill, type Language, localePath, platformUrl, strings } from '../../lib/site';
+import Logo from '../Logo.astro';
+interface Props {
+  lang: Language;
+  /** The page's path without the locale prefix: '' on the home page, 'privacy/' or 'terms/' on the legal pages. */
+  path?: string;
+}
+const { lang, path = '' } = Astro.props;
+/** Section links point at the home page from the legal pages, and stay in-page on the home page itself. */
+const home = path ? localePath(lang) : '';
+const t = strings(lang);
+const year = new Date().getFullYear();
+const contact = `mailto:${t.footer.email}`;
+---
+
+<!-- footer-statement with close-type: the main action once more on the lit ground, then the directory -->
+<footer class="footer closing footer--statement g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">{t.close.title}</h2>
+        <p>{t.close.line}</p>
+      </div>
+      <a class="btn btn--primary" href={contact}
+        >{t.hero.primary}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"
+          ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg
+        ></a
+      >
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href={path ? localePath(lang) : '#top'} aria-label="Edildy"><Logo mark="var(--p-accent)" size={28} /></a>
+          <p class="footer__lede">{t.footer.lede}</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{t.footer.product}</h3>
+          <ul>
+            <li><a href={`${home}#how`}>{t.nav.how}</a></li>
+            <li><a href={`${home}#reports`}>{t.nav.reports}</a></li>
+            <li><a href={`${home}#faq`}>{t.nav.faq}</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{t.footer.downloads}</h3>
+          <ul>
+            <li><a href={appStoreUrl}>App Store</a></li>
+            <li><a href={androidApkPath}>Android APK</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{t.footer.contact}</h3>
+          <ul>
+            <li><a href={contact}>{t.footer.email}</a></li>
+            <li><a href={platformUrl('login')}>{t.nav.login}</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{t.footer.legal}</h3>
+          <ul>
+            <li><a href={localePath(lang, 'privacy/')}>{t.footer.privacy}</a></li>
+            <li><a href={localePath(lang, 'terms/')}>{t.footer.terms}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>{fill(t.footer.copyright, { year })}</span>
+        <span class="muted">{t.footer.trademarks}</span>
+      </div>
+    </div>
+  </div>
+</footer>

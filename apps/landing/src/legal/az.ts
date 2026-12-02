@@ -11,7 +11,7 @@ export default {
         id: 'who',
         title: 'Biz kimik',
         body: [
-          'Edildy yoxlama vərəqələri, yoxlamalar və tapşırıqlar üçün xidmətdir: şirkətlər ondan əməkdaşlarının gördüyü işi təşkil etmək və yoxlamaq üçün istifadə edir. Xidməti fərdi proqramçı Sohrab Ahmadpur idarə edir (bundan sonra "Edildy", "biz").',
+          'Edildy icra vərəqələri, yoxlamalar və tapşırıqlar üçün xidmətdir: şirkətlər ondan əməkdaşlarının gördüyü işi təşkil etmək və yoxlamaq üçün istifadə edir. Xidməti fərdi proqramçı Sohrab Ahmadpur idarə edir (bundan sonra "Edildy", "biz").',
           'Məxfilik və fərdi məlumatlarla bağlı suallar üçün sohrab.ahmadpur@gmail.com ünvanına yazın. Digər məsələlər üçün: hello@edildy.com.',
         ],
       },
@@ -31,7 +31,7 @@ export default {
           {
             list: [
               'Hesab məlumatları: adınız, e-poçt ünvanınız (əməkdaşlar) və ya logininiz (sahə işçiləri), əlavə edilibsə telefon nömrəniz, rolunuz və icazələriniz, təşkilatınız, obyektləriniz və komandalarınız, dil və bildiriş seçimləriniz. Parollar və PIN-lər yalnız birtərəfli hash şəklində saxlanılır, onları heç kim, o cümlədən biz oxuya bilmirik.',
-              'İş məlumatları: iş zamanı qeyd etdikləriniz — yoxlama vərəqəsinə cavablar, şərhlər, tapşırıqlar və növbələr, problem bildirişləri, audit nəticələri və düzəlişlər, həmçinin işin görüldüyü vaxt.',
+              'İş məlumatları: iş zamanı qeyd etdikləriniz — icra vərəqəsinə cavablar, şərhlər, tapşırıqlar və növbələr, problem bildirişləri, audit nəticələri və düzəlişlər, həmçinin işin görüldüyü vaxt.',
               'Foto və videolar: yalnız kamera ilə çəkdiyiniz və ya qalereyadan seçdiyiniz və yoxlama cavabına ya problem bildirişinə sübut kimi əlavə etdiyiniz fayllar. Mikrofon yalnız çəkdiyiniz videonun səsini yazmaq üçün istifadə olunur.',
               'Məkan: dəqiq məkanınız, yalnız problem bildirişi göndərdiyiniz və məkana icazə verdiyiniz zaman. O, həmin bildirişlə birlikdə saxlanılır (enlik, uzunluq, dəqiqlik və vaxt). Tətbiq arxa planda məkanınızı izləmir.',
               'Push bildirişlər: daxil olduğunuz hər cihaz üçün push tokeni; bildirişləri həmin cihaza çatdırmaq üçün istifadə olunur. Hesabdan çıxanda silinir.',
@@ -150,7 +150,7 @@ export default {
         id: 'service',
         title: 'Xidmət',
         body: [
-          'Edildy biznes müştərilər üçün yoxlama vərəqələri, yoxlamalar və tapşırıqlar xidmətidir və onu Sohrab Ahmadpur idarə edir (bundan sonra "Edildy", "biz"). Xidməti hər təşkilatla bağlanan müqavilə əsasında göstəririk. İstifadəçilər xidmətə öz təşkilatları vasitəsilə çıxış əldə edir; açıq qeydiyyat yoxdur.',
+          'Edildy biznes müştərilər üçün icra vərəqələri, yoxlamalar və tapşırıqlar xidmətidir və onu Sohrab Ahmadpur idarə edir (bundan sonra "Edildy", "biz"). Xidməti hər təşkilatla bağlanan müqavilə əsasında göstəririk. İstifadəçilər xidmətə öz təşkilatları vasitəsilə çıxış əldə edir; açıq qeydiyyat yoxdur.',
           'Təşkilatla bağlanan müqavilə bu şərtlərdən fərqli bir şey nəzərdə tutursa, müqavilə tətbiq olunur.',
         ],
       },
