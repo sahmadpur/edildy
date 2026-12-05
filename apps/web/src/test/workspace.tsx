@@ -12,7 +12,7 @@ export function fakeWorkspace(overrides: Partial<ChecklistWorkspace> = {}): Chec
   go: ReturnType<typeof vi.fn>;
 } {
   return {
-    checklists: fns('list', 'get', 'create', 'update', 'version', 'draft', 'startDraft', 'saveDraft', 'discardDraft', 'publish', 'deactivate', 'reactivate', 'saveAsTemplate'),
+    checklists: fns('list', 'get', 'create', 'update', 'version', 'draft', 'startDraft', 'saveDraft', 'discardDraft', 'publish', 'deactivate', 'reactivate', 'remove', 'downloadPdf', 'saveAsTemplate'),
     templates: fns('list', 'get', 'create', 'update', 'saveContent', 'deactivate', 'reactivate'),
     can: { manage: true, publish: true, templates: true },
     base: '',

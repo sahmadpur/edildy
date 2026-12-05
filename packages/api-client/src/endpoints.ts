@@ -257,6 +257,13 @@ export function createChecklistsApi(c: ApiClient, base = '') {
     publish: (id: string, body: PublishInput) => c.request('POST', `${p}/${id}/publish`, { body, schema: checklistVersionSummarySchema }),
     deactivate: (id: string) => c.request('POST', `${p}/${id}/deactivate`, { body: {}, schema: checklistDetailSchema }),
     reactivate: (id: string) => c.request('POST', `${p}/${id}/reactivate`, { body: {}, schema: checklistDetailSchema }),
+    /** "Sil" (owner feedback of 5 Dec 2026, point 11): a soft delete; the history stays. */
+    remove: (id: string) => c.request<void>('DELETE', `${p}/${id}`),
+    /** The published version as a branded PDF (point 4). */
+    downloadPdf: async (id: string, name: string): Promise<ReportFile> => {
+      const file = await c.download(`${p}/${id}/pdf`);
+      return { blob: file.blob, filename: file.filename ?? `${name}.pdf` };
+    },
     saveAsTemplate: (id: string, versionId: string, body: SaveAsTemplateInput) =>
       c.request('POST', `${p}/${id}/versions/${versionId}/save-as-template`, { body, schema: templateSchema }),
   };

@@ -24,7 +24,10 @@ describe('Inspector', () => {
     renderWithProviders(<Harness content={doc(item)} itemId={item.id} />);
     fireEvent.change(screen.getByLabelText('Sualın mətni'), { target: { value: 'Qapı bağlıdır?' } });
     await userEvent.click(screen.getByRole('checkbox', { name: 'Məcburi' }));
-    await userEvent.click(within(screen.getByRole('radiogroup', { name: 'Foto' })).getByRole('radio', { name: 'Məcburi' }));
+    // Photo is two ticks now (point 8.5): ask for it, then make it required.
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Foto' }));
+    expect(findItem(last.content, item.id)!.item.evidence.photo).toBe('optional');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'məcburi' }));
     fireEvent.change(screen.getByLabelText('Çəki (bal)'), { target: { value: '3' } });
     expect(findItem(last.content, item.id)!.item).toMatchObject({ label: 'Qapı bağlıdır?', required: false, weight: 3, evidence: { photo: 'required' } });
   });

@@ -21,7 +21,7 @@ export function ItemList(props: {
         if (rows.length === 0) return null;
         return (
           <section key={s.id} aria-label={s.title} className="grid gap-1">
-            <h3 className="text-muted-foreground text-xs font-semibold uppercase">{s.title}</h3>
+            {s.title.trim() && <h3 className="text-muted-foreground text-xs font-semibold uppercase">{s.title}</h3>}
             <ol className="grid gap-1">
               {rows.map((v) => {
                 const verdict = props.verdicts.get(v.item.id) ?? null;

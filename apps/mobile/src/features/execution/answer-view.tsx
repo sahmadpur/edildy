@@ -62,7 +62,7 @@ export function ReadOnlyAnswers(p: { content: ChecklistContent; answers: Answers
         if (rows.length === 0) return null;
         return (
           <View key={section.id} style={styles.list}>
-            <Text style={styles.section}>{section.title}</Text>
+            {section.title.trim() ? <Text style={styles.section}>{section.title}</Text> : null}
             {rows.map(({ item, depth }) => (
               <View key={item.id} style={{ marginLeft: depth * spacing.md }}>
                 <ReadOnlyItem item={item} answer={p.answers[item.id]} media={p.media} flagged={flagged.has(item.id)} load={p.load} />

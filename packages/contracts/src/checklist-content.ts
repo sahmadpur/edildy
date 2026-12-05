@@ -81,6 +81,11 @@ export interface SingleChoiceItem extends ItemBase {
   type: 'single_choice';
   options: ChoiceOption[];
   rules: Rule[];
+  /**
+   * 'likert': shown as a 1–5 agreement scale (owner feedback of 5 Dec 2026, point 26). Stored as a single choice so that a
+   * phone built before it still shows, answers and scores the question as a plain choice.
+   */
+  display?: 'likert';
 }
 export interface MultiChoiceItem extends ItemBase {
   type: 'multi_choice';
@@ -206,7 +211,7 @@ export const itemSchema: z.ZodType<Item> = z.lazy(() =>
   z.discriminatedUnion('type', [
     z.object({ ...base, type: z.literal('yes_no'), options: z.tuple([z.object({ id, key: z.literal('yes') }), z.object({ id, key: z.literal('no') })]), rules }),
     z.object({ ...base, type: z.literal('confirm_deny'), options: z.tuple([z.object({ id, key: z.literal('confirm') }), z.object({ id, key: z.literal('deny') })]), rules }),
-    z.object({ ...base, type: z.literal('single_choice'), options: choiceOptions, rules }),
+    z.object({ ...base, type: z.literal('single_choice'), options: choiceOptions, rules, display: z.literal('likert').optional() }),
     z.object({ ...base, type: z.literal('multi_choice'), options: choiceOptions, rules }),
     z.object({
       ...base,
@@ -304,6 +309,32 @@ export function newItem(type: ItemType): Item {
     case 'datetime':
       return { ...b, type, mode: 'datetime' };
   }
+}
+
+/** A likert question: a single choice with one option per scale point, in order, labelled in the checklist's language. */
+export const LIKERT_POINTS = 5;
+export function newLikertItem(labels: string[]): SingleChoiceItem {
+  const item = newItem('single_choice') as SingleChoiceItem;
+  return { ...item, display: 'likert', options: labels.slice(0, LIKERT_POINTS).map((label) => ({ id: uid(), label })) };
+}
+
+export const isLikert = (item: Item): item is SingleChoiceItem => item.type === 'single_choice' && item.display === 'likert';
+
+/**
+ * The question numbers the builder, preview and PDF show (owner feedback of 5 Dec 2026, point 8.1): top-level questions
+ * count 1, 2, 3… across all sections, follow-ups as "3.1", "3.1.2" under the question whose rule adds them.
+ */
+export function numberItems(content: ChecklistContent): Map<string, string> {
+  const out = new Map<string, string>();
+  const visit = (items: Item[], prefix: string) => {
+    items.forEach((item, i) => {
+      const n = `${prefix}${i + 1}`;
+      out.set(item.id, n);
+      if (hasRules(item)) visit(item.rules.flatMap((r) => r.then.followUps), `${n}.`);
+    });
+  };
+  visit(content.sections.flatMap((s) => s.items), '');
+  return out;
 }
 
 export const newSection = (title = ''): Section => ({ id: uid(), title, instructions: null, items: [] });

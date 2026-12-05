@@ -6,6 +6,7 @@ import {
   type Item,
   type ItemType,
   newItem,
+  newLikertItem,
   newRule,
   newSection,
   regenerateItemIds,
@@ -41,7 +42,8 @@ export type BuilderAction =
   | { type: 'updateSection'; sectionId: string; patch: Partial<Pick<Section, 'title' | 'instructions'>> }
   | { type: 'removeSection'; sectionId: string }
   | { type: 'moveSection'; sectionId: string; index: number }
-  | { type: 'addItem'; container: ContainerRef; index?: number; itemType: ItemType }
+  /** With `likertLabels`, a single choice shown as a likert scale (owner feedback of 5 Dec 2026, point 26). */
+  | { type: 'addItem'; container: ContainerRef; index?: number; itemType: ItemType; likertLabels?: string[] }
   | { type: 'updateItem'; itemId: string; patch: Partial<Item> }
   | { type: 'removeItem'; itemId: string }
   | { type: 'duplicateItem'; itemId: string }
@@ -131,7 +133,7 @@ export function builderReducer(state: BuilderState, action: BuilderAction): Buil
       const depth = containerDepth(c, action.container);
       if (depth === null || depth > CONTENT_LIMITS.followUpDepth) return state;
       if (countItems(c) >= CONTENT_LIMITS.items) return state;
-      const item = newItem(action.itemType);
+      const item = action.likertLabels ? newLikertItem(action.likertLabels) : newItem(action.itemType);
       const length = containerItems(c, action.container)!.length;
       return commit(state, insertItem(c, action.container, action.index ?? length, item), { selected: { kind: 'item', id: item.id } });
     }

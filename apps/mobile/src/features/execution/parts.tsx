@@ -58,6 +58,39 @@ export function Options(p: { options: readonly { id: string; label: string }[]; 
   );
 }
 
+/**
+ * A likert question (owner feedback of 5 Dec 2026, point 26): five numbered boxes in a row, the end labels under them.
+ * Each box's accessible name is its own label.
+ */
+export function LikertScale(p: { options: readonly { id: string; label: string }[]; selected: string[]; disabled: boolean; onChange: (ids: string[]) => void }) {
+  return (
+    <View style={styles.likert}>
+      <View style={styles.likertRow}>
+        {p.options.map((o, i) => {
+          const on = p.selected.includes(o.id);
+          return (
+            <Pressable
+              key={o.id}
+              accessibilityRole="radio"
+              accessibilityLabel={o.label}
+              accessibilityState={{ selected: on, checked: on, disabled: p.disabled }}
+              disabled={p.disabled}
+              onPress={() => p.onChange([o.id])}
+              style={[styles.likertBox, on ? styles.likertBoxOn : null, p.disabled ? styles.dim : null]}
+            >
+              <Text style={[styles.likertNumber, on ? styles.likertNumberOn : null]}>{i + 1}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={styles.likertEnds}>
+        <Text style={styles.likertEnd}>{p.options[0]?.label}</Text>
+        <Text style={[styles.likertEnd, styles.likertEndRight]}>{p.options.at(-1)?.label}</Text>
+      </View>
+    </View>
+  );
+}
+
 export function Chip(p: { label: string; disabled?: boolean; onPress: () => void }) {
   return (
     <Pressable
@@ -139,6 +172,15 @@ export function EvidenceRow(p: {
 
 const styles = StyleSheet.create({
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  likert: { gap: spacing.xs },
+  likertRow: { flexDirection: 'row', gap: spacing.sm },
+  likertBox: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  likertBoxOn: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+  likertNumber: { fontFamily: font, fontSize: type.md, fontWeight: '600', color: colors.text },
+  likertNumberOn: { color: colors.primary },
+  likertEnds: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
+  likertEnd: { flex: 1, fontFamily: font, fontSize: type.sm, color: colors.muted },
+  likertEndRight: { textAlign: 'right' },
   // Minimal pass: a quiet grey fill unselected, a soft primary fill selected; no borders.
   choice: { minHeight: 48, minWidth: 72, borderRadius: 12, paddingHorizontal: spacing.md, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.fill },
   choiceOn: { backgroundColor: colors.primarySoft },

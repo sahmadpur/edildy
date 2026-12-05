@@ -88,7 +88,7 @@ export function CorrectAnswers({ detail, conflict, onConflict, onDone }: { detai
         if (rows.length === 0) return null;
         return (
           <section key={s.id} aria-label={s.title} className="grid gap-2">
-            <h4 className="font-semibold">{s.title}</h4>
+            {s.title.trim() && <h4 className="font-semibold">{s.title}</h4>}
             <ol className="grid gap-2">
               {rows.map((v) => (
                 <li

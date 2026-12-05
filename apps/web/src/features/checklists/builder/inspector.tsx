@@ -1,4 +1,4 @@
-import { type ChecklistContent, DATETIME_MODES, EVIDENCE_LEVELS, hasRules, type Item } from '@edildy/contracts';
+import { type ChecklistContent, DATETIME_MODES, type EvidenceLevel, hasRules, isLikert, type Item } from '@edildy/contracts';
 import { ArrowDown, ArrowUp, Copy, Trash2, X } from 'lucide-react';
 import { type ReactNode, useId } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,6 @@ import { Input } from '@/components/ui/input';
 import { NumberInput } from './number-input';
 import { Label } from '@/components/ui/label';
 import { FieldLabel } from '@/components/field';
-import { Segmented } from '@/components/segmented';
 import { Textarea } from '@/components/ui/textarea';
 import type { IssueIndex } from './issues';
 import type { BuilderAction } from './reducer';
@@ -101,7 +100,7 @@ function ItemPanel({ item, depth, scoring, issues, dispatch, readOnly }: { item:
     <div className="grid gap-3">
       <div className="flex items-center gap-2">
         <h2 className="font-semibold">{t('checklists.builder.details')}</h2>
-        <Badge variant="secondary">{t(`checklists.itemTypes.${item.type}`)}</Badge>
+        <Badge variant="secondary">{isLikert(item) ? t('checklists.builder.likert') : t(`checklists.itemTypes.${item.type}`)}</Badge>
         {!readOnly && (
           <div className="ml-auto flex gap-1">
             <Button variant="ghost" size="icon" className="size-7" aria-label={t('checklists.builder.duplicate')} onClick={() => dispatch({ type: 'duplicateItem', itemId: item.id })}>
@@ -130,26 +129,6 @@ function ItemPanel({ item, depth, scoring, issues, dispatch, readOnly }: { item:
           <NumberInput id={`${id}-w`} min={0} max={100} disabled={readOnly} value={item.weight} onCommit={(n) => patch({ weight: Math.min(100, Math.max(0, Math.trunc(n))) })} />
         </Field>
       )}
-      {!media && (
-        <div className="grid gap-2">
-          {(['photo', 'video'] as const).map((kind) => (
-            <Segmented
-              key={kind}
-              label={t(`checklists.builder.item.${kind}`)}
-              disabled={readOnly}
-              options={EVIDENCE_LEVELS.map((l) => ({ value: l, label: t(`checklists.builder.evidence.${l}`) }))}
-              value={item.evidence[kind]}
-              onChange={(l) => patch({ evidence: { ...item.evidence, [kind]: l } as Item['evidence'] })}
-            />
-          ))}
-        </div>
-      )}
-      <div className="flex items-center gap-2">
-        <Checkbox id={`${id}-live`} checked={item.evidence.liveOnly} disabled={readOnly} onCheckedChange={(c) => patch({ evidence: { ...item.evidence, liveOnly: c === true } })} />
-        <Label htmlFor={`${id}-live`} className="font-normal">
-          {t('checklists.builder.item.liveOnly')}
-        </Label>
-      </div>
       <TypeFields item={item} patch={patch} readOnly={readOnly} />
       {(issues.byNode.get(item.id) ?? []).map((i) => (
         <p key={`${i.field}:${i.code}`} className="text-destructive text-sm">
@@ -157,6 +136,41 @@ function ItemPanel({ item, depth, scoring, issues, dispatch, readOnly }: { item:
         </p>
       ))}
       {hasRules(item) && <RulesEditor item={item} depth={depth} dispatch={dispatch} readOnly={readOnly} />}
+      {/* Photo and video last, on one row, as ticks (owner feedback of 5 Dec 2026, point 8.5): a tick asks for it, a
+          second tick makes it required. */}
+      <fieldset className="grid gap-2 border-t pt-3">
+        <legend className="sr-only">{t('checklists.builder.item.evidenceTitle')}</legend>
+        {!media && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {(['photo', 'video'] as const).map((kind) => {
+              const level = item.evidence[kind];
+              const set = (l: EvidenceLevel) => patch({ evidence: { ...item.evidence, [kind]: l } as Item['evidence'] });
+              return (
+                <div key={kind} className="flex items-center gap-2">
+                  <Checkbox id={`${id}-${kind}`} checked={level !== 'none'} disabled={readOnly} onCheckedChange={(c) => set(c === true ? 'optional' : 'none')} />
+                  <Label htmlFor={`${id}-${kind}`} className="font-normal">
+                    {t(`checklists.builder.item.${kind}`)}
+                  </Label>
+                  {level !== 'none' && (
+                    <>
+                      <Checkbox id={`${id}-${kind}-req`} checked={level === 'required'} disabled={readOnly} onCheckedChange={(c) => set(c === true ? 'required' : 'optional')} />
+                      <Label htmlFor={`${id}-${kind}-req`} className="text-muted-foreground text-xs font-normal">
+                        {t('checklists.builder.item.evidenceRequired')}
+                      </Label>
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+        <div className="flex items-center gap-2">
+          <Checkbox id={`${id}-live`} checked={item.evidence.liveOnly} disabled={readOnly} onCheckedChange={(c) => patch({ evidence: { ...item.evidence, liveOnly: c === true } })} />
+          <Label htmlFor={`${id}-live`} className="font-normal">
+            {t('checklists.builder.item.liveOnly')}
+          </Label>
+        </div>
+      </fieldset>
     </div>
   );
 }
@@ -179,9 +193,11 @@ function TypeFields({ item, patch, readOnly }: { item: Item; patch: (p: Partial<
         next.splice(i + d, 0, o!);
         setOptions(next);
       };
+      // A likert scale keeps its five points in order; only their wording can change (point 26).
+      const fixed = isLikert(item);
       return (
         <div className="grid gap-2">
-          <span className="text-sm font-medium">{t('checklists.builder.item.options')}</span>
+          <span className="text-sm font-medium">{fixed ? t('checklists.builder.likertPoints') : t('checklists.builder.item.options')}</span>
           {item.options.map((o, i) => (
             <div key={o.id} className="flex items-center gap-1">
               <Input
@@ -191,7 +207,7 @@ function TypeFields({ item, patch, readOnly }: { item: Item; patch: (p: Partial<
                 value={o.label}
                 onChange={(e) => setOptions(item.options.map((x) => (x.id === o.id ? { ...x, label: e.target.value } : x)))}
               />
-              {!readOnly && (
+              {!readOnly && !fixed && (
                 <>
                   <Button variant="ghost" size="icon" className="size-7" aria-label={t('checklists.builder.item.moveUp')} disabled={i === 0} onClick={() => move(i, -1)}>
                     <ArrowUp className="size-3.5" />
@@ -206,7 +222,7 @@ function TypeFields({ item, patch, readOnly }: { item: Item; patch: (p: Partial<
               )}
             </div>
           ))}
-          {!readOnly && item.options.length < 50 && (
+          {!readOnly && !fixed && item.options.length < 50 && (
             <Button variant="outline" size="sm" onClick={() => setOptions([...item.options, { id: crypto.randomUUID(), label: '' }])}>
               {t('checklists.builder.item.addOption')}
             </Button>

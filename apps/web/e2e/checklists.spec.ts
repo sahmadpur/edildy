@@ -34,9 +34,10 @@ test('owner builds a checklist from a template, publishes v1 and v2, and v1 stay
   await page.getByRole('button', { name: 'Şərh', exact: true }).click();
   await page.getByRole('complementary').getByLabel('Sualın mətni').fill('Nə qədər müddət açıq qalıb?');
 
-  // Reorder with "Move to…": move the new item to position 2 of its section.
-  await page.getByRole('button', { name: 'Köçür… — Soyuducu qapısı açıq qalıb?' }).click();
-  await page.getByLabel('Mövqe').selectOption('2');
+  // A question is added after the first card (5 Dec 2026), so it is number 2. Reorder with "Move to…": move it to
+  // position 1 of its section, which makes it number 1 and its follow-up 1.1.
+  await page.getByRole('button', { name: 'Köçür… — 2. Soyuducu qapısı açıq qalıb?' }).click();
+  await page.getByLabel('Mövqe').selectOption('1');
   const v1DraftSaved = waitForDraftSave(page);
   await page.getByRole('dialog').getByRole('button', { name: 'Köçür' }).click();
   // Top-level items of the first section (the template's first item has its own nested follow-up treeitem).
@@ -45,9 +46,9 @@ test('owner builds a checklist from a template, publishes v1 and v2, and v1 stay
     .locator(':scope > [role="treeitem"]')
     .first()
     .locator(':scope > [role="group"] > [role="treeitem"]');
-  await expect(firstSectionItems.nth(1)).toHaveAccessibleName('Soyuducu qapısı açıq qalıb?');
+  await expect(firstSectionItems.nth(0)).toHaveAccessibleName('1. Soyuducu qapısı açıq qalıb?');
   await expect(
-    firstSectionItems.nth(1).getByRole('treeitem', { name: 'Nə qədər müddət açıq qalıb?' }),
+    firstSectionItems.nth(0).getByRole('treeitem', { name: '1.1. Nə qədər müddət açıq qalıb?' }),
   ).toBeVisible();
 
   // Publish v1 once the draft has actually been saved.

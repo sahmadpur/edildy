@@ -33,6 +33,27 @@ const detail = (over: Partial<ChecklistDetail> = {}): ChecklistDetail => ({
 beforeEach(() => vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} }));
 
 describe('ChecklistDetailPage', () => {
+  it('deletes with Sil after confirming, then goes back to the list (point 11, 5 Dec 2026)', async () => {
+    const ws = fakeWorkspace();
+    ws.checklists.get.mockResolvedValue(detail());
+    ws.checklists.remove.mockResolvedValue(undefined);
+    renderInWorkspace(<ChecklistDetailPage checklistId={ID} />, ws);
+    await userEvent.click(await screen.findByRole('button', { name: 'Sil' }));
+    expect(screen.getByText(/«Gündəlik təmizlik» silinsin\?/)).toBeInTheDocument();
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: az.common.confirm }));
+    await waitFor(() => expect(ws.checklists.remove).toHaveBeenCalledWith(ID));
+    expect(ws.go).toHaveBeenCalledWith('/checklists');
+  });
+
+  it('hides Sil and the status actions on a deleted checklist, but still offers the PDF (points 4, 11)', async () => {
+    const ws = fakeWorkspace();
+    ws.checklists.get.mockResolvedValue(detail({ status: 'deactivated', deletedAt: '2026-12-05T10:00:00.000Z' }));
+    renderInWorkspace(<ChecklistDetailPage checklistId={ID} />, ws);
+    expect(await screen.findByRole('button', { name: 'PDF yüklə' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Sil' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Yenidən aktiv et' })).not.toBeInTheDocument();
+  });
+
   it('shows version history with publisher and source', async () => {
     const ws = fakeWorkspace();
     ws.checklists.get.mockResolvedValue(detail());

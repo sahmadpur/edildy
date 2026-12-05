@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blankContent, type ChecklistContent, type Item, newItem, newRule, newSection, validateForPublish } from './index.js';
+import { blankContent, type ChecklistContent, isLikert, type Item, newItem, newLikertItem, newRule, newSection, numberItems, validateForPublish } from './index.js';
 
 function valid(): ChecklistContent {
   const yn = newItem('yes_no');
@@ -27,7 +27,13 @@ describe('validateForPublish', () => {
 
   it('requires sections, items, titles and labels', () => {
     expect(codes({ ...blankContent(), sections: [] })).toEqual(['sections:noSections']);
-    expect(codes(blankContent())).toEqual(['sections.0.title:titleRequired', 'sections:noItems']);
+    expect(codes(blankContent())).toEqual(['sections:noItems']);
+    // One untitled section is "no sections" (point 8.4); with two, each needs a title.
+    const flat = valid();
+    flat.sections[0]!.title = '';
+    expect(codes(flat)).toEqual([]);
+    flat.sections.push({ ...newSection(''), items: [{ ...newItem('text'), label: 'Qeyd' }] });
+    expect(codes(flat)).toEqual(['sections.0.title:titleRequired', 'sections.1.title:titleRequired']);
     const c = valid();
     c.sections[0]!.items[0]!.label = '  ';
     expect(codes(c)).toEqual(['sections.0.items.0.label:labelRequired']);
@@ -97,5 +103,29 @@ describe('validateForPublish', () => {
     const c = valid();
     first(c).rules[0]!.then.followUps[0]!.label = '';
     expect(codes(c)).toEqual(['sections.0.items.0.rules.0.then.followUps.0.label:labelRequired']);
+  });
+});
+
+describe('likert and question numbers (owner feedback of 5 Dec 2026)', () => {
+  it('makes a likert question a single choice with five labelled points', () => {
+    const l = newLikertItem(['1', '2', '3', '4', '5', '6']);
+    expect(l).toMatchObject({ type: 'single_choice', display: 'likert' });
+    expect(l.options.map((o) => o.label)).toEqual(['1', '2', '3', '4', '5']);
+    expect(isLikert(l)).toBe(true);
+    expect(isLikert(newItem('single_choice'))).toBe(false);
+    const c = valid();
+    c.sections[0]!.items.push({ ...l, label: 'Razısınız?' });
+    expect(validateForPublish(c)).toEqual([]);
+  });
+
+  it('numbers questions across sections, follow-ups under their question', () => {
+    const c = valid();
+    c.sections.push({ ...newSection('Mətbəx'), items: [{ ...newItem('text'), label: 'Qeyd' }] });
+    const numbers = numberItems(c);
+    const [yn, choice] = c.sections[0]!.items as [Extract<Item, { type: 'yes_no' }>, Item];
+    expect(numbers.get(yn.id)).toBe('1');
+    expect(numbers.get(yn.rules[0]!.then.followUps[0]!.id)).toBe('1.1');
+    expect(numbers.get(choice.id)).toBe('2');
+    expect(numbers.get(c.sections[1]!.items[0]!.id)).toBe('3');
   });
 });

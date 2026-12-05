@@ -1,4 +1,4 @@
-import { type Answer, type Answers, type ChecklistContent, computeScore, hasRules, type Item, requirements, ruleMatches, visibleItems } from '@edildy/contracts';
+import { type Answer, type Answers, type ChecklistContent, computeScore, hasRules, isLikert, type Item, numberItems, requirements, ruleMatches, visibleItems } from '@edildy/contracts';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ export function PreviewPane({ content }: { content: ChecklistContent }) {
   const visible = visibleItems(content, answers);
   const missing = requirements(content, answers);
   const score = computeScore(content, answers);
+  const numbers = numberItems(content);
   const set = (id: string, patch: Partial<Answer>) => setAnswers((a) => ({ ...a, [id]: { ...a[id], ...patch } }));
 
   return (
@@ -23,7 +24,8 @@ export function PreviewPane({ content }: { content: ChecklistContent }) {
       {content.instructions && <p className="text-muted-foreground mb-3 text-sm whitespace-pre-line">{content.instructions}</p>}
       {content.sections.map((s) => (
         <section key={s.id} className="mb-4 grid gap-3">
-          <h3 className="font-semibold">{s.title}</h3>
+          {/* An untitled section has no header: the checklist has no sections (point 8.4). */}
+          {s.title.trim() && <h3 className="font-semibold">{s.title}</h3>}
           {s.instructions && <p className="text-muted-foreground text-xs whitespace-pre-line">{s.instructions}</p>}
           {visible
             .filter((v) => v.sectionId === s.id)
@@ -31,6 +33,7 @@ export function PreviewPane({ content }: { content: ChecklistContent }) {
               <PreviewItem
                 key={v.item.id}
                 item={v.item}
+                number={numbers.get(v.item.id) ?? ''}
                 depth={v.depth}
                 answer={answers[v.item.id]}
                 onChange={(p) => set(v.item.id, p)}
@@ -46,6 +49,7 @@ export function PreviewPane({ content }: { content: ChecklistContent }) {
 
 function PreviewItem(props: {
   item: Item;
+  number: string;
   depth: number;
   answer: Answer | undefined;
   onChange: (p: Partial<Answer>) => void;
@@ -63,11 +67,40 @@ function PreviewItem(props: {
   return (
     <div className="grid gap-1.5 rounded-md border p-2" style={{ marginLeft: props.depth * 12 }}>
       <label htmlFor={`${id}-in`} className="text-sm font-medium">
+        <span className="text-muted-foreground tabular-nums">{props.number}. </span>
         {item.label}
         {item.required && <span className="text-destructive"> *</span>}
       </label>
       {item.helpText && <p className="text-muted-foreground text-xs">{item.helpText}</p>}
-      {'options' in item && (
+      {isLikert(item) && (
+        // A 1–5 scale with the end labels under it (point 26).
+        <div role="radiogroup" className="grid gap-1">
+          <div className="grid grid-cols-5 gap-1">
+            {item.options.map((o, i) => {
+              const checked = answer?.optionIds?.includes(o.id) ?? false;
+              return (
+                <button
+                  key={o.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={checked}
+                  aria-label={o.label}
+                  title={o.label}
+                  className={`rounded-md border py-1.5 text-sm font-semibold ${checked ? 'border-primary bg-primary/10 text-primary' : ''}`}
+                  onClick={() => onChange({ optionIds: [o.id] })}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
+          <div className="text-muted-foreground flex justify-between text-[11px]">
+            <span>{item.options[0]?.label}</span>
+            <span>{item.options.at(-1)?.label}</span>
+          </div>
+        </div>
+      )}
+      {'options' in item && !isLikert(item) && (
         <div role={item.type === 'multi_choice' ? 'group' : 'radiogroup'} className="flex flex-wrap gap-3">
           {item.options.map((o, i) => {
             const checked = answer?.optionIds?.includes(o.id) ?? false;
