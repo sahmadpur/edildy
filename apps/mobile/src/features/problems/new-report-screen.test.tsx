@@ -10,7 +10,16 @@ import { NewReportScreen } from './new-report-screen';
 
 const mockBack = jest.fn();
 jest.mock('expo-router', () => ({ router: { back: (...a: unknown[]) => mockBack(...a), push: jest.fn() } }));
-jest.mock('@/features/execution/capture', () => ({ CaptureModal: () => null, VideoPreview: () => null, pickFromGallery: jest.fn() }));
+/** The camera is mocked as a shutter button that hands back `mockShot.next()` (gallery picks are gone, 5 Dec 2026). */
+const mockShot = { next: (): unknown => undefined };
+jest.mock('@/features/execution/capture', () => {
+  const { createElement } = jest.requireActual('react') as typeof import('react');
+  const { Pressable, Text } = jest.requireActual('react-native') as typeof import('react-native');
+  return {
+    CaptureModal: (p: { onCaptured: (m: unknown) => void }) => createElement(Pressable, { accessibilityRole: 'button', accessibilityLabel: 'Çək', onPress: () => p.onCaptured(mockShot.next()) }, createElement(Text, null, 'Çək')),
+    VideoPreview: () => null,
+  };
+});
 const mockOpenSettings = jest.fn();
 jest.mock('@/notifications/native', () => ({ openSettings: (...a: unknown[]) => mockOpenSettings(...a) }));
 jest.mock('@/lib/session', () => ({
@@ -28,7 +37,6 @@ function controlledPort(permission: 'granted' | 'denied' = 'granted') {
   };
   return { port, found: (f: Fix | null) => act(async () => resolveCurrent?.(f)) };
 }
-const gallery = () => (jest.requireMock('@/features/execution/capture') as { pickFromGallery: jest.Mock }).pickFromGallery;
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -53,8 +61,9 @@ describe('NewReportScreen (2026-11-06 design §7.5)', () => {
     await fireEvent.press(screen.getByRole('radio', { name: 'Anbar' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Kritik' }));
     await fireEvent.changeText(screen.getByLabelText('Təsvir'), '  Anbarın qapısı bağlanmır ');
-    gallery().mockResolvedValue(capturedPhoto(t.transport, { source: 'gallery' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Qalereya' }));
+    mockShot.next = () => capturedPhoto(t.transport, { source: 'camera' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Kamera' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Çək' }));
     expect(await screen.findByTestId('report-media-0')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Göndər' }));
     await eventually(async () => expect(mockBack).toHaveBeenCalled());

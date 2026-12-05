@@ -9,7 +9,16 @@ import { createTestServices, type TestServices } from '@/offline/testing/test-se
 import { TaskScreen } from './task-screen';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
-jest.mock('@/features/execution/capture', () => ({ CaptureModal: () => null, VideoPreview: () => null, pickFromGallery: jest.fn() }));
+/** The camera is mocked as a shutter button that hands back `mockShot.next()` (gallery picks are gone, 5 Dec 2026). */
+const mockShot = { next: (): unknown => undefined };
+jest.mock('@/features/execution/capture', () => {
+  const { createElement } = jest.requireActual('react') as typeof import('react');
+  const { Pressable, Text } = jest.requireActual('react-native') as typeof import('react-native');
+  return {
+    CaptureModal: (p: { onCaptured: (m: unknown) => void }) => createElement(Pressable, { accessibilityRole: 'button', accessibilityLabel: 'Çək', onPress: () => p.onCaptured(mockShot.next()) }, createElement(Text, null, 'Çək')),
+    VideoPreview: () => null,
+  };
+});
 // Records each button's latest onPress, so a test can fire it twice before React renders the first press's `busy`.
 const mockPress: Record<string, () => void> = {};
 jest.mock('@/components/primary-button', () => {
@@ -43,7 +52,6 @@ async function opened(over: Partial<SyncTask> = {}, o: { online?: boolean } = {}
   await screen.findByText(over.title ?? 'Soyuducunun qapısını təmir et');
   return t;
 }
-const gallery = () => (jest.requireMock('@/features/execution/capture') as { pickFromGallery: jest.Mock }).pickFromGallery;
 
 /** Calls the button's handler twice before React renders the first press's `busy`, the way a fast double tap does. */
 async function pressTwiceInOneTick(name: string) {
@@ -88,8 +96,9 @@ describe('TaskScreen', () => {
     expect(screen.getByText('Ən azı bir foto əlavə edin.')).toBeTruthy();
     await fireEvent.changeText(screen.getByLabelText('Cavab'), 'Rezin dəyişildi');
     await fireEvent(screen.getByLabelText('Cavab'), 'blur');
-    gallery().mockResolvedValue(capturedPhoto(t.transport, { source: 'gallery' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Qalereya' }));
+    mockShot.next = () => capturedPhoto(t.transport, { source: 'camera' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Kamera' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Çək' }));
     await eventually(async () => expect(screen.queryByText('Ən azı bir foto əlavə edin.')).toBeNull());
     await eventually(async () => expect(screen.getByRole('button', { name: 'Tamamla' }).props.accessibilityState).toMatchObject({ disabled: false }));
     await fireEvent.press(screen.getByRole('button', { name: 'Tamamla' }));

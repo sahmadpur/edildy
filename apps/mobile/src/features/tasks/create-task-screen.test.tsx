@@ -14,7 +14,16 @@ const mockAssignees = jest.fn();
 const mockReportGet = jest.fn();
 let mockPermissions: string[] = ['tasks.manage'];
 jest.mock('expo-router', () => ({ router: { back: (...a: unknown[]) => mockBack(...a), push: jest.fn() } }));
-jest.mock('@/features/execution/capture', () => ({ CaptureModal: () => null, VideoPreview: () => null, pickFromGallery: jest.fn() }));
+/** The camera is mocked as a shutter button that hands back `mockShot.next()` (gallery picks are gone, 5 Dec 2026). */
+const mockShot = { next: (): unknown => undefined };
+jest.mock('@/features/execution/capture', () => {
+  const { createElement } = jest.requireActual('react') as typeof import('react');
+  const { Pressable, Text } = jest.requireActual('react-native') as typeof import('react-native');
+  return {
+    CaptureModal: (p: { onCaptured: (m: unknown) => void }) => createElement(Pressable, { accessibilityRole: 'button', accessibilityLabel: 'Çək', onPress: () => p.onCaptured(mockShot.next()) }, createElement(Text, null, 'Çək')),
+    VideoPreview: () => null,
+  };
+});
 jest.mock('@/lib/session', () => ({
   // tasks.manage without sites.view: the site choices still come, from GET /tasks/assignees (decision 17).
   useSession: () => ({ status: 'authenticated', offline: false, me: { permissions: mockPermissions } }),
@@ -68,9 +77,9 @@ describe('CreateTaskScreen', () => {
     await fireEvent.changeText(screen.getByLabelText('Son tarix (İİİİ-AA-GG SS:DD)'), '2026-11-03 18:00');
     await fireEvent.press(screen.getByRole('checkbox', { name: 'Təsdiq tələb olunur' }));
     await fireEvent.press(within(screen.getByTestId('evidence-photo')).getByRole('radio', { name: 'Mütləq' }));
-    const { pickFromGallery } = jest.requireMock('@/features/execution/capture') as { pickFromGallery: jest.Mock };
-    pickFromGallery.mockResolvedValue(capturedPhoto(t.transport, { source: 'gallery' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Qalereya' }));
+    mockShot.next = () => capturedPhoto(t.transport, { source: 'camera' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Kamera' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Çək' }));
     expect(await screen.findByTestId('instruction-0')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Yarat' }));
     await eventually(async () => expect(mockBack).toHaveBeenCalled());
@@ -140,9 +149,9 @@ describe('CreateTaskScreen', () => {
     await renderWithServices(t.services, <CreateTaskScreen />);
     await fireEvent.changeText(screen.getByLabelText('Ad'), 'Qapı');
     await fireEvent.press(await screen.findByRole('radio', { name: 'Murad Həsənov' }));
-    const { pickFromGallery } = jest.requireMock('@/features/execution/capture') as { pickFromGallery: jest.Mock };
-    pickFromGallery.mockResolvedValue(capturedPhoto(t.transport, { source: 'gallery' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Qalereya' }));
+    mockShot.next = () => capturedPhoto(t.transport, { source: 'camera' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Kamera' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Çək' }));
     await screen.findByTestId('instruction-0');
     const save = screen.getByRole('button', { name: 'Yarat' });
     await fireEvent.press(save);
@@ -165,23 +174,24 @@ describe('CreateTaskScreen', () => {
   });
 
   it('deletes the photos of a task that was never created when the screen goes away, and keeps those of a created one', async () => {
-    const { pickFromGallery } = jest.requireMock('@/features/execution/capture') as { pickFromGallery: jest.Mock };
     const t = await createTestServices({ online: true });
-    const first = capturedPhoto(t.transport, { source: 'gallery' });
-    pickFromGallery.mockResolvedValue(first);
+    const first = capturedPhoto(t.transport, { source: 'camera' });
+    mockShot.next = () => first;
     const view = await renderWithServices(t.services, <CreateTaskScreen />);
     await screen.findByRole('radio', { name: 'Murad Həsənov' });
-    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Qalereya' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Kamera' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Çək' }));
     await screen.findByTestId('instruction-0');
     await view.unmount();
     expect(t.transport.removed).toEqual([first.localUri]);
 
-    const second = capturedPhoto(t.transport, { source: 'gallery' });
-    pickFromGallery.mockResolvedValue(second);
+    const second = capturedPhoto(t.transport, { source: 'camera' });
+    mockShot.next = () => second;
     const again = await renderWithServices(t.services, <CreateTaskScreen />);
     await fireEvent.changeText(screen.getByLabelText('Ad'), 'Qapı');
     await fireEvent.press(await screen.findByRole('radio', { name: 'Murad Həsənov' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Qalereya' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Foto: Kamera' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Çək' }));
     await screen.findByTestId('instruction-0');
     await fireEvent.press(screen.getByRole('button', { name: 'Yarat' }));
     await eventually(async () => expect(mockBack).toHaveBeenCalled());

@@ -1,12 +1,18 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, font, radius, spacing, type, TONES, type Tone } from '@/lib/theme';
 
-/** A status chip: soft background, strong text, always with words. Shared by tasks, runs and cards. */
+/** Owner feedback of 5 Dec 2026 (point 15): good statuses in #355834, bad ones in #6B0F1A. */
+const OUTLINE: Partial<Record<Tone, string>> = { success: '#355834', danger: '#6B0F1A' };
+
+/**
+ * A status chip, always with words. Shared by tasks, runs and cards. Since 5 Dec 2026 it is outlined like the web's:
+ * a white fill with the status colour on the border and the text.
+ */
 export function StatusChip({ text, tone = 'neutral', testID }: { text: string; tone?: Tone; testID?: string }) {
-  const c = TONES[tone];
+  const color = OUTLINE[tone] ?? TONES[tone].fg;
   return (
-    <View testID={testID} style={[styles.chip, { backgroundColor: c.bg }]}>
-      <Text style={[styles.text, { color: c.fg }]}>{text}</Text>
+    <View testID={testID} style={[styles.chip, { backgroundColor: colors.surface, borderColor: color }]}>
+      <Text style={[styles.text, { color }]}>{text}</Text>
     </View>
   );
 }
@@ -27,6 +33,6 @@ export const headerBlock = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
-  chip: { alignSelf: 'flex-start', borderRadius: radius.chip, paddingHorizontal: 7, paddingVertical: 2 },
+  chip: { alignSelf: 'flex-start', borderRadius: radius.chip, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 1 },
   text: { fontFamily: font, fontSize: type.sm, fontWeight: '600' },
 });
