@@ -58,7 +58,7 @@ beforeEach(() => {
 
 async function fillBasics() {
   await screen.findByRole('option', { name: 'Açılış' });
-  await userEvent.selectOptions(await screen.findByLabelText('Yoxlama vərəqəsi'), 'c1');
+  await userEvent.selectOptions(await screen.findByLabelText('İcra vərəqi'), 'c1');
   await screen.findByRole('option', { name: 'Anbar' });
   await userEvent.selectOptions(await screen.findByLabelText('Filial'), 'site1');
   await userEvent.click(await screen.findByRole('checkbox', { name: 'Elvin' }));
@@ -83,7 +83,7 @@ describe('AssignmentEditor', () => {
     const place = await screen.findByLabelText('Zona / bölmə');
     expect(await screen.findByRole('option', { name: 'Mətbəx · Zona' })).toBeInTheDocument();
     expect(screen.getByRole('option', { name: /Soyuducu · Bölmə/ })).toBeInTheDocument();
-    await userEvent.selectOptions(await screen.findByLabelText('Yoxlama vərəqəsi'), 'c1');
+    await userEvent.selectOptions(await screen.findByLabelText('İcra vərəqi'), 'c1');
     expect(screen.getByRole('button', { name: 'Təyinat göndər' })).toBeDisabled();
     await userEvent.selectOptions(place, 's1');
     await userEvent.click(await screen.findByRole('checkbox', { name: 'Elvin' }));
@@ -144,7 +144,7 @@ describe('AssignmentEditor', () => {
   it('edits with the checklist and site locked, sending the revision', async () => {
     mocks.api.assignments.update.mockResolvedValue(detail({ revision: 4 }));
     renderWithProviders(<AssignmentEditor initial={detail()} today="2026-11-02" onSaved={vi.fn()} onCancel={vi.fn()} />);
-    expect(await screen.findByLabelText('Yoxlama vərəqəsi')).toBeDisabled();
+    expect(await screen.findByLabelText('İcra vərəqi')).toBeDisabled();
     expect(screen.getByLabelText('Filial')).toBeDisabled();
     const name = screen.getByLabelText('Ad (istəyə bağlı)');
     await userEvent.clear(name);
@@ -157,7 +157,7 @@ describe('AssignmentEditor', () => {
 
   it('copies to another site without the old site and assignees', async () => {
     renderWithProviders(<AssignmentEditor preset={{ copyFrom: detail() }} today="2026-11-02" onSaved={vi.fn()} onCancel={vi.fn()} />);
-    await waitFor(() => expect(screen.getByLabelText('Yoxlama vərəqəsi')).toHaveValue('c1'));
+    await waitFor(() => expect(screen.getByLabelText('İcra vərəqi')).toHaveValue('c1'));
     expect(screen.getByLabelText('Filial')).toHaveValue('');
     expect(screen.getByLabelText('Ad (istəyə bağlı)')).toHaveValue('Səhər');
   });

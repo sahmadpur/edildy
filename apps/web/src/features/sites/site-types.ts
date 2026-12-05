@@ -6,6 +6,8 @@ const DEFAULT_TYPE_KEYS: Record<string, string> = {
   Filial: 'branch',
   Zona: 'zone',
   Bölmə: 'section',
+  'İcra nöqtəsi': 'checkpoint',
+  /** The pre-5 Dec 2026 name, for an organisation the 0028 rename missed. */
   'Yoxlama nöqtəsi': 'checkpoint',
 };
 

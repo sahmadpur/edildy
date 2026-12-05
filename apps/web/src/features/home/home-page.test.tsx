@@ -119,14 +119,14 @@ describe('HomeDashboard', () => {
     expect(panel.getByRole('group', { name: 'Orta bal' })).toHaveTextContent('87,5%');
     // No charts on the home page.
     expect(panel.queryByRole('figure')).not.toBeInTheDocument();
-    expect(screen.queryByText('Yoxlamaların vəziyyəti')).not.toBeInTheDocument();
-    expect(screen.queryByText('Gündəlik yoxlamalar')).not.toBeInTheDocument();
+    expect(screen.queryByText('İcraların vəziyyəti')).not.toBeInTheDocument();
+    expect(screen.queryByText('Gündəlik icralar')).not.toBeInTheDocument();
 
     // The runs table: Hamısı is the first chip and the one open on arrival.
-    const chips = within(panel.getByRole('group', { name: 'Yoxlamalar' })).getAllByRole('button');
+    const chips = within(panel.getByRole('group', { name: 'İcralar' })).getAllByRole('button');
     expect(chips[0]).toHaveTextContent('Hamısı');
     expect(chips[0]).toHaveAttribute('aria-pressed', 'true');
-    expect(await panel.findByRole('row', { name: /Açılış yoxlaması/ })).toBeInTheDocument();
+    expect(await panel.findByRole('row', { name: /Açılış icrası/ })).toBeInTheDocument();
     expect(mocks.api.reports.runs).toHaveBeenCalledWith({ from: TODAY, to: TODAY, bucket: 'all' });
     expect(screen.queryByRole('region', { name: 'Son 7 gün' })).not.toBeInTheDocument();
   });
@@ -171,7 +171,7 @@ describe('HomeDashboard', () => {
       }),
     );
     expect(
-      panel.getByRole('group', { name: 'Yoxlamalar' }).querySelector('[aria-pressed="true"]'),
+      panel.getByRole('group', { name: 'İcralar' }).querySelector('[aria-pressed="true"]'),
     ).toHaveTextContent('Gecikən');
 
     await userEvent.click((await box('Bu gün')).getByRole('button', { name: 'Problemli: 2' }));
@@ -185,7 +185,7 @@ describe('HomeDashboard', () => {
     expect(late).toHaveAttribute('aria-pressed', 'false');
 
     await userEvent.click(
-      within(detail('Bu gün').getByRole('group', { name: 'Yoxlamalar' })).getByRole('button', {
+      within(detail('Bu gün').getByRole('group', { name: 'İcralar' })).getByRole('button', {
         name: 'Tamamlanan',
       }),
     );

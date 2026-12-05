@@ -46,7 +46,7 @@ describe('site types and sites', () => {
     const updated = await owner.patch(`/api/v1/site-types/${created.body.id}`, { active: false });
     expect(updated.body.active).toBe(false);
     const list = await owner.get('/api/v1/site-types');
-    expect(list.body.map((x: { name: string }) => x.name)).toEqual(['Filial', 'Zona', 'Bölmə', 'Yoxlama nöqtəsi', 'Anbar']);
+    expect(list.body.map((x: { name: string }) => x.name)).toEqual(['Filial', 'Zona', 'Bölmə', 'İcra nöqtəsi', 'Anbar']);
   });
 
   it('builds a tree and moves subtrees, updating descendant paths', async () => {
@@ -111,7 +111,7 @@ describe('site types and sites', () => {
     const s = await signupTenant(t);
     const owner = as(t, s.accessToken);
     const filial = await siteTypeIdOf(s.tenantId);
-    const [zona, bolme, nokte] = [await siteTypeIdOf(s.tenantId, 'Zona'), await siteTypeIdOf(s.tenantId, 'Bölmə'), await siteTypeIdOf(s.tenantId, 'Yoxlama nöqtəsi')];
+    const [zona, bolme, nokte] = [await siteTypeIdOf(s.tenantId, 'Zona'), await siteTypeIdOf(s.tenantId, 'Bölmə'), await siteTypeIdOf(s.tenantId, 'İcra nöqtəsi')];
     expect((await owner.patch(`/api/v1/site-types/${filial}`, { active: false })).body.error.code).toBe('SITE_TYPE_ROOT');
     // A new type is the deepest level.
     const anbar = (await owner.post('/api/v1/site-types', { name: 'Anbar' })).body;
@@ -121,7 +121,7 @@ describe('site types and sites', () => {
     expect((await owner.post('/api/v1/site-types/order', { ids: [zona, bolme] })).status).toBe(400);
     const swapped = await owner.post('/api/v1/site-types/order', { ids: [anbar.id, zona, bolme, nokte] });
     expect(swapped.status, JSON.stringify(swapped.body)).toBe(200);
-    expect(swapped.body.map((x: { name: string; sortOrder: number }) => `${x.sortOrder}:${x.name}`)).toEqual(['0:Filial', '1:Anbar', '2:Zona', '3:Bölmə', '4:Yoxlama nöqtəsi']);
+    expect(swapped.body.map((x: { name: string; sortOrder: number }) => `${x.sortOrder}:${x.name}`)).toEqual(['0:Filial', '1:Anbar', '2:Zona', '3:Bölmə', '4:İcra nöqtəsi']);
     // With a zone holding a bölmə, putting Bölmə above Zona would leave a place inside a lower one.
     const a = (await owner.post('/api/v1/sites', { parentId: null, typeId: filial, name: 'A' })).body;
     const z = (await owner.post('/api/v1/sites', { parentId: a.id, typeId: zona, name: 'Z' })).body;

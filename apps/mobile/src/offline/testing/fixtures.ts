@@ -135,7 +135,7 @@ export const versionOf = (content: unknown, id = VERSION, schemaVersion = 1): Sy
 export const occurrence = (over: Partial<SyncOccurrence> = {}): SyncOccurrence => ({
   id: OCC,
   checklistId: CHECKLIST,
-  checklistName: 'Açılış yoxlaması',
+  checklistName: 'Açılış icrası',
   siteId: SITE,
   siteName: 'Bakı filialı 1',
   shiftName: 'Səhər',
@@ -270,7 +270,7 @@ export const pushData = (over: Partial<PushData> = {}): PushData => ({
 export const notificationItem = (over: Partial<NotificationItem> = {}): NotificationItem => ({
   id: NOTIFICATION,
   type: 'checklist.available',
-  title: 'Açılış yoxlaması açıldı',
+  title: 'Açılış icrası açıldı',
   body: 'Bakı filialı 1 · 08:00–11:00',
   targetKind: 'occurrence',
   targetId: OCC,

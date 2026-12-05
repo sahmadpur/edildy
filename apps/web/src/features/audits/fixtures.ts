@@ -74,7 +74,7 @@ export const queueRow = (over: Partial<AuditQueueRow> = {}): AuditQueueRow => ({
   occurrenceId: AUDIT_IDS.occurrence,
   executionId: AUDIT_IDS.execution,
   auditId: null,
-  checklist: { id: AUDIT_IDS.checklist, name: 'Açılış yoxlaması' },
+  checklist: { id: AUDIT_IDS.checklist, name: 'Açılış icrası' },
   site: { id: AUDIT_IDS.site, name: 'Anbar №1' },
   executor: { id: AUDIT_IDS.executor, fullName: 'Nigar Səfərli' },
   localDate: '2026-11-02',

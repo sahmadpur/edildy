@@ -17,7 +17,7 @@ const run = (id: string, executionId: string, executorName: string, startsAt: st
   assignmentId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e98',
   assignmentName: null,
   checklistId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e30',
-  checklistName: 'Anbar yoxlaması',
+  checklistName: 'Anbar icrası',
   siteId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e40',
   siteName: 'Bakı filialı 1',
   shiftId: null,

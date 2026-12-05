@@ -98,18 +98,18 @@ describe('Team screen', () => {
   });
 
   it('maps each status chip to its runs bucket and keeps the tiles', async () => {
-    mockRuns.mockImplementation(async (q: { bucket: string }) => runPage([reportRun({ checklist: { id: CHECKLIST, name: `Yoxlama ${q.bucket}` } })]));
+    mockRuns.mockImplementation(async (q: { bucket: string }) => runPage([reportRun({ checklist: { id: CHECKLIST, name: `İcra ${q.bucket}` } })]));
     const t = await world();
     await renderTeam(t.services, <TeamScreen />);
-    expect(await screen.findByText('Yoxlama all')).toBeTruthy();
+    expect(await screen.findByText('İcra all')).toBeTruthy();
     for (const [chip, bucket] of [['Gecikən', 'late'], ['Planlanmış', 'planned'], ['Tamamlanan', 'completed'], ['Problemli', 'problems']] as const) {
       await fireEvent.press(screen.getByRole('radio', { name: chip }));
-      expect(await screen.findByText(`Yoxlama ${bucket}`)).toBeTruthy();
+      expect(await screen.findByText(`İcra ${bucket}`)).toBeTruthy();
       expect(mockRuns).toHaveBeenLastCalledWith({ ...DAY, bucket });
     }
     // Back to Hamısı within 30 s: the page from the start is still fresh, so it is shown without asking again.
     await fireEvent.press(screen.getByRole('radio', { name: 'Hamısı' }));
-    expect(await screen.findByText('Yoxlama all')).toBeTruthy();
+    expect(await screen.findByText('İcra all')).toBeTruthy();
     expect(mockRuns).toHaveBeenCalledTimes(5);
     expect(mockSummary).toHaveBeenCalledTimes(1);
     expect(screen.getByLabelText('Tamamlanan: 7')).toBeTruthy();
@@ -158,12 +158,12 @@ describe('Team screen', () => {
     await renderTeam(t.services, <TeamScreen />);
     const due = `Son vaxt: ${formatDateTime(T.due, { locale: 'az', timeZone: 'Asia/Baku' })}`;
     const done = within(await screen.findByTestId(`run-${OCC}`));
-    for (const text of ['Açılış yoxlaması', 'Bakı filialı 1', 'Aynur Quliyeva', due, 'Tamamlanıb', 'Problem: 2', 'Kritik: 1', 'Telefon saatı şübhəlidir']) {
+    for (const text of ['Açılış icrası', 'Bakı filialı 1', 'Aynur Quliyeva', due, 'Tamamlanıb', 'Problem: 2', 'Kritik: 1', 'Telefon saatı şübhəlidir']) {
       expect(done.getByText(text)).toBeTruthy();
     }
     // A screen reader hears the label instead of the children, so it carries every badge too.
     expect(screen.getByTestId(`run-${OCC}`).props.accessibilityLabel).toBe(
-      `Açılış yoxlaması. Bakı filialı 1. Aynur Quliyeva. ${due}. Tamamlanıb. Problem: 2. Kritik: 1. Gecikib. Telefon saatı şübhəlidir`,
+      `Açılış icrası. Bakı filialı 1. Aynur Quliyeva. ${due}. Tamamlanıb. Problem: 2. Kritik: 1. Gecikib. Telefon saatı şübhəlidir`,
     );
     const missed = within(screen.getByTestId(`run-${OCC2}`));
     expect(missed.getByText('Aynur Quliyeva, Kamran Əliyev')).toBeTruthy();

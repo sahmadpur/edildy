@@ -11,7 +11,7 @@ export default {
     root: 'Əsas',
     moveUp: '«{{name}}» növünü yuxarı qaldır',
     moveDown: '«{{name}}» növünü aşağı endir',
-    defaults: { branch: 'Filial', zone: 'Zona', section: 'Bölmə', checkpoint: 'Yoxlama nöqtəsi' },
+    defaults: { branch: 'Filial', zone: 'Zona', section: 'Bölmə', checkpoint: 'İcra nöqtəsi' },
   },
   list: {
     title: 'Filiallar',

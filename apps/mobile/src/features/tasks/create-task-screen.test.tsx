@@ -66,7 +66,7 @@ describe('CreateTaskScreen', () => {
     await fireEvent.press(await screen.findByRole('radio', { name: 'Texniki xidmət (3 nəfər)' }));
     await fireEvent.press(await screen.findByRole('radio', { name: 'Bakı filialı 1' }));
     await fireEvent.changeText(screen.getByLabelText('Son tarix (İİİİ-AA-GG SS:DD)'), '2026-11-03 18:00');
-    await fireEvent.press(screen.getByRole('checkbox', { name: 'Yoxlama tələb olunur' }));
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Təsdiq tələb olunur' }));
     await fireEvent.press(within(screen.getByTestId('evidence-photo')).getByRole('radio', { name: 'Mütləq' }));
     const { pickFromGallery } = jest.requireMock('@/features/execution/capture') as { pickFromGallery: jest.Mock };
     pickFromGallery.mockResolvedValue(capturedPhoto(t.transport, { source: 'gallery' }));
@@ -98,7 +98,7 @@ describe('CreateTaskScreen', () => {
     expect(screen.getByLabelText('Ad').props.value).toBe('Anbarın qapısı bağlanmır, kilid sınıb');
     expect(screen.getByLabelText('Təlimat').props.value).toBe('Anbarın qapısı bağlanmır, kilid sınıb');
     expect(screen.getByRole('radio', { name: 'Yüksək' }).props.accessibilityState.selected).toBe(true);
-    expect(screen.getByRole('checkbox', { name: 'Yoxlama tələb olunur' }).props.accessibilityState.checked).toBe(true);
+    expect(screen.getByRole('checkbox', { name: 'Təsdiq tələb olunur' }).props.accessibilityState.checked).toBe(true);
     // The site is the report's: shown, not chosen.
     expect(screen.queryByRole('radio', { name: 'Bakı filialı 1' })).toBeNull();
     expect(screen.getByTestId('task-report')).toBeTruthy();

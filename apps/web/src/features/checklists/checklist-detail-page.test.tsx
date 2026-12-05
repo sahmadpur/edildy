@@ -74,7 +74,7 @@ describe('ChecklistDetailPage', () => {
     const ws = fakeWorkspace();
     ws.checklists.get.mockResolvedValue(detail({ status: 'deactivated' }));
     renderInWorkspace(<ChecklistDetailPage checklistId={ID} />, ws);
-    expect(await screen.findByText('Bu yoxlama vərəqəsi deaktivdir və dəyişdirilə bilməz.')).toBeInTheDocument();
+    expect(await screen.findByText('Bu icra vərəqi deaktivdir və dəyişdirilə bilməz.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Suallara düzəliş et' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Bərpa et' })).toBeInTheDocument();
   });

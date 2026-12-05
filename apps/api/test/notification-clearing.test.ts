@@ -72,7 +72,7 @@ describe('notification clearing and checklist.completed', () => {
     expect(await fanOutAll(t, w.s.tenantId)).toEqual(['fanned_out']);
     for (const userId of [manager.id, admin.id, w.s.ownerId]) {
       expect((await inboxOf(userId)).filter((n) => n.type === 'checklist.completed'), userId).toEqual([
-        expect.objectContaining({ title: 'Yoxlama bitdi', body: 'İcra yoxlaması — Filial 1: İşçi 1', target_kind: 'occurrence', target_id: w.occurrenceId, target_date: '2026-11-02', read_at: null }),
+        expect.objectContaining({ title: 'İcra bitdi', body: 'İcra icrası — Filial 1: İşçi 1', target_kind: 'occurrence', target_id: w.occurrenceId, target_date: '2026-11-02', read_at: null }),
       ]);
     }
     expect(await deliveriesOf(manager.id)).toEqual([]);

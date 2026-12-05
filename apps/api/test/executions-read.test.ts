@@ -122,7 +122,7 @@ describe('web reads of executions and problems', () => {
       siteId: w.siteId,
       siteName: 'Filial 1',
       checklistId: w.checklistId,
-      checklistName: 'İcra yoxlaması',
+      checklistName: 'İcra icrası',
       executorName: 'İşçi 1',
       note: 'Kondisioner xarabdır',
       mediaIds: [],

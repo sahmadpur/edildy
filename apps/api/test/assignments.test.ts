@@ -44,7 +44,7 @@ describe('assignments', () => {
       dueAt: '2026-11-02T06:00:00.000Z',
       closesAt: '2026-11-02T07:00:00.000Z',
       unassigned: false,
-      checklistName: 'Açılış yoxlaması',
+      checklistName: 'Açılış icrası',
     });
 
     const rows = await occurrenceRows(a.id);

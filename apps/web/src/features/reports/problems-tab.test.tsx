@@ -51,7 +51,7 @@ describe('ProblemsTab', () => {
     expect(stat(counts, 'Ləğv edilib')).toHaveTextContent('0');
     expect(mocks.api.reports.problems).toHaveBeenCalledWith(FILTERS);
     const rows = screen.getAllByRole('row');
-    for (const text of ['Soyuducunun temperaturu', 'Açılış yoxlaması', 'Zona A1', 'Kritik', 'Əl ilə qeyd', 'Kondisioner xarabdır', 'Aynur Quliyeva', 'Açıq', 'İcradadır']) {
+    for (const text of ['Soyuducunun temperaturu', 'Açılış icrası', 'Zona A1', 'Kritik', 'Əl ilə qeyd', 'Kondisioner xarabdır', 'Aynur Quliyeva', 'Açıq', 'İcradadır']) {
       expect(rows[1]).toHaveTextContent(text);
     }
     for (const text of ['Qapı bağlıdır?', 'Adi', 'Qayda üzrə', 'Tapşırıq yoxdur']) expect(rows[2]).toHaveTextContent(text);

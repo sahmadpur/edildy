@@ -39,7 +39,7 @@ jest.mock('@/lib/session', () => ({
   },
 }));
 
-const A = notificationItem({ id: NOTIFICATION, title: 'Açılış yoxlaması açıldı', targetKind: 'occurrence', targetId: OCC });
+const A = notificationItem({ id: NOTIFICATION, title: 'Açılış icrası açıldı', targetKind: 'occurrence', targetId: OCC });
 const B = notificationItem({ id: NOTIFICATION2, type: 'task.assigned', title: 'Yeni tapşırıq', targetKind: 'task', targetId: TASK, targetDate: null, readAt: T.open });
 const C = notificationItem({ id: NOTIFICATION3, type: 'manual', title: 'Admin mesajı', body: 'Sabah iclas var.', targetKind: 'none', targetId: null, targetDate: null });
 const CURSOR = '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4ea9';
@@ -89,9 +89,9 @@ describe('Bildirişlər inbox', () => {
     mockList.mockImplementation(async (q: { cursor?: string }) => (q.cursor ? { items: [C], nextCursor: null } : { items: [A, B], nextCursor: CURSOR }));
     const t = await world();
     await renderWithServices(t.services, <InboxScreen />);
-    expect(await screen.findByRole('button', { name: /^Oxunmamış: Açılış yoxlaması açıldı\./ })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^Oxunmamış: Açılış icrası açıldı\./ })).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Yeni tapşırıq\./ })).toBeTruthy();
-    expect(StyleSheet.flatten(screen.getByText('Açılış yoxlaması açıldı').props.style).fontWeight).toBe('600');
+    expect(StyleSheet.flatten(screen.getByText('Açılış icrası açıldı').props.style).fontWeight).toBe('600');
     expect(StyleSheet.flatten(screen.getByText('Yeni tapşırıq').props.style).fontWeight).toBe('500');
     await fireEvent(screen.getByTestId('notification-list'), 'endReached');
     expect(await screen.findByText('Admin mesajı')).toBeTruthy();
@@ -112,7 +112,7 @@ describe('Bildirişlər inbox', () => {
     });
     const t = await world();
     await renderWithServices(t.services, <InboxScreen />);
-    await screen.findByText('Açılış yoxlaması açıldı');
+    await screen.findByText('Açılış icrası açıldı');
     await fireEvent(screen.getByTestId('notification-list'), 'endReached');
     await fireEvent(screen.getByTestId('notification-list'), 'endReached');
     expect(mockList.mock.calls.filter(([q]) => (q as { cursor?: string }).cursor)).toHaveLength(1);
@@ -139,7 +139,7 @@ describe('Bildirişlər inbox', () => {
     });
     const t = await world();
     await renderWithServices(t.services, <InboxScreen />);
-    await screen.findByText('Açılış yoxlaması açıldı');
+    await screen.findByText('Açılış icrası açıldı');
     fresh = true;
     await fireEvent(screen.getByTestId('notification-list'), 'refresh');
     await eventually(async () => expect(mockList).toHaveBeenCalledTimes(2));
@@ -176,14 +176,14 @@ describe('Bildirişlər inbox', () => {
     mockUnreadCount.mockResolvedValue({ count: 1 });
     const t = await world();
     await renderWithServices(t.services, <InboxScreen />);
-    await screen.findByRole('button', { name: /^Oxunmamış: Açılış yoxlaması açıldı\./ });
+    await screen.findByRole('button', { name: /^Oxunmamış: Açılış icrası açıldı\./ });
     // The screen stored the server's 1 when it opened; the count only drops to 0 because it is read again after the mark.
     await eventually(async () => expect(await readUnreadNotifications(t.db)).toBe(1));
     mockUnreadCount.mockResolvedValue({ count: 0 });
-    await fireEvent.press(await screen.findByRole('button', { name: /^Oxunmamış: Açılış yoxlaması açıldı\./ }));
+    await fireEvent.press(await screen.findByRole('button', { name: /^Oxunmamış: Açılış icrası açıldı\./ }));
     await eventually(async () => expect(mockPush).toHaveBeenCalledWith({ pathname: '/execution/[id]', params: { id: OCC } }));
     expect(mockMarkRead).toHaveBeenCalledWith(A.id);
-    expect(screen.getByRole('button', { name: /^Açılış yoxlaması açıldı\./ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Açılış icrası açıldı\./ })).toBeTruthy();
     await eventually(async () => expect(await readUnreadNotifications(t.db)).toBe(0));
     expect(mockUnreadCount.mock.calls.length).toBeGreaterThanOrEqual(2);
   });
@@ -202,11 +202,11 @@ describe('Bildirişlər inbox', () => {
 
   it('opens a resubmitted run on the Team tab for a viewer who has it and does not hold it', async () => {
     mockMe.current = { permissions: ['reports.view'], role: { dataScope: 'tenant' }, tenant: mockTenant };
-    const R = notificationItem({ id: NOTIFICATION3, type: 'run.resubmitted', title: 'Yoxlama yenidən təqdim edildi', targetKind: 'occurrence', targetId: OCC3, targetDate: '2026-11-02' });
+    const R = notificationItem({ id: NOTIFICATION3, type: 'run.resubmitted', title: 'İcra yenidən təqdim edildi', targetKind: 'occurrence', targetId: OCC3, targetDate: '2026-11-02' });
     mockList.mockResolvedValue({ items: [R], nextCursor: null });
     const t = await world();
     await renderWithServices(t.services, <InboxScreen />);
-    await fireEvent.press(await screen.findByRole('button', { name: /^Oxunmamış: Yoxlama yenidən təqdim edildi\./ }));
+    await fireEvent.press(await screen.findByRole('button', { name: /^Oxunmamış: İcra yenidən təqdim edildi\./ }));
     await eventually(async () => expect(mockPush).toHaveBeenCalledWith({ pathname: '/team/run/[id]', params: { id: OCC3 } }));
     expect(mockMarkRead).toHaveBeenCalledWith(R.id);
   });
@@ -219,7 +219,7 @@ describe('Bildirişlər inbox', () => {
     await eventually(async () => expect(await readUnreadNotifications(t.db)).toBe(1));
     mockUnreadCount.mockResolvedValue({ count: 0 });
     await fireEvent.press(markAll);
-    await eventually(async () => expect(screen.getByRole('button', { name: /^Açılış yoxlaması açıldı\./ })).toBeTruthy());
+    await eventually(async () => expect(screen.getByRole('button', { name: /^Açılış icrası açıldı\./ })).toBeTruthy());
     expect(mockMarkAllRead).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Hamısını oxunmuş et' }).props.accessibilityState.disabled).toBe(true);
     await eventually(async () => expect(await readUnreadNotifications(t.db)).toBe(0));

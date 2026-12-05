@@ -91,7 +91,7 @@ describe('TaskDrawer', () => {
     renderWithRouter(<TaskDrawer id="t1" onClose={vi.fn()} />, '/', client);
     const drawer = await screen.findByRole('dialog');
     await waitFor(() => expect(mocks.api.tasks.get).toHaveBeenCalledWith('t1'));
-    await waitFor(() => expect(drawer).toHaveTextContent('Yoxlamada'));
+    await waitFor(() => expect(drawer).toHaveTextContent('Təsdiq gözləyir'));
   });
 
   it('shows details, instructions with media, submissions in order with their reviews, history and the problem', async () => {
@@ -99,7 +99,7 @@ describe('TaskDrawer', () => {
     const router = renderWithRouter(<TaskDrawer id="t1" onClose={vi.fn()} />, '/tasks?task=t1');
     const drawer = await screen.findByRole('dialog', { name: 'Soyuducunun qapısını təmir edin' });
     expect(mocks.api.tasks.get).toHaveBeenCalledWith('t1');
-    for (const text of ['Yoxlamada', 'Gecikib', 'Yüksək', 'Nigar Səfərli', 'Anbar №1', 'Tələb olunur', 'Foto: Mütləq · Video: Lazım deyil · yalnız kamera', 'Leyla Quliyeva yaradıb']) {
+    for (const text of ['Təsdiq gözləyir', 'Gecikib', 'Yüksək', 'Nigar Səfərli', 'Anbar №1', 'Tələb olunur', 'Foto: Mütləq · Video: Lazım deyil · yalnız kamera', 'Leyla Quliyeva yaradıb']) {
       expect(drawer).toHaveTextContent(text);
     }
     const instructions = within(drawer).getByRole('region', { name: 'Təlimat' });
@@ -112,7 +112,7 @@ describe('TaskDrawer', () => {
     expect(within(second).getByRole('img', { name: 'Foto hələ yüklənməyib' })).toBeInTheDocument();
     const history = within(drawer).getByRole('region', { name: 'Tarixçə' });
     expect(history).toHaveTextContent('Qəbul edilib → Yeni · Sistem · İcraçı deaktiv edildi; tapşırıq komandaya qaytarıldı');
-    expect(history).toHaveTextContent('Yoxlamada → İcradadır · Leyla Quliyeva · Foto bulanıqdır');
+    expect(history).toHaveTextContent('Təsdiq gözləyir → İcradadır · Leyla Quliyeva · Foto bulanıqdır');
     const problem = within(drawer).getByRole('region', { name: 'Mənbə problem' });
     for (const text of ['Kritik', 'Temperatur', 'Açılış', 'Kondisioner xarabdır', 'Aysel']) expect(problem).toHaveTextContent(text);
     await userEvent.click(within(problem).getByRole('link', { name: 'İcraya bax' }));

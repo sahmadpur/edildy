@@ -35,7 +35,7 @@ jest.mock('@/lib/session', () => ({
   },
 }));
 
-const run = (occurrenceId: string, name = 'Açılış yoxlaması') => reportRun({ occurrenceId, checklist: { id: CHECKLIST, name } });
+const run = (occurrenceId: string, name = 'Açılış icrası') => reportRun({ occurrenceId, checklist: { id: CHECKLIST, name } });
 const rowIds = () => screen.queryAllByTestId(/^run-/).map((e) => (e.props.testID as string).slice('run-'.length));
 const cursorCalls = () => mockRuns.mock.calls.filter(([q]) => (q as { cursor?: string }).cursor).length;
 // Inside act: the list's own batching timer (50 ms) may fire while we wait.

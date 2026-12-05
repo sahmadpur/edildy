@@ -100,7 +100,7 @@ describe('entries', () => {
   const view = (over: Partial<OccurrenceView>): OccurrenceView => ({
     id: 'o1',
     checklistId: 'c',
-    checklistName: 'Açılış yoxlaması',
+    checklistName: 'Açılış icrası',
     siteId: 's',
     siteName: 'Bakı filialı 1',
     shiftName: null,
@@ -143,7 +143,7 @@ describe('entries', () => {
     assignmentId: 'a',
     assignmentName: null,
     checklistId: 'c',
-    checklistName: 'Kassa yoxlaması',
+    checklistName: 'Kassa icrası',
     siteId: 's',
     siteName: 'Bakı filialı 2',
     shiftId: null,

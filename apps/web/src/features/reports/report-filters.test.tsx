@@ -121,7 +121,7 @@ describe('ReportFilters', () => {
     const onChange = renderBar();
     await waitFor(() => expect(mocks.api.checklists.list).toHaveBeenCalledTimes(2));
     await waitFor(async () => expect(await filterOptions('Filial')).toEqual(['Bütün filiallar', 'Filial A', '\u00a0\u00a0Zona A1']));
-    expect(await filterOptions('Yoxlama vərəqəsi')).toEqual(['Bütün yoxlama vərəqələri', 'Açılış yoxlaması']);
+    expect(await filterOptions('İcra vərəqi')).toEqual(['Bütün icra vərəqləri', 'Açılış icrası']);
     expect(mocks.api.checklists.list).toHaveBeenNthCalledWith(1, { limit: 200 });
     expect(mocks.api.checklists.list).toHaveBeenNthCalledWith(2, { limit: 200, cursor: IDS.checklist });
 
@@ -133,10 +133,10 @@ describe('ReportFilters', () => {
       '\u00a0\u00a0Zona A1',
       '\u00a0\u00a0Zona B (köhnə) (Deaktiv)',
     ]);
-    expect(await filterOptions('Yoxlama vərəqəsi')).toEqual([
-      'Bütün yoxlama vərəqələri',
-      'Açılış yoxlaması',
-      'Köhnə yoxlama (Deaktiv)',
+    expect(await filterOptions('İcra vərəqi')).toEqual([
+      'Bütün icra vərəqləri',
+      'Açılış icrası',
+      'Köhnə icra (Deaktiv)',
     ]);
 
     // Multi-select (feedback 2026-11-07): several sites go to the URL as a comma list; "all" clears it.
@@ -174,14 +174,14 @@ describe('ReportFilters', () => {
       expect(screen.getByRole('button', { name: 'Əməkdaş' })).toHaveTextContent('Rauf Həsənov (Deaktiv)'),
     );
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Yoxlama vərəqəsi' })).toHaveTextContent('Köhnə yoxlama (Deaktiv)'),
+      expect(screen.getByRole('button', { name: 'İcra vərəqi' })).toHaveTextContent('Köhnə icra (Deaktiv)'),
     );
     cleanup();
     // A person with no runs in the period is not in the report, but the filter still applies.
     renderBar({ userId: IDS.stranger });
     await waitFor(() =>
       expect(screen.getByRole('button', { name: 'Əməkdaş' })).toHaveTextContent(
-        'Seçilmiş əməkdaş (bu dövrdə yoxlaması yoxdur)',
+        'Seçilmiş əməkdaş (bu dövrdə icrası yoxdur)',
       ),
     );
   });
@@ -197,7 +197,7 @@ describe('ReportFilters', () => {
   it('keeps the selected person visible when an invalid custom range asks for no employee report', () => {
     // An invalid custom range asks for no employee report, yet the selected person stays visible.
     renderBar({ period: 'custom', from: '2026-10-31', to: '2026-10-01', userId: IDS.aynur });
-    expect(screen.getByRole('button', { name: 'Əməkdaş' })).toHaveTextContent('Seçilmiş əməkdaş (bu dövrdə yoxlaması yoxdur)');
+    expect(screen.getByRole('button', { name: 'Əməkdaş' })).toHaveTextContent('Seçilmiş əməkdaş (bu dövrdə icrası yoxdur)');
     expect(mocks.api.reports.employees).not.toHaveBeenCalled();
   });
 
@@ -205,7 +205,7 @@ describe('ReportFilters', () => {
     renderBar({ checklistId: IDS.stranger });
     await waitFor(() => expect(mocks.api.checklists.list).toHaveBeenCalled());
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Yoxlama vərəqəsi' })).toHaveTextContent('Seçilmiş (siyahıda yoxdur)'),
+      expect(screen.getByRole('button', { name: 'İcra vərəqi' })).toHaveTextContent('Seçilmiş (siyahıda yoxdur)'),
     );
   });
 
@@ -214,7 +214,7 @@ describe('ReportFilters', () => {
     renderBar();
     expect(await screen.findByLabelText('Əməkdaş')).toBeInTheDocument();
     expect(screen.queryByLabelText('Filial')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Yoxlama vərəqəsi')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('İcra vərəqi')).not.toBeInTheDocument();
     expect(mocks.api.sites.list).not.toHaveBeenCalled();
     expect(mocks.api.checklists.list).not.toHaveBeenCalled();
   });

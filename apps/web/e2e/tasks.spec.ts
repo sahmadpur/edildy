@@ -118,7 +118,7 @@ test('a closed run’s problem becomes a task on the web; the worker answers thr
   await expect(dialog.getByLabel('Başlıq', { exact: true })).toHaveValue('Giriş qapısının şüşələri təmizdir?');
   await expect(dialog.getByLabel('Təlimat', { exact: true })).toHaveValue('Şüşədə çat var');
   await expect(dialog.getByRole('radiogroup', { name: 'Prioritet' }).getByRole('radio', { name: 'Yüksək' })).toHaveAttribute('aria-checked', 'true');
-  await expect(dialog.getByRole('checkbox', { name: 'Tamamlandıqdan sonra yoxlama tələb olunur' })).toBeChecked();
+  await expect(dialog.getByRole('checkbox', { name: 'Tamamlandıqdan sonra təsdiq tələb olunur' })).toBeChecked();
   await expect(dialog.getByText('Filial problemdən götürülür: Anbar №1')).toBeVisible();
   // Wait for the filtered option and the search response before clicking (ruling W9).
   const assignees = page.waitForResponse((res) => res.url().includes('/tasks/assignees') && res.url().includes('q='));
@@ -151,7 +151,7 @@ test('a closed run’s problem becomes a task on the web; the worker answers thr
   await glassRow.getByRole('link', { name: 'Açıq' }).click();
   await expect(page).toHaveURL(new RegExp(`/tasks\\?task=${task.id}`));
   const drawer = page.getByRole('dialog', { name: 'Giriş qapısının şüşələri təmizdir?' });
-  await expect(drawer.getByText('Yoxlamada', { exact: true })).toBeVisible();
+  await expect(drawer.getByText('Təsdiq gözləyir', { exact: true })).toBeVisible();
   await expect(drawer.getByRole('listitem', { name: 'Cavab 1' })).toContainText('Şüşə dəyişdirildi');
   await expect(drawer.getByRole('region', { name: 'Mənbə problem' })).toContainText('Şüşədə çat var');
   await drawer.getByLabel('Geri qaytarma səbəbi').fill('Qırıq şüşənin qalıqlarını da yığın');
@@ -175,7 +175,7 @@ test('a closed run’s problem becomes a task on the web; the worker answers thr
   await drawer.getByRole('button', { name: 'Təsdiqlə' }).click();
   await expect(drawer.getByText('Tamamlanıb', { exact: true })).toBeVisible();
   await expect(drawer.getByRole('listitem', { name: 'Cavab 2' })).toContainText('Təsdiqlənib');
-  await expect(drawer.getByRole('region', { name: 'Tarixçə' })).toContainText('Yoxlamada → Tamamlanıb');
+  await expect(drawer.getByRole('region', { name: 'Tarixçə' })).toContainText('Təsdiq gözləyir → Tamamlanıb');
 
   // The task list, then the problem: resolved.
   await drawer.getByRole('button', { name: 'Bağla', exact: true }).click();

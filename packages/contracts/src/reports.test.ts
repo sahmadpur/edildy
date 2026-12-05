@@ -110,7 +110,7 @@ describe('report responses', () => {
   it('parses a run row with the device and the server completion times', () => {
     const row = {
       occurrenceId: ID, executionId: ID, localDate: '2026-11-02', dueAt: AT,
-      checklist: { id: ID, name: 'Açılış yoxlaması' }, site: { id: ID, name: 'Zona A1' }, status: 'completed',
+      checklist: { id: ID, name: 'Açılış icrası' }, site: { id: ID, name: 'Zona A1' }, status: 'completed',
       assignees: [{ id: ID, fullName: 'Aynur Quliyeva' }], executor: { id: ID, fullName: 'Aynur Quliyeva' },
       startedAt: AT, completedAt: AT, completedReceivedAt: '2026-11-04T05:00:00.000Z',
       score: 90, problemCount: 1, criticalCount: 0, late: true, clockSuspect: false,

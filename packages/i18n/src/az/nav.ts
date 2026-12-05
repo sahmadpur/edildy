@@ -6,11 +6,11 @@ export default {
   teams: 'Komandalar',
   audit: 'İstifadə jurnalı',
   settings: 'Parametrlər',
-  checklists: 'Yoxlama vərəqələri',
+  checklists: 'İcra vərəqləri',
   templates: 'Şablonlar',
-  assignments: 'Yoxlamalar',
+  assignments: 'İcralar',
   schedule: 'İcra cədvəli',
-  calendar: 'Yoxlama cədvəli',
+  calendar: 'İcra cədvəli',
   shifts: 'Növbələr',
   roster: 'Növbə cədvəli',
   problems: 'Problemlər',
@@ -23,6 +23,6 @@ export default {
   logout: 'Çıxış',
   welcome: 'Xoş gəlmisiniz, {{name}}!',
   intro:
-    'Təşkilatınızı, filialları, komandaları və əməkdaşları qurun, yoxlama vərəqələrini yaradın və dərc edin. Planlaşdırma və icra növbəti mərhələlərdə əlavə olunacaq.',
+    'Təşkilatınızı, filialları, komandaları və əməkdaşları qurun, icra vərəqlərini yaradın və dərc edin. Planlaşdırma və icra növbəti mərhələlərdə əlavə olunacaq.',
   groups: { overview: 'Əsas', operations: 'Əməliyyatlar', admin: 'İdarəetmə', other: 'Digər' },
 } as const;

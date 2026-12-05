@@ -34,7 +34,7 @@ describe('audit report performance', () => {
       }),
     }));
     const data: AuditReportData = {
-      auditId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e5f', tenantName: 'Acme MMC', timezone: 'Asia/Baku', checklistName: 'Böyük yoxlama', versionNumber: 1,
+      auditId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e5f', tenantName: 'Acme MMC', timezone: 'Asia/Baku', checklistName: 'Böyük icra', versionNumber: 1,
       siteName: 'Filial 1', executorName: 'İşçi 1', localDate: '2026-11-02',
       window: { startsAt: new Date('2026-11-02T04:00:00Z'), closesAt: new Date('2026-11-02T07:00:00Z') },
       startedAt: new Date('2026-11-02T04:10:00Z'), completedAt: new Date('2026-11-02T05:00:00Z'), syncedAt: new Date('2026-11-02T05:00:00Z'),

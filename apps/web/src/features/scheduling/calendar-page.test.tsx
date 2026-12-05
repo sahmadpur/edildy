@@ -27,7 +27,7 @@ const item = (over: Partial<CalendarItem> = {}): CalendarItem => ({
   assignmentId: 'a1',
   assignmentName: null,
   checklistId: 'c1',
-  checklistName: 'Açılış yoxlaması',
+  checklistName: 'Açılış icrası',
   siteId: 's1',
   siteName: 'Anbar №1',
   shiftName: null,
@@ -44,7 +44,7 @@ const hourly = (h: number): CalendarItem =>
   item({
     occurrenceId: `t${h}`,
     assignmentId: 'a2',
-    checklistName: 'Tualet yoxlaması',
+    checklistName: 'Tualet icrası',
     startsAt: `2026-11-10T${String(h - 4).padStart(2, '0')}:00:00.000Z`,
     dueAt: `2026-11-10T${String(h - 3).padStart(2, '0')}:00:00.000Z`,
   });
@@ -62,18 +62,18 @@ beforeEach(() => {
   });
 });
 
-describe('Yoxlama cədvəli', () => {
-  it('is a Yoxlamalar tab with a six-week month grid, runs, collapsed repeats and planned checks', async () => {
+describe('İcra cədvəli', () => {
+  it('is a İcralar tab with a six-week month grid, runs, collapsed repeats and planned checks', async () => {
     renderWithRouter(<CalendarRoute />, '/calendar');
-    const tabs = within(await screen.findByRole('navigation', { name: 'Yoxlamalar' }));
-    expect(tabs.getByRole('link', { name: 'Yoxlama cədvəli' })).toHaveAttribute('aria-current', 'page');
+    const tabs = within(await screen.findByRole('navigation', { name: 'İcralar' }));
+    expect(tabs.getByRole('link', { name: 'İcra cədvəli' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('heading', { name: 'Noyabr 2026' })).toBeInTheDocument();
     await waitFor(() => expect(mocks.api.occurrences.calendar).toHaveBeenCalledWith(expect.objectContaining({ from: '2026-10-26', to: '2026-12-06' })));
     const day = within(await screen.findByRole('gridcell', { name: '10 Noy 2026' }));
-    expect(await day.findByRole('button', { name: /08:00\s*Açılış yoxlaması/ })).toBeInTheDocument();
+    expect(await day.findByRole('button', { name: /08:00\s*Açılış icrası/ })).toBeInTheDocument();
     // Three hourly runs of one assignment are one chip.
-    expect(day.getByRole('button', { name: /Tualet yoxlaması\s*3 dəfə/ })).toBeInTheDocument();
-    expect(within(screen.getByRole('gridcell', { name: '25 Noy 2026' })).getByRole('button', { name: /Açılış yoxlaması/ })).toBeInTheDocument();
+    expect(day.getByRole('button', { name: /Tualet icrası\s*3 dəfə/ })).toBeInTheDocument();
+    expect(within(screen.getByRole('gridcell', { name: '25 Noy 2026' })).getByRole('button', { name: /Açılış icrası/ })).toBeInTheDocument();
   });
 
   it('moves by month and sends the filters', async () => {

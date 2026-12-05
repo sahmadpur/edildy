@@ -62,8 +62,8 @@ describe('notification fan-out', () => {
     await t.app.get(OccurrenceJobs).sweepAll([w.s.tenantId]);
     expect(await fanOutAll(t, w.s.tenantId)).toEqual(['fanned_out']);
     expect((await inboxOf(w.workers[0]!)).map((n) => [n.type, n.title, n.body, n.target_kind, n.target_id, n.target_date])).toEqual([
-      ['checklist.assigned', 'Yeni yoxlama təyin edildi', 'Açılış yoxlaması — Filial 1', 'none', null, null],
-      ['checklist.overdue', 'Yoxlama gecikir', 'Açılış yoxlaması — Filial 1. Son vaxt 10:00 idi (02.11.2026).', 'occurrence', today.id, '2026-11-02'],
+      ['checklist.assigned', 'Yeni icra təyin edildi', 'Açılış icrası — Filial 1', 'none', null, null],
+      ['checklist.overdue', 'İcra gecikir', 'Açılış icrası — Filial 1. Son vaxt 10:00 idi (02.11.2026).', 'occurrence', today.id, '2026-11-02'],
     ]);
   });
 
@@ -78,7 +78,7 @@ describe('notification fan-out', () => {
     const managerInbox = await inboxOf(here.id);
     expect(managerInbox.map((n) => n.type).sort()).toEqual(['checklist.completed', 'problem.critical', 'problem.recorded']);
     const critical = managerInbox.find((n) => n.type === 'problem.critical')!;
-    expect(critical).toMatchObject({ title: 'Kritik problem!', body: 'Filial 1, İcra yoxlaması: Kondisioner xarabdır', target_kind: 'occurrence', target_id: w.occurrenceId, target_date: '2026-11-02' });
+    expect(critical).toMatchObject({ title: 'Kritik problem!', body: 'Filial 1, İcra icrası: Kondisioner xarabdır', target_kind: 'occurrence', target_id: w.occurrenceId, target_date: '2026-11-02' });
     expect((await deliveriesOf(here.id)).map((d) => [d.notification_id, d.channel])).toEqual([[critical.id, 'email']]);
     expect((await inboxOf(admin.id)).map((n) => n.type).sort()).toEqual(['checklist.completed', 'problem.critical', 'problem.recorded']);
     expect(await deliveriesOf(admin.id)).toEqual([]);
@@ -95,8 +95,8 @@ describe('notification fan-out', () => {
     await ownerQuery('update users set locale = $2 where id = $1', [inEnglish.id, 'en']);
     await fanOutAll(t, w.s.tenantId);
     const critical = async (userId: string) => (await inboxOf(userId)).find((n) => n.type === 'problem.critical');
-    expect(await critical(inRussian.id)).toMatchObject({ title: 'Критичная проблема!', body: 'Filial 1, İcra yoxlaması: Kondisioner xarabdır' });
-    expect(await critical(inEnglish.id)).toMatchObject({ title: 'Critical problem!', body: 'Filial 1, İcra yoxlaması: Kondisioner xarabdır' });
+    expect(await critical(inRussian.id)).toMatchObject({ title: 'Критичная проблема!', body: 'Filial 1, İcra icrası: Kondisioner xarabdır' });
+    expect(await critical(inEnglish.id)).toMatchObject({ title: 'Critical problem!', body: 'Filial 1, İcra icrası: Kondisioner xarabdır' });
     expect(await critical(noChoice.id)).toMatchObject({ title: 'Kritik problem!' });
   });
 

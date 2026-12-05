@@ -13,7 +13,7 @@ const reportData = (over: Partial<AuditReportData> = {}): AuditReportData => ({
   auditId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e5f',
   tenantName: 'Acme MMC',
   timezone: 'Asia/Baku',
-  checklistName: 'Açılış yoxlaması',
+  checklistName: 'Açılış icrası',
   versionNumber: 3,
   siteName: 'Filial 1',
   executorName: 'İşçi 1',
@@ -56,7 +56,7 @@ describe('audit report builder (spec §7.2)', () => {
     const { text } = await extractText(new Uint8Array(pdf), { mergePages: true });
     const flat = text.replace(/\s+/g, ' ');
     for (const s of [
-      'Acme MMC', 'Audit hesabatı', 'Açılış yoxlaması · Versiya 3', 'Filial 1', 'İşçi 1', '02.11.2026 08:00 – 02.11.2026 11:00',
+      'Acme MMC', 'Audit hesabatı', 'Açılış icrası · Versiya 3', 'Filial 1', 'İşçi 1', '02.11.2026 08:00 – 02.11.2026 11:00',
       'Başlanıb (cihaz) 02.11.2026 08:10', 'Tamamlanıb (cihaz) 02.11.2026 08:20', 'Serverə çatıb 02.11.2026 09:00', 'Audit bitib 02.11.2026 10:00',
       'Nəticə Uğursuz', 'Audit balı 75.0% (3/4)', 'İcra balı 100.0% (İlkin bal: 50.0%)', 'Temperatur rejimi pozulub',
       'Zal', 'Problem varmı?', 'Xeyr', 'Təsdiqlənib', 'Temperatur', 'İlkin cavab: 10 — isti', 'Düzəliş: Menecer — Termometr səhv oxunub',
@@ -110,7 +110,7 @@ describe('audit report languages', () => {
 
   it('prints the labels in English', async () => {
     const flat = await flatText(await buildAuditReport(reportData({ locale: 'en' })));
-    for (const s of ['Audit report', 'Açılış yoxlaması · Version 3', 'Result Failed', 'Audit score 75.0% (3/4)', 'Run score 100.0% (Original score: 50.0%)', 'Approved', 'Rejected', 'Not reviewed', 'Page 1 / 1']) {
+    for (const s of ['Audit report', 'Açılış icrası · Version 3', 'Result Failed', 'Audit score 75.0% (3/4)', 'Run score 100.0% (Original score: 50.0%)', 'Approved', 'Rejected', 'Not reviewed', 'Page 1 / 1']) {
       expect(flat, s).toContain(s);
     }
     expect(flat).not.toContain('Audit hesabatı');

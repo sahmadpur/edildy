@@ -83,7 +83,7 @@ describe('checklist contracts', () => {
 
   it('parses create input with each source kind', () => {
     const id = '0190a4d2-7c3e-7000-8000-000000000001';
-    expect(createChecklistInputSchema.parse({ name: ' Yoxlama ' })).toEqual({ name: 'Yoxlama' });
+    expect(createChecklistInputSchema.parse({ name: ' İcra ' })).toEqual({ name: 'İcra' });
     expect(createChecklistInputSchema.parse({ name: 'A', from: { kind: 'global', templateId: id } }).from).toEqual({ kind: 'global', templateId: id });
     expect(createChecklistInputSchema.parse({ name: 'A', from: { kind: 'version', versionId: id } }).from).toEqual({ kind: 'version', versionId: id });
     expect(createChecklistInputSchema.safeParse({ name: 'A', from: { kind: 'version', templateId: id } }).success).toBe(false);

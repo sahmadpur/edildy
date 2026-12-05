@@ -113,7 +113,7 @@ export async function executionWorld(t: TestApp, opts: { date?: string; timing?:
     workers.push({ id: u.id, api: as(t, (await loginWorker(t, s.orgCode, u.username!, u.secret)).accessToken) });
   }
   const c = executionContent();
-  const checklistId = (await owner.post('/api/v1/checklists', { name: 'İcra yoxlaması' })).body.id as string;
+  const checklistId = (await owner.post('/api/v1/checklists', { name: 'İcra icrası' })).body.id as string;
   await owner.put(`/api/v1/checklists/${checklistId}/draft`, { content: c.content, revision: 1 });
   const published = await owner.post(`/api/v1/checklists/${checklistId}/publish`, { revision: 2 });
   expect(published.status, JSON.stringify(published.body)).toBe(200);

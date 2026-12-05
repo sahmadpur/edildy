@@ -62,7 +62,7 @@ describe('ExecutionScreen archive and preview (Nov 2026 feedback)', () => {
     const t = await createTestServices();
     await t.seed(syncResponse({ occurrences: [occurrence({ startsAt: '2026-11-02T14:00:00.000Z', dueAt: '2026-11-02T16:00:00.000Z', closesAt: '2026-11-02T17:00:00.000Z' })], checklistVersions: [versionOf(t.c.content)] }));
     await renderWithServices(t.services, <ExecutionScreen occurrenceId={OCC} />);
-    expect(await screen.findByText('Bu yoxlama 18:00-da açılacaq. İndi yalnız suallara baxa bilərsiniz.')).toBeTruthy();
+    expect(await screen.findByText('Bu icra 18:00-da açılacaq. İndi yalnız suallara baxa bilərsiniz.')).toBeTruthy();
     // Every section at once, nothing to finish or start yet.
     expect(screen.getByText('Zal')).toBeTruthy();
     expect(screen.getByText('Vitrin')).toBeTruthy();
@@ -178,7 +178,7 @@ describe('ExecutionScreen', () => {
       await t.db.run(`UPDATE executions SET state = 'rejected', claim = 'rejected', rejected_reason = 'ALREADY_CLAIMED', rejected_by = 'Murad Həsənov'`);
       t.services.feed.emit();
     });
-    expect(await screen.findByText('Bu yoxlama artıq Murad Həsənov tərəfindən icra olunur')).toBeTruthy();
+    expect(await screen.findByText('Bu icranı artıq Murad Həsənov aparır')).toBeTruthy();
   });
 
   it('is read-only once a pull shows someone else holding the claim', async () => {
@@ -187,7 +187,7 @@ describe('ExecutionScreen', () => {
       await t.db.run('UPDATE occurrences SET claim_execution_id = ?, claim_user_id = ?, claim_name = ?', [OTHER_EXECUTION, OTHER, 'Murad Həsənov']);
       t.services.feed.emit();
     });
-    expect(await screen.findByText('Bu yoxlama artıq Murad Həsənov tərəfindən icra olunur')).toBeTruthy();
+    expect(await screen.findByText('Bu icranı artıq Murad Həsənov aparır')).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'Bəli' }).props.accessibilityState).toMatchObject({ disabled: true });
   });
 

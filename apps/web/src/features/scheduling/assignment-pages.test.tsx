@@ -96,9 +96,9 @@ describe('AssignmentDetailPage', () => {
     const router = renderWithRouter(<AssignmentDetailPage assignmentId="a1" />, '/assignments/a1');
     expect(await screen.findByRole('heading', { name: 'Səhər' })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Yaxın icralar' })).not.toBeInTheDocument();
-    const calendar = within(screen.getByRole('group', { name: 'Növbəti yoxlamalar' }));
+    const calendar = within(screen.getByRole('group', { name: 'Növbəti icralar' }));
     // A daily rule puts one check on every day from the start date on.
-    expect(calendar.getAllByRole('button', { name: /, 1 yoxlama$/ }).length).toBeGreaterThan(0);
+    expect(calendar.getAllByRole('button', { name: /, 1 icra$/ }).length).toBeGreaterThan(0);
     await userEvent.click(screen.getByRole('button', { name: 'Dayandır' }));
     await waitFor(() => expect(mocks.api.assignments.pause).toHaveBeenCalledWith('a1'));
     await userEvent.click(screen.getByRole('button', { name: 'Ləğv et' }));
@@ -113,6 +113,6 @@ describe('AssignmentDetailPage', () => {
 describe('NewAssignmentPage', () => {
   it('preselects the checklist from the link', async () => {
     renderWithRouter(<NewAssignmentPage checklistId="c1" />, '/assignments/new');
-    await waitFor(() => expect(screen.getByLabelText('Yoxlama vərəqəsi')).toHaveValue('c1'));
+    await waitFor(() => expect(screen.getByLabelText('İcra vərəqi')).toHaveValue('c1'));
   });
 });

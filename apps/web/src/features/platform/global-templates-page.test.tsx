@@ -57,7 +57,7 @@ describe('GlobalTemplatesPage', () => {
       </>,
     );
     await userEvent.click(await screen.findByRole('button', { name: 'Dərc et' }));
-    expect(await screen.findByText('Yoxlama vərəqəsində düzəldilməli xətalar var.')).toBeInTheDocument();
+    expect(await screen.findByText('İcra vərəqində düzəldilməli xətalar var.')).toBeInTheDocument();
   });
 
   it('creates a template and opens the editor', async () => {

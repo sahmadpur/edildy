@@ -92,12 +92,12 @@ describe('ChecklistsPage', () => {
       auditReportEmails: [],
     });
     renderInWorkspace(<ChecklistsPage />, ws);
-    await userEvent.click(await screen.findByRole('button', { name: 'Yeni yoxlama vərəqəsi' }));
-    await userEvent.type(screen.getByLabelText('Ad'), 'Mətbəx yoxlaması');
+    await userEvent.click(await screen.findByRole('button', { name: 'Yeni icra vərəqi' }));
+    await userEvent.type(screen.getByLabelText('Ad'), 'Mətbəx icrası');
     await userEvent.selectOptions(screen.getByLabelText('Sahə'), 'restaurant');
     await userEvent.click(screen.getByRole('button', { name: 'Yarat' }));
     await waitFor(() =>
-      expect(ws.checklists.create).toHaveBeenCalledWith({ name: 'Mətbəx yoxlaması', category: 'restaurant' }),
+      expect(ws.checklists.create).toHaveBeenCalledWith({ name: 'Mətbəx icrası', category: 'restaurant' }),
     );
     expect(ws.go).toHaveBeenCalledWith('/checklists/new-id/draft');
   });
@@ -127,7 +127,7 @@ describe('ChecklistsPage', () => {
       auditReportEmails: [],
     });
     renderInWorkspace(<ChecklistsPage />, ws);
-    await userEvent.click(await screen.findByRole('button', { name: 'Yeni yoxlama vərəqəsi' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Yeni icra vərəqi' }));
     await userEvent.click(screen.getByRole('tab', { name: 'Şablondan' }));
     await userEvent.click(await screen.findByRole('radio', { name: /Restoran mətbəxi/ }));
     expect(screen.getByLabelText('Ad')).toHaveValue('Restoran mətbəxi');
@@ -145,8 +145,8 @@ describe('ChecklistsPage', () => {
     const ws = fakeWorkspace({ base: '/platform/tenants/t1' });
     ws.checklists.list.mockResolvedValue({ items: [], nextCursor: null });
     renderInWorkspace(<ChecklistsPage />, ws);
-    const tabs = within(await screen.findByRole('navigation', { name: 'Yoxlama vərəqələri' }));
-    expect(tabs.getByRole('link', { name: 'Yoxlama vərəqələri' })).toHaveAttribute('aria-current', 'page');
+    const tabs = within(await screen.findByRole('navigation', { name: 'İcra vərəqləri' }));
+    expect(tabs.getByRole('link', { name: 'İcra vərəqləri' })).toHaveAttribute('aria-current', 'page');
     const templates = tabs.getByRole('link', { name: 'Şablonlar' });
     expect(templates).toHaveAttribute('href', '/platform/tenants/t1/templates');
     await userEvent.click(templates);
@@ -157,8 +157,8 @@ describe('ChecklistsPage', () => {
     const ws = fakeWorkspace({ can: { manage: false, publish: false, templates: false } });
     ws.checklists.list.mockResolvedValue({ items: [], nextCursor: null });
     renderInWorkspace(<ChecklistsPage />, ws);
-    expect(await screen.findByText('Hələ yoxlama vərəqəsi yoxdur.')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Yeni yoxlama vərəqəsi' })).toBeNull();
+    expect(await screen.findByText('Hələ icra vərəqi yoxdur.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Yeni icra vərəqi' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Şablonlar' })).toBeNull();
   });
 });

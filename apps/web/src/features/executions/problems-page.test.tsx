@@ -52,7 +52,7 @@ describe('ProblemsPage', () => {
   it('has two tabs: the checklist problems, and the reported problems (opened by ?tab=reports)', async () => {
     renderWithRouter(<ProblemsPage today="2026-11-04" />, '/problems');
     await screen.findByText('Kondisioner xarabdır');
-    expect(screen.getByRole('tab', { name: 'Yoxlama problemləri' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'İcra problemləri' })).toHaveAttribute('aria-selected', 'true');
     await userEvent.click(screen.getByRole('tab', { name: 'Bildirilən problemlər' }));
     expect(await screen.findByText('Bildirilən problem yoxdur.')).toBeInTheDocument();
     expect(mocks.api.problemReports.list).toHaveBeenCalled();
@@ -72,7 +72,7 @@ describe('ProblemsPage', () => {
     renderWithRouter(<Linked />, '/problems');
     expect(await screen.findByRole('tab', { name: 'Bildirilən problemlər' })).toHaveAttribute('aria-selected', 'true');
     await userEvent.click(screen.getByRole('button', { name: 'link' }));
-    expect(await screen.findByRole('tab', { name: 'Yoxlama problemləri' })).toHaveAttribute('aria-selected', 'true');
+    expect(await screen.findByRole('tab', { name: 'İcra problemləri' })).toHaveAttribute('aria-selected', 'true');
   });
 
   it('hides problems a correction cleared unless asked, and marks them', async () => {
@@ -104,7 +104,7 @@ describe('ProblemsPage', () => {
     const [, first, second] = screen.getAllByRole('row');
     for (const text of ['Anbar', 'Açılış', 'Temperatur', 'Kritik', 'Aysel', '2 fayl']) expect(first).toHaveTextContent(text);
     // The owner's column order, with the time of day and without Mənbə (feedback 2026-11-11, item 5).
-    expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Tarix', 'İcraçı', 'Filial', 'Növ', 'Sual', 'Qeyd', 'Vərəqə', 'Fayllar', 'Nəticə']);
+    expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Tarix', 'İcraçı', 'Filial', 'Növ', 'Sual', 'Qeyd', 'Vərəq', 'Fayllar', 'Nəticə']);
     expect(first).not.toHaveTextContent('Əl ilə qeyd');
     expect(within(first!).getAllByRole('cell')[0]!.textContent).toMatch(/\d\d:\d\d/);
     for (const text of ['Silinmiş sual', 'Adi']) expect(second).toHaveTextContent(text);
@@ -133,8 +133,8 @@ describe('ProblemsPage', () => {
     await tickOptions('Növ', ['Kritik']);
     await tickOptions('Mənbə', ['Əl ilə qeyd']);
     await tickOptions('Filial', ['Anbar', 'Mağaza']);
-    await tickOptions('Yoxlama vərəqəsi', ['Açılış']);
-    expect(screen.getByRole('button', { name: 'Yoxlama vərəqəsi' })).toHaveTextContent('Açılış');
+    await tickOptions('İcra vərəqi', ['Açılış']);
+    expect(screen.getByRole('button', { name: 'İcra vərəqi' })).toHaveTextContent('Açılış');
     // Every site ticked is "all": no site filter is sent.
     expect(screen.getByRole('button', { name: 'Filial' })).toHaveTextContent('Bütün filiallar');
     await waitFor(() =>

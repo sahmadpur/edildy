@@ -21,9 +21,9 @@ describe('checklists lifecycle', () => {
 
   it('creates a blank checklist with a draft, publishes v1 and v2, and keeps v1 unchanged', async () => {
     const { s, api } = await owner();
-    const created = await api.post(B, { name: 'Gündəlik yoxlama', category: 'cleaning' });
+    const created = await api.post(B, { name: 'Gündəlik icra', category: 'cleaning' });
     expect(created.status, JSON.stringify(created.body)).toBe(201);
-    expect(created.body).toMatchObject({ name: 'Gündəlik yoxlama', status: 'active', currentVersionNumber: null, draftRevision: 1, versions: [{ state: 'draft' }] });
+    expect(created.body).toMatchObject({ name: 'Gündəlik icra', status: 'active', currentVersionNumber: null, draftRevision: 1, versions: [{ state: 'draft' }] });
     const id = created.body.id as string;
 
     const draft = (await api.get(`${B}/${id}/draft`)).body;

@@ -30,8 +30,8 @@ async function world(online = false): Promise<TestServices> {
     syncResponse({
       occurrences: [
         occurrence(),
-        occurrence({ id: OCC2, checklistName: 'Kassa yoxlaması', status: 'started', claim }),
-        occurrence({ id: OCC3, checklistName: 'Bağlanış yoxlaması', startsAt: '2026-11-02T14:00:00.000Z', dueAt: '2026-11-02T16:00:00.000Z', closesAt: '2026-11-02T17:00:00.000Z' }),
+        occurrence({ id: OCC2, checklistName: 'Kassa icrası', status: 'started', claim }),
+        occurrence({ id: OCC3, checklistName: 'Bağlanış icrası', startsAt: '2026-11-02T14:00:00.000Z', dueAt: '2026-11-02T16:00:00.000Z', closesAt: '2026-11-02T17:00:00.000Z' }),
       ],
       checklistVersions: [versionOf(t.c.content)],
     }),
@@ -44,7 +44,7 @@ const remote = (over: Partial<OccurrenceDto>): OccurrenceDto => ({
   assignmentId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e98',
   assignmentName: null,
   checklistId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e30',
-  checklistName: 'Anbar yoxlaması',
+  checklistName: 'Anbar icrası',
   siteId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e40',
   siteName: 'Bakı filialı 1',
   shiftId: null,
@@ -104,18 +104,18 @@ describe('Cədvəl', () => {
     await fireEvent.press(screen.getByRole('radio', { name: 'Ay' }));
     expect(screen.getByTestId('calendar-label').props.children).toBe('Noyabr 2026');
     const agenda = within(screen.getByTestId('agenda'));
-    expect(agenda.getByText('Açılış yoxlaması')).toBeTruthy();
-    expect(agenda.getByText('Bağlanış yoxlaması')).toBeTruthy();
+    expect(agenda.getByText('Açılış icrası')).toBeTruthy();
+    expect(agenda.getByText('Bağlanış icrası')).toBeTruthy();
     await fireEvent.press(screen.getByTestId(`agenda-${OCC3}`));
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/execution/[id]', params: { id: OCC3 } });
     await fireEvent.press(screen.getByTestId('month-day-2026-11-05'));
-    expect(within(screen.getByTestId('agenda')).getByText('Bu tarixdə yoxlama yoxdur.')).toBeTruthy();
+    expect(within(screen.getByTestId('agenda')).getByText('Bu tarixdə icra yoxdur.')).toBeTruthy();
   });
 
   it('online, fills older months from the server and opens those runs on their archive page', async () => {
     const t = await world(true);
     const old = remote({});
-    const colleagues = remote({ id: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e96', checklistName: 'Kassa yoxlaması', startsAt: '2026-10-20T10:00:00.000Z', executionBrief: { ...old.executionBrief!, executionId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e95', executorName: 'Kamran Rzayev' } });
+    const colleagues = remote({ id: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e96', checklistName: 'Kassa icrası', startsAt: '2026-10-20T10:00:00.000Z', executionBrief: { ...old.executionBrief!, executionId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e95', executorName: 'Kamran Rzayev' } });
     mockMine.mockImplementation(async (q: { from: string; to: string }) => ({ items: q.from <= old.localDate && old.localDate <= q.to ? [old, colleagues] : [], nextCursor: null }));
     await renderTeam(t.services, <CalendarScreen />);
     await screen.findByTestId(`block-${OCC}`);

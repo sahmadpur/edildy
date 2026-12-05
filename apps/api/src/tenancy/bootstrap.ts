@@ -4,7 +4,7 @@ import { uuidv7 } from 'uuidv7';
 import { rolePermissions, roles, sites, siteTypes } from '../db/schema';
 import { siteLabel } from './sites.service';
 
-export const DEFAULT_SITE_TYPES = ['Filial', 'Zona', 'Bölmə', 'Yoxlama nöqtəsi'] as const;
+export const DEFAULT_SITE_TYPES = ['Filial', 'Zona', 'Bölmə', 'İcra nöqtəsi'] as const;
 
 /**
  * Seeds site types and the five built-in roles for a new tenant. Must run in that tenant's context.

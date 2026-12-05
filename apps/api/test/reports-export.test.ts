@@ -34,13 +34,13 @@ describe('report exports (spec §5.4)', () => {
     expect([...f.body.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
     const rows = csvRows(f.body);
     expect(rows[0]).toEqual([
-      'Tarix', 'Son vaxt', 'Yoxlama vərəqəsi', 'Filial', 'Status', 'İcraçılar', 'Yoxlayan', 'Başlanıb', 'Tamamlanıb (cihaz)', 'Serverə çatıb', 'Bal', 'Problemlər', 'Kritik', 'Gecikmə ilə', 'Saat şübhəli', 'Audit', 'Düzəliş edilib',
+      'Tarix', 'Son vaxt', 'İcra vərəqi', 'Filial', 'Status', 'İcraçılar', 'Yoxlayan', 'Başlanıb', 'Tamamlanıb (cihaz)', 'Serverə çatıb', 'Bal', 'Problemlər', 'Kritik', 'Gecikmə ilə', 'Saat şübhəli', 'Audit', 'Düzəliş edilib',
     ]);
     // A header and the 15 runs that are not cancelled (feedback 2026-11-27).
     expect(rows).toHaveLength(16);
     // r7: done on the phone at 11:00 Baku on Monday, received by the server on Wednesday at 09:00 (FR-10.14).
     expect(rows.find((r) => r[9] === '04.11.2026 09:00')).toEqual([
-      '02.11.2026', '02.11.2026 10:00', 'Açılış yoxlaması', 'Zona A1', 'Tamamlanıb', 'Aynur Quliyeva', 'Aynur Quliyeva', '02.11.2026 08:10', '02.11.2026 11:00', '04.11.2026 09:00', '90.0', '0', '0', 'Bəli', 'Xeyr', '', 'Xeyr',
+      '02.11.2026', '02.11.2026 10:00', 'Açılış icrası', 'Zona A1', 'Tamamlanıb', 'Aynur Quliyeva', 'Aynur Quliyeva', '02.11.2026 08:10', '02.11.2026 11:00', '04.11.2026 09:00', '90.0', '0', '0', 'Bəli', 'Xeyr', '', 'Xeyr',
     ]);
   });
 
@@ -73,7 +73,7 @@ describe('report exports (spec §5.4)', () => {
     const sheets = await readXlsxFile(f.body);
     expect(sheets.map((s) => [s.sheet, s.data.length])).toEqual([
       ['Xülasə', 15], ['Gündəlik', 4], ['Filiallar', 5], ['Əməkdaşlar', 6],
-      ['Gecikmiş yoxlamalar', 2], ['Yarımçıq yoxlamalar', 2], ['Buraxılmış yoxlamalar', 4], ['Problemlər', 5], ['Tapşırıqlar', 10],
+      ['Gecikmiş icralar', 2], ['Yarımçıq icralar', 2], ['Buraxılmış icralar', 4], ['Problemlər', 5], ['Tapşırıqlar', 10],
     ]);
     const sites = sheets[2]!.data;
     expect(sites[2]!.slice(0, 4)).toEqual(['Zona A1', 'Filial A', 'Bəli', 7]);
@@ -156,7 +156,7 @@ describe('report exports (spec §5.4)', () => {
   it('refuses more than 10,000 rows with 422 before building the file, and audits nothing', async () => {
     const b = await reportBase(t);
     const site = await addSite(b, 'Böyük filial');
-    const checklist = await addChecklist(b, 'Yoxlama');
+    const checklist = await addChecklist(b, 'İcra');
     // Foreign-key triggers off: the plain insert took up to a minute on CI's busy runners.
     await ownerBulkInsert(
       `with a as (

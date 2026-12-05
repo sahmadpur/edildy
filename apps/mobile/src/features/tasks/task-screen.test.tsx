@@ -110,7 +110,7 @@ describe('TaskScreen', () => {
     mockProblemUrl.mockResolvedValue({ url: `http://files.test/edildy-media/${PROBLEM_PHOTO}?X-Amz-Signature=x`, expiresAt: T.due });
     const problem: ProblemDto = {
       id: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e92', executionId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e50', occurrenceId: OCC, localDate: '2026-11-02',
-      siteId: SITE, siteName: 'Bakı filialı 1', checklistId: CHECKLIST, checklistName: 'Açılış yoxlaması', itemId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e93',
+      siteId: SITE, siteName: 'Bakı filialı 1', checklistId: CHECKLIST, checklistName: 'Açılış icrası', itemId: '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e93',
       itemLabel: 'Soyuducuda problem varmı?', source: 'manual', severity: 'critical', note: 'Qapı bağlanmır', mediaIds: [PROBLEM_PHOTO, PROBLEM_VIDEO],
       media: [
         { id: PROBLEM_PHOTO, kind: 'photo', status: 'uploaded' },
@@ -131,7 +131,7 @@ describe('TaskScreen', () => {
       { online: true },
     );
     expect(screen.getByText('Geri qaytarıldı: Foto bulanıqdır')).toBeTruthy();
-    expect(screen.getByText('Açılış yoxlaması · Bakı filialı 1')).toBeTruthy();
+    expect(screen.getByText('Açılış icrası · Bakı filialı 1')).toBeTruthy();
     expect(screen.getByText('Qapı bağlanmır')).toBeTruthy();
     // The kind comes from ProblemDto.media, not from the URL; the pending video is drawn but never signed.
     expect(await screen.findByTestId(`remote-${PROBLEM_PHOTO}`)).toBeTruthy();

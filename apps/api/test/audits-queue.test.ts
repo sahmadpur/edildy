@@ -60,7 +60,7 @@ describe('the audit queue (GET /audits, Spec decision 13)', () => {
       occurrenceId: runs['2026-11-05']!.occurrenceId,
       executionId: runs['2026-11-05']!.executionId,
       auditId: auditIds['2026-11-05'],
-      checklist: { id: w.checklistId, name: 'İcra yoxlaması' },
+      checklist: { id: w.checklistId, name: 'İcra icrası' },
       site: { id: w.siteId, name: 'Filial 1' },
       executor: { id: w.workers[0].id, fullName: 'İşçi 1' },
       localDate: '2026-11-05',

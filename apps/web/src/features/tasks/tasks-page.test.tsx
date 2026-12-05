@@ -67,7 +67,7 @@ describe('TasksPage', () => {
     mocks.api.tasks.list.mockResolvedValue(empty);
     renderWithRouter(<TasksPage />, '/tasks');
     expect(await screen.findByText('Tapşırıq tapılmadı.')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('tab', { name: 'Yoxlamamı gözləyir' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Təsdiqimi gözləyir' }));
     await waitFor(() => expect(mocks.api.tasks.list).toHaveBeenLastCalledWith(expect.objectContaining({ awaitingMyReview: 'true' })));
     await userEvent.click(screen.getByRole('tab', { name: 'Gecikmiş' }));
     await waitFor(() =>

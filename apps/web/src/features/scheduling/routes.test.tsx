@@ -36,26 +36,26 @@ beforeEach(() => {
   mocks.api.sites.list.mockResolvedValue([]);
 });
 
-describe('Yoxlamalar tabs', () => {
-  it('shows the assignments list under the Təyinatlar tab of Yoxlamalar, beside checklists and templates', async () => {
+describe('İcralar tabs', () => {
+  it('shows the assignments list under the Təyinatlar tab of İcralar, beside checklists and templates', async () => {
     const router = renderWithRouter(<AssignmentsRoute />, '/assignments');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Yoxlamalar' })).toBeInTheDocument();
-    const tabs = within(screen.getByRole('navigation', { name: 'Yoxlamalar' }));
-    expect(tabs.getAllByRole('link').map((l) => l.textContent)).toEqual(['Təyinatlar', 'Yoxlama cədvəli', 'Yoxlama vərəqələri', 'Şablonlar']);
+    expect(await screen.findByRole('heading', { level: 1, name: 'İcralar' })).toBeInTheDocument();
+    const tabs = within(screen.getByRole('navigation', { name: 'İcralar' }));
+    expect(tabs.getAllByRole('link').map((l) => l.textContent)).toEqual(['Təyinatlar', 'İcra cədvəli', 'İcra vərəqləri', 'Şablonlar']);
     expect(tabs.getByRole('link', { name: 'Təyinatlar' })).toHaveAttribute('aria-current', 'page');
-    const checklists = tabs.getByRole('link', { name: 'Yoxlama vərəqələri' });
+    const checklists = tabs.getByRole('link', { name: 'İcra vərəqləri' });
     expect(checklists).toHaveAttribute('href', '/checklists');
     await userEvent.click(checklists);
     await waitFor(() => expect(router.state.location.pathname).toBe('/checklists'));
   });
 
-  it('opens a run link on Yoxlama cədvəli at its month (feedback 2026-11-11, item 7)', async () => {
+  it('opens a run link on İcra cədvəli at its month (feedback 2026-11-11, item 7)', async () => {
     renderWithRouter(<CalendarRoute />, '/calendar?date=2026-11-04&occurrence=o1');
     // The run's drawer is open over the month, so the page behind it is hidden from the accessibility tree.
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Yoxlamalar', hidden: true })).toBeInTheDocument();
-    const tabs = within(screen.getByRole('navigation', { name: 'Yoxlamalar', hidden: true }));
-    expect(tabs.getByRole('link', { name: 'Yoxlama cədvəli', hidden: true })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('heading', { level: 1, name: 'İcralar', hidden: true })).toBeInTheDocument();
+    const tabs = within(screen.getByRole('navigation', { name: 'İcralar', hidden: true }));
+    expect(tabs.getByRole('link', { name: 'İcra cədvəli', hidden: true })).toHaveAttribute('aria-current', 'page');
     await waitFor(() => expect(mocks.api.occurrences.calendar).toHaveBeenCalledWith(expect.objectContaining({ from: '2026-10-26', to: '2026-12-06' })));
     await waitFor(() => expect(mocks.api.occurrences.get).toHaveBeenCalledWith('o1'));
   });

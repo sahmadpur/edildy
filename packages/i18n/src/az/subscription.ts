@@ -26,7 +26,7 @@ export default {
   used: '{{used}} / {{limit}}',
   unlimited: 'limitsiz',
   usedUnlimited: '{{used}} / limitsiz',
-  core: 'Hər paketdə: yoxlama vərəqələri, yoxlama cədvəli, mobil icra, göstəricilər, əməkdaşlar, filiallar.',
+  core: 'Hər paketdə: icra vərəqləri, icra cədvəli, mobil icra, göstəricilər, əməkdaşlar, filiallar.',
   included: 'Paketə daxildir',
   notIncluded: 'Paketə daxil deyil',
   contact: 'Paketi dəyişmək və ya abunəliyi uzatmaq üçün bizə yazın: hello@edildy.com',

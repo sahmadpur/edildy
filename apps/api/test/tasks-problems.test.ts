@@ -27,7 +27,7 @@ describe('tasks from problems', () => {
       severity: 'critical',
       note: 'Kondisioner xarabdır',
       siteName: 'Filial 1',
-      checklistName: 'İcra yoxlaması',
+      checklistName: 'İcra icrası',
       executorName: 'İşçi 1',
       resolution: 'open',
       taskId: task.id,

@@ -77,7 +77,7 @@ describe('AppShell', () => {
     const nav = within(await screen.findByRole('navigation', { name: 'Menyu' }));
     expect(nav.getAllByRole('button').map((b) => b.textContent)).toEqual(['Əsas', 'Əməliyyatlar', 'İdarəetmə', 'Digər']);
     // Problemlər sits right under Göstəricilər; Növbələr and Əməkdaşlar are administration; Audit is in Digər, last.
-    expect(nav.getAllByRole('link').map((l) => l.textContent)).toEqual(['Göstəricilər', 'Problemlər', 'Hesabatlar', 'Yoxlamalar', 'Əməkdaşlar', 'Növbələr', 'Parametrlər', 'Audit', 'Tez-tez verilən suallar']);
+    expect(nav.getAllByRole('link').map((l) => l.textContent)).toEqual(['Göstəricilər', 'Problemlər', 'Hesabatlar', 'İcralar', 'Əməkdaşlar', 'Növbələr', 'Parametrlər', 'Audit', 'Tez-tez verilən suallar']);
   });
 
   it('hides a group whose pages the user may not open', async () => {
@@ -95,7 +95,7 @@ describe('AppShell', () => {
     expect(heading).toHaveAttribute('aria-expanded', 'true');
     await userEvent.click(heading);
     expect(heading).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('link', { name: 'Yoxlamalar' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'İcralar' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Problemlər' })).toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem('edildy.nav.collapsed') ?? '[]')).toEqual(['operations']);
   });
@@ -121,19 +121,19 @@ describe('AppShell', () => {
     expect(JSON.parse(localStorage.getItem('edildy.nav.collapsed') ?? '[]')).toEqual([]);
   });
 
-  it('marks Yoxlamalar current on the calendar page', async () => {
+  it('marks İcralar current on the calendar page', async () => {
     state.current = { status: 'authenticated', me: me(['assignments.view']) };
     renderShell('/calendar');
-    expect(await screen.findByRole('link', { name: 'Yoxlamalar' })).toHaveAttribute('aria-current', 'page');
+    expect(await screen.findByRole('link', { name: 'İcralar' })).toHaveAttribute('aria-current', 'page');
     expect(screen.queryByRole('link', { name: 'İcra cədvəli' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Təyinatlar' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Yoxlama vərəqələri' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'İcra vərəqləri' })).not.toBeInTheDocument();
   });
 
-  it('links Yoxlamalar to the checklists tab for someone who may not see assignments', async () => {
+  it('links İcralar to the checklists tab for someone who may not see assignments', async () => {
     state.current = { status: 'authenticated', me: me(['checklists.view']) };
     renderShell('/templates');
-    const link = await screen.findByRole('link', { name: 'Yoxlamalar' });
+    const link = await screen.findByRole('link', { name: 'İcralar' });
     expect(link).toHaveAttribute('href', '/checklists');
     expect(link).toHaveAttribute('aria-current', 'page');
   });
@@ -142,7 +142,7 @@ describe('AppShell', () => {
     state.current = { status: 'authenticated', me: me(['assignments.view']) };
     renderShell();
     expect(await screen.findByRole('link', { name: 'Problemlər' })).toHaveAttribute('href', '/problems');
-    expect(screen.getByRole('link', { name: 'Yoxlamalar' })).toHaveAttribute('href', '/assignments');
+    expect(screen.getByRole('link', { name: 'İcralar' })).toHaveAttribute('href', '/assignments');
   });
 
   it('shows tasks to holders of tasks.view or tasks.manage', async () => {

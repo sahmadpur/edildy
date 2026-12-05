@@ -82,7 +82,7 @@ describe('GET /reports/sites and /reports/employees', () => {
     const north = await addSite(b, 'Şimal');
     const south = await addSite(b, 'Cənub');
     const zone = await addSite(b, 'Zona 1', north);
-    const checklist = await addChecklist(b, 'Yoxlama');
+    const checklist = await addChecklist(b, 'İcra');
     const worker = await createUserDirect(t, b.s.tenantId, { fullName: 'İşçi' });
     await addRun(b, { date: '2026-11-03', siteId: zone, checklist, status: 'completed', dueAt: '2026-11-03T06:00:00Z', assignees: [worker.id], executions: [{ executor: worker.id, state: 'completed', score: 100, completedAt: '2026-11-03T05:00:00Z' }] });
     expect((await sites(b.owner, { ...PERIOD, siteId: north })).map((r) => r.path)).toEqual([['Şimal']]);

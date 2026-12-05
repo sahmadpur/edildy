@@ -45,7 +45,7 @@ describe('GET /reports/runs', () => {
       executionId: w.runs.r7.executionIds[0],
       localDate: '2026-11-02',
       dueAt: '2026-11-02T06:00:00.000Z',
-      checklist: { id: w.checklists.opening.id, name: 'Açılış yoxlaması' },
+      checklist: { id: w.checklists.opening.id, name: 'Açılış icrası' },
       site: { id: w.sites.zoneA1, name: 'Zona A1' },
       status: 'completed',
       assignees: [{ id: w.aynur.id, fullName: 'Aynur Quliyeva' }],
@@ -78,7 +78,7 @@ describe('GET /reports/runs', () => {
   it('pages 50 at a time by (due_at, id) without repeating or skipping runs with the same due time', async () => {
     const b = await reportBase(t);
     const site = await addSite(b, 'Filial');
-    const checklist = await addChecklist(b, 'Yoxlama');
+    const checklist = await addChecklist(b, 'İcra');
     const created: string[] = [];
     for (let i = 0; i < 55; i++) {
       created.push((await addRun(b, { date: '2026-11-03', siteId: site, checklist, status: 'missed', dueAt: '2026-11-03T06:00:00Z', assignees: [] })).occurrenceId);

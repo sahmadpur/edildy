@@ -43,7 +43,7 @@ describe('audit and correction notifications (spec §7.1)', () => {
     expect(await only(a.worker.id, 'run.correction_required')).toEqual([
       expect.objectContaining({
         title: 'Düzəliş tələb olunur',
-        body: 'İcra yoxlaması — Filial 1: 2 bənd düzəliş gözləyir. Son tarix: 03.11.2026 10:00.',
+        body: 'İcra icrası — Filial 1: 2 bənd düzəliş gözləyir. Son tarix: 03.11.2026 10:00.',
         target_kind: 'occurrence',
         target_id: a.w.occurrenceId,
         target_date: '2026-11-02',
@@ -65,7 +65,7 @@ describe('audit and correction notifications (spec §7.1)', () => {
     expect((await resubmit(a.worker.api, a.executionId, LATER)).status).toBe(200);
     await fanOutAll(t, a.w.s.tenantId);
     expect(await only(a.manager.id, 'run.resubmitted')).toEqual([
-      expect.objectContaining({ title: 'Düzəliş təqdim edildi', body: 'İcra yoxlaması — Filial 1: İşçi 1 düzəlişləri təqdim etdi (raund 1).', target_id: a.w.occurrenceId }),
+      expect.objectContaining({ title: 'Düzəliş təqdim edildi', body: 'İcra icrası — Filial 1: İşçi 1 düzəlişləri təqdim etdi (raund 1).', target_id: a.w.occurrenceId }),
     ]);
     expect(await deliveriesOf(a.manager.id)).toEqual([]);
     expect(await only(a.worker.id, 'run.resubmitted')).toEqual([]);
@@ -75,7 +75,7 @@ describe('audit and correction notifications (spec §7.1)', () => {
     const a = await auditWorld(t, clock);
     await finishAudit(a, 'failed');
     await fanOutAll(t, a.w.s.tenantId);
-    const expected = expect.objectContaining({ title: 'Audit tamamlandı', body: 'İcra yoxlaması — Filial 1: Uğursuz, audit balı 75%.', target_kind: 'occurrence', target_date: '2026-11-02' });
+    const expected = expect.objectContaining({ title: 'Audit tamamlandı', body: 'İcra icrası — Filial 1: Uğursuz, audit balı 75%.', target_kind: 'occurrence', target_date: '2026-11-02' });
     expect(await only(a.worker.id, 'audit.finished')).toEqual([expected]);
     expect(await only(a.manager.id, 'audit.finished')).toEqual([expected]);
     expect(await only(a.outsider.id, 'audit.finished')).toEqual([]);
@@ -87,7 +87,7 @@ describe('audit and correction notifications (spec §7.1)', () => {
     await finishAudit(a, 'passed');
     await fanOutAll(t, a.w.s.tenantId);
     expect((await eventRows(a.w.s.tenantId, 'audit.finished')).map((e) => e.outcome)).toEqual(['fanned_out']);
-    expect((await only(a.worker.id, 'audit.finished')).map((n) => n.body)).toEqual(['İcra yoxlaması — Filial 1: Uğurlu, audit balı 100%.']);
+    expect((await only(a.worker.id, 'audit.finished')).map((n) => n.body)).toEqual(['İcra icrası — Filial 1: Uğurlu, audit balı 100%.']);
     expect(await only(a.manager.id, 'audit.finished')).toEqual([]);
   });
 
@@ -102,7 +102,7 @@ describe('audit and correction notifications (spec §7.1)', () => {
     expect(saved.body).toMatchObject({ type: 'audit.finished', resultFilter: 'any', isDefault: false });
     await finishAudit(a, 'passed');
     await fanOutAll(t, a.w.s.tenantId);
-    const body = 'İcra yoxlaması — Filial 1: Uğurlu, audit balı 100%.';
+    const body = 'İcra icrası — Filial 1: Uğurlu, audit balı 100%.';
     expect((await only(a.worker.id, 'audit.finished')).map((n) => n.body)).toEqual([body]);
     expect((await only(a.manager.id, 'audit.finished')).map((n) => n.body)).toEqual([body]);
   });
@@ -113,7 +113,7 @@ describe('audit and correction notifications (spec §7.1)', () => {
     expect((await a.w.owner.put('/api/v1/notification-rules/audit.finished', rule)).status).toBe(200);
     await finishAudit(a, 'failed');
     await fanOutAll(t, a.w.s.tenantId);
-    expect((await only(a.worker.id, 'audit.finished')).map((n) => n.body)).toEqual(['İcra yoxlaması — Filial 1: Uğursuz, audit balı 75%.']);
+    expect((await only(a.worker.id, 'audit.finished')).map((n) => n.body)).toEqual(['İcra icrası — Filial 1: Uğursuz, audit balı 75%.']);
     expect(await only(a.manager.id, 'audit.finished')).toEqual([]);
   });
 
