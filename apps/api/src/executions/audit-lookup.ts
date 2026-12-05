@@ -29,6 +29,11 @@ export class AuditLookup {
     return r.rows[0]?.reviewer ?? null;
   }
 
+  async userActive(userId: string): Promise<boolean> {
+    const r = await this.db.tx().execute<{ active: boolean }>(sql`select status = 'active' as active from users where id = ${userId}`);
+    return r.rows[0]?.active ?? false;
+  }
+
   /** The run's non-cancelled audit (at most one: audits_open_uq). */
   async openAudit(executionId: string): Promise<{ id: string; status: 'in_progress' | 'finished' } | null> {
     const [a] = await this.db

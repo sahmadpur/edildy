@@ -44,7 +44,8 @@ export const NAV_ITEMS: NavItem[] = [
     also: ['/calendar', '/checklists', '/templates'],
   },
   { to: '/tasks', labelKey: 'nav.tasks', icon: ClipboardCheck, permission: ['tasks.view', 'tasks.manage'], group: 'operations', feature: 'tasks' },
-  { to: '/audits', labelKey: 'nav.audits', icon: ShieldCheck, permission: 'audits.perform', group: 'other', feature: 'audits' },
+  // Owner and admin read the audits (roles.manage) without performing them (5 Dec 2026, point 10).
+  { to: '/audits', labelKey: 'nav.audits', icon: ShieldCheck, permission: ['audits.perform', 'roles.manage'], group: 'other', feature: 'audits' },
   // Əməkdaş siyahısı and Komandalar are the tabs of one page (feedback 2026-11-11, item 15).
   {
     to: '/users',

@@ -5,6 +5,7 @@ export default {
     auditorNotAllowed: 'Seçilmiş auditor aktiv deyil və ya audit edə bilmir.',
     reviewerNotAllowed: 'Təsdiqləyən aktiv əməkdaş olmalı və təyinatlara baxa bilməlidir.',
     reviewerIsAssignee: 'İcraçı öz icrasını təsdiqləyə bilməz.',
+    reviewerNotAtSite: 'Təsdiqləyən bu filiala baxa bilmir: rolunun əhatəsi bu yeri tutmur.',
     endBeforeStart: 'Bitmə tarixi başlama tarixindən əvvəl ola bilməz.',
     duplicateDate: 'Bu tarix artıq əlavə olunub.',
     duplicateWeekday: 'Həftə günü təkrarlanır.',

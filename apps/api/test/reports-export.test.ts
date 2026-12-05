@@ -34,7 +34,7 @@ describe('report exports (spec §5.4)', () => {
     expect([...f.body.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
     const rows = csvRows(f.body);
     expect(rows[0]).toEqual([
-      'Tarix', 'Son vaxt', 'İcra vərəqi', 'Filial', 'Status', 'İcraçılar', 'Yoxlayan', 'Başlanıb', 'Tamamlanıb (cihaz)', 'Serverə çatıb', 'Bal', 'Problemlər', 'Kritik', 'Gecikmə ilə', 'Saat şübhəli', 'Audit', 'Düzəliş edilib',
+      'Tarix', 'Son vaxt', 'İcra vərəqi', 'Filial', 'Status', 'İcraçılar', 'İcra edən', 'Başlanıb', 'Tamamlanıb (cihaz)', 'Serverə çatıb', 'Bal', 'Problemlər', 'Kritik', 'Gecikmə ilə', 'Saat şübhəli', 'Audit', 'Düzəliş edilib',
     ]);
     // A header and the 15 runs that are not cancelled (feedback 2026-11-27).
     expect(rows).toHaveLength(16);

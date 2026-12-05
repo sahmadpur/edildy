@@ -73,7 +73,7 @@ export class AssignmentRules {
    * The assignment's auditor and reviewer (owner feedback of 5 Dec 2026, points 10 and 24): an active user whose role may
    * audit, and an active staff member who may view assignments. An assignee cannot review their own runs.
    */
-  async auditorAndReviewer(input: { auditorUserId?: string | null; reviewerUserId?: string | null }, assigneeIds: string[]): Promise<void> {
+  async auditorAndReviewer(input: { auditorUserId?: string | null; reviewerUserId?: string | null }, assigneeIds: string[], siteId: string): Promise<void> {
     const fields: Record<string, string> = {};
     const check = async (userId: string | null | undefined, field: string, permission: 'audits.perform' | 'assignments.view', issue: string) => {
       if (!userId) return;
@@ -88,6 +88,16 @@ export class AssignmentRules {
     };
     await check(input.auditorUserId, 'auditorUserId', 'audits.perform', 'scheduling.issues.auditorNotAllowed');
     await check(input.reviewerUserId, 'reviewerUserId', 'assignments.view', 'scheduling.issues.reviewerNotAllowed');
+    // The reviewer must be able to open the runs: their data scope covers the whole tenant or this site.
+    if (input.reviewerUserId && !fields.reviewerUserId) {
+      const [u] = await this.db
+        .tx()
+        .select({ scope: roles.dataScope, atSite: sql<boolean>`${worksAt(users.id, siteId)}` })
+        .from(users)
+        .innerJoin(roles, eq(roles.id, users.roleId))
+        .where(eq(users.id, input.reviewerUserId));
+      if (!u || (u.scope !== 'all' && !u.atSite)) fields.reviewerUserId = 'scheduling.issues.reviewerNotAtSite';
+    }
     if (input.reviewerUserId && assigneeIds.includes(input.reviewerUserId)) fields.reviewerUserId = 'scheduling.issues.reviewerIsAssignee';
     if (Object.keys(fields).length) throw new AppError('VALIDATION_FAILED', { fields });
   }

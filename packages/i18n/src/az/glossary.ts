@@ -5,7 +5,7 @@ export default {
   search: 'Anlayış axtar',
   empty: 'Bu sözə uyğun anlayış tapılmadı.',
   items: {
-    checklist: { term: 'İcra vərəqi', def: 'Bir yoxlanışda cavablandırılan suallar siyahısı. Bölmələrə bölünə bilər; dərc olunan hər dəyişiklik yeni versiyadır.' },
+    checklist: { term: 'İcra vərəqi', def: 'Bir icrada cavablandırılan suallar siyahısı. Bölmələrə bölünə bilər; dərc olunan hər dəyişiklik yeni versiyadır.' },
     template: { term: 'Şablon', def: 'Hazır icra vərəqi nümunəsi. Ondan yeni icra vərəqi yaradılır, şablonun özü dəyişmir.' },
     section: { term: 'Bölmə (icra vərəqində)', def: 'Sualları mövzu üzrə qruplaşdırır, məsələn «Zal» və «Mətbəx». Bölməsiz icra vərəqində suallar bir siyahıdadır.' },
     assignment: { term: 'Təyinat', def: 'Kimin, harada, hansı icra vərəqini və nə vaxt dolduracağını bildirir. Təyinatdan icra cədvəli yaranır.' },
@@ -22,7 +22,7 @@ export default {
     report: { term: 'Bildirilən problem', def: 'Əməkdaşın icradan kənar, telefondan göndərdiyi problem.' },
     task: { term: 'Tapşırıq', def: 'Görülməli iş: problemdən və ya ayrıca yaradılır, icraçısı və son tarixi olur.' },
     reviewer: { term: 'Nəticəni təsdiqləyən', def: 'Təyinatda göstərilən şəxs: bitmiş hər icranı təsdiqləyir və ya düzəlişə qaytarır.' },
-    audit: { term: 'Audit', def: 'Bitmiş icranın ikinci, sual-sual yoxlanışı. Auditor hər cavabı qəbul və ya rədd edir.' },
+    audit: { term: 'Audit', def: 'Bitmiş icranın ikinci, sual-sual nəzarəti. Auditor hər cavabı qəbul və ya rədd edir.' },
     auditor: { term: 'Auditor', def: 'Audit aparan əməkdaş. Təyinatda konkret auditor göstərilə bilər; sahib və administrator audit aparmır.' },
     correction: { term: 'Düzəliş', def: 'Bitmiş icranın cavabının rəhbər tərəfindən dəyişdirilməsi; köhnə cavab saxlanılır.' },
     rework: { term: 'Düzəlişə qaytarma', def: 'İcranın seçilmiş sualları yenidən doldurulmaq üçün icraçıya qaytarılması.' },

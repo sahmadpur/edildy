@@ -114,7 +114,7 @@ export default {
     noSubmissions: 'Hələ cavab yoxdur.',
     submission: 'Cavab {{n}}',
     by: '{{name}} · {{time}}',
-    reviewComment: 'Yoxlayanın şərhi: {{comment}}',
+    reviewComment: 'Təsdiqləyənin şərhi: {{comment}}',
     history: 'Tarixçə',
     system: 'Sistem',
     approve: 'Təsdiqlə',
