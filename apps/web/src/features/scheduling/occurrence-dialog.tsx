@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { isOpenEnded, type OccurrenceHistoryEntry } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -117,7 +118,7 @@ export function OccurrenceDialog({ id, onClose, initialTab }: { id: string; onCl
                     </Field>
                     <FormError message={error} />
                     <Button variant="destructive" disabled={!reason.trim() || busy} onClick={() => void cancel()}>
-                      {t('scheduling.schedule.cancel')}
+                      <X className="size-4" aria-hidden /> {t('scheduling.schedule.cancel')}
                     </Button>
                   </div>
                 )}
@@ -141,7 +142,7 @@ export function OccurrenceDialog({ id, onClose, initialTab }: { id: string; onCl
         )}
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.close')}
+            <X className="size-4" aria-hidden /> {t('common.close')}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,3 +1,4 @@
+import { Pencil, RotateCcw } from 'lucide-react';
 import { FEATURES, PLAN_CATALOGUE, type PlatformTenantDetail, type TenantActivity } from '@edildy/contracts';
 import { formatDateTime, formatLocalDate, formatShortDate } from '@edildy/i18n';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -50,7 +51,7 @@ export function PlatformTenantPage({ tenantId }: { tenantId: string }) {
         </div>
         <Badge variant={d.status === 'active' ? 'default' : 'destructive'}>{t(`platform.tenants.${d.status}`)}</Badge>
         <div className="ml-auto flex flex-wrap gap-2">
-          <Button onClick={() => setEditing(true)}>{t('platform.org.changePlan')}</Button>
+          <Button onClick={() => setEditing(true)}><Pencil className="size-4" aria-hidden /> {t('platform.org.changePlan')}</Button>
           <Link to={`/platform/tenants/${d.id}/checklists` as '/platform/tenants'} className={buttonVariants({ variant: 'outline' })}>
             {t('platform.tenants.checklists')}
           </Link>
@@ -64,7 +65,7 @@ export function PlatformTenantPage({ tenantId }: { tenantId: string }) {
             />
           ) : (
             <Button variant="outline" onClick={() => void setStatus(false)}>
-              {t('platform.tenants.reactivate')}
+              <RotateCcw className="size-4" aria-hidden /> {t('platform.tenants.reactivate')}
             </Button>
           )}
         </div>

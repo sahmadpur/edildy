@@ -1,7 +1,7 @@
 import { ApiError } from '@edildy/api-client';
 import { AUDIT_LIMITS, type AuditDetail } from '@edildy/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Download } from 'lucide-react';
+import { Download, RotateCw, Send, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -62,7 +62,7 @@ export function ReportPanel({ audit, timedOut, onRestart }: { audit: AuditDetail
             {t('audits.web.report.slow')}
           </p>
           <Button size="sm" variant="outline" onClick={refresh}>
-            {t('audits.web.report.checkAgain')}
+            <RotateCw className="size-4" aria-hidden /> {t('audits.web.report.checkAgain')}
           </Button>
         </div>
       )}
@@ -86,12 +86,12 @@ export function ReportPanel({ audit, timedOut, onRestart }: { audit: AuditDetail
         </Button>
         {canPerform && s === 'failed' && (
           <Button variant="outline" disabled={retry.isPending} onClick={() => retry.mutate()}>
-            {t('audits.actions.retryReport')}
+            <RotateCw className="size-4" aria-hidden /> {t('audits.actions.retryReport')}
           </Button>
         )}
         {canPerform && s === 'ready' && (
           <Button variant="outline" onClick={() => setResending(true)}>
-            {t('audits.actions.resendReport')}
+            <RotateCw className="size-4" aria-hidden /> {t('audits.actions.resendReport')}
           </Button>
         )}
       </div>
@@ -121,10 +121,10 @@ function ResendDialog({ audit, onClose, onSent }: { audit: AuditDetail; onClose:
         <FormError message={send.error ? errorText(t, send.error) : null} />
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button disabled={emails.length === 0 || send.isPending} onClick={() => send.mutate()}>
-            {t('audits.web.report.send')}
+            <Send className="size-4" aria-hidden /> {t('audits.web.report.send')}
           </Button>
         </DialogFooter>
       </DialogContent>

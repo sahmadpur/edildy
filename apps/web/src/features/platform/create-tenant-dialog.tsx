@@ -1,3 +1,4 @@
+import { Send, X } from 'lucide-react';
 import { createTenantInputSchema, LOCALES } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -86,10 +87,10 @@ export function CreateTenantDialog({ onClose, onCreated }: { onClose: () => void
         <FormError message={error} />
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button onClick={() => void submit()} disabled={busy}>
-            {t('platform.create.submit')}
+            <Send className="size-4" aria-hidden /> {t('platform.create.submit')}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { changeCredentialInputSchema } from '@edildy/contracts';
 import { useState } from 'react';
@@ -34,7 +35,7 @@ export function ChangePasswordForm() {
       <TextField form={form} name="newSecret" label={t('settings.password.next')} type="password" autoComplete="new-password" required />
       <FormError message={error} />
       <Button type="submit" disabled={form.formState.isSubmitting}>
-        {t('settings.password.submit')}
+        <Send className="size-4" aria-hidden /> {t('settings.password.submit')}
       </Button>
     </form>
   );

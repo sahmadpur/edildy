@@ -1,4 +1,4 @@
-import { CircleAlert, Inbox, type LucideIcon } from 'lucide-react';
+import { CircleAlert, Inbox, RotateCw, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -41,7 +41,7 @@ export function ErrorState({ message, onRetry, className }: { message: string; o
       <span className="flex-1">{message}</span>
       {onRetry && (
         <Button size="sm" variant="outline" onClick={onRetry}>
-          {t('common.retry')}
+          <RotateCw className="size-4" aria-hidden /> {t('common.retry')}
         </Button>
       )}
     </div>

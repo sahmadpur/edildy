@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { ROOT_SITE_LEVEL, siteLevelAllowed, type SiteTypeDto } from '@edildy/contracts';
 import { alias } from 'drizzle-orm/pg-core';
-import { asc, eq, max } from 'drizzle-orm';
+import { asc, eq, isNotNull, max } from 'drizzle-orm';
 import { AppError } from '../common/app-error';
 import { AuditService } from '../db/audit.service';
-import { DbService } from '../db/db.service';
+import { DbService, type Tx } from '../db/db.service';
 import { sites, siteTypes } from '../db/schema';
 import type { CreateSiteTypeDto, ReorderSiteTypesDto, UpdateSiteTypeDto } from './dto';
 import { lockSiteTree } from './sites.service';
@@ -15,6 +15,16 @@ const toDto = (r: typeof siteTypes.$inferSelect): SiteTypeDto => ({ id: r.id, na
  * Structure types and their levels (feedback 2026-11-27): `sort_order` is the level, 0 for the root type (Filial),
  * which can be neither deactivated nor moved; the others are reordered as a whole.
  */
+/**
+ * Once places exist inside the branches the structure levels are fixed (owner feedback of 5 Dec 2026, point 16): no new
+ * level, no reorder, no switching one on or off. Renames stay allowed. This replaces the 27 Nov rule, which allowed a
+ * reorder unless it broke an existing parent/child pair.
+ */
+async function assertLevelsUnlocked(tx: Tx): Promise<void> {
+  const [used] = await tx.select({ id: sites.id }).from(sites).where(isNotNull(sites.parentId)).limit(1);
+  if (used) throw new AppError('SITE_TYPES_LOCKED');
+}
+
 @Injectable()
 export class SiteTypesService {
   constructor(
@@ -32,6 +42,7 @@ export class SiteTypesService {
     const tx = this.db.tx();
     const { tenantId } = this.db.context();
     await lockSiteTree(tx, tenantId);
+    await assertLevelsUnlocked(tx);
     const [last] = await tx.select({ level: max(siteTypes.sortOrder) }).from(siteTypes);
     const sortOrder = last?.level === null || last?.level === undefined ? ROOT_SITE_LEVEL : last.level + 1;
     const [row] = await tx.insert(siteTypes).values({ tenantId, name: input.name, sortOrder }).returning();
@@ -45,6 +56,8 @@ export class SiteTypesService {
     const [existing] = await tx.select().from(siteTypes).where(eq(siteTypes.id, id));
     if (!existing) throw new AppError('NOT_FOUND');
     if (input.active === false && existing.sortOrder === ROOT_SITE_LEVEL) throw new AppError('SITE_TYPE_ROOT');
+    // A rename is always fine; switching a level on or off is not once the structure is in use (point 16).
+    if (input.active !== undefined && input.active !== existing.active) await assertLevelsUnlocked(tx);
     const [row] = await tx.update(siteTypes).set({ name: input.name, active: input.active }).where(eq(siteTypes.id, id)).returning();
     const dto = toDto(row!);
     await this.audit.record({ action: 'site_type.updated', entityType: 'site_type', entityId: id, before: toDto(existing), after: dto });
@@ -58,6 +71,7 @@ export class SiteTypesService {
   async reorder(input: ReorderSiteTypesDto): Promise<SiteTypeDto[]> {
     const tx = this.db.tx();
     await lockSiteTree(tx, this.db.context().tenantId);
+    await assertLevelsUnlocked(tx);
     const types = await tx.select().from(siteTypes);
     const others = types.filter((ty) => ty.sortOrder !== ROOT_SITE_LEVEL);
     const ids = new Set(input.ids);

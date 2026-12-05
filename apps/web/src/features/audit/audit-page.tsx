@@ -1,3 +1,4 @@
+import { ChevronDown, Eye } from 'lucide-react';
 import { AUDIT_ACTIONS, AUDIT_ENTITY_TYPES, type AuditEntryDto, toListParam } from '@edildy/contracts';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { Fragment, useState } from 'react';
@@ -122,7 +123,7 @@ export function AuditPage() {
                     aria-expanded={open === e.id}
                     onClick={() => setOpen(open === e.id ? null : e.id)}
                   >
-                    {t('audit.showChanges')}
+                    <Eye className="size-4" aria-hidden /> {t('audit.showChanges')}
                   </Button>
                 </TableCell>
               </TableRow>
@@ -151,7 +152,7 @@ export function AuditPage() {
             disabled={entries.isFetchingNextPage}
             onClick={() => void entries.fetchNextPage()}
           >
-            {t('common.loadMore')}
+            <ChevronDown className="size-4" aria-hidden /> {t('common.loadMore')}
           </Button>
         </div>
       )}

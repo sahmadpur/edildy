@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import type { DeliveryChannel, MessageDetail, MessageSummary } from '@edildy/contracts';
 import { Link } from '@tanstack/react-router';
 import type { TFunction } from 'i18next';
@@ -62,7 +63,7 @@ export function MessageHistory() {
       )}
       {messages.hasNextPage && (
         <Button variant="outline" className="w-fit" disabled={messages.isFetchingNextPage} onClick={() => void messages.fetchNextPage()}>
-          {t('notifications.messages.more')}
+          <ChevronDown className="size-4" aria-hidden /> {t('notifications.messages.more')}
         </Button>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SHIFT_MAX_RANGES, type ShiftDto, type ShiftRange, shiftRangesSchema, type SiteDto } from '@edildy/contracts';
-import { Plus, X } from 'lucide-react';
+import { Check, Plus, X } from 'lucide-react';
 import { useState } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -120,10 +120,10 @@ export function ShiftDialog({ shift, sites, onClose, onSubmit }: Props) {
           <FormError message={error} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>
-              {t('common.cancel')}
+              <X className="size-4" aria-hidden /> {t('common.cancel')}
             </Button>
             <Button type="submit" disabled={form.formState.isSubmitting}>
-              {t('common.save')}
+              <Check className="size-4" aria-hidden /> {t('common.save')}
             </Button>
           </DialogFooter>
         </form>

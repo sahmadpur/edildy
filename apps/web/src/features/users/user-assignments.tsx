@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import type { SiteDto, TeamDto, UserDto } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -60,7 +61,7 @@ export function UserAssignments({ user, sites, teams, canManage, onSaved }: Prop
               }
             }}
           >
-            {t('users.detail.saveAssignments')}
+            <Check className="size-4" aria-hidden /> {t('users.detail.saveAssignments')}
           </Button>
         </div>
       )}

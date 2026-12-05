@@ -1,3 +1,4 @@
+import { Send, X } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import { AUDIT_LIMITS, AUDIT_RESULTS, type AuditDetail, type AuditResult, type FinishAuditInput, reportRecipients } from '@edildy/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -28,7 +29,7 @@ export function AuditActions({ audit, missing, onIncomplete }: { audit: AuditDet
   return (
     <>
       <Button variant="outline" onClick={() => setDialog('cancel')}>
-        {t('audits.actions.cancel')}
+        <X className="size-4" aria-hidden /> {t('audits.actions.cancel')}
       </Button>
       <Button disabled={audit.paused} onClick={() => (missing.length > 0 ? onIncomplete(missing) : setDialog('finish'))}>
         {t('audits.actions.finish')}
@@ -124,10 +125,10 @@ function FinishDialog({ audit, onClose, onIncomplete }: { audit: AuditDetail; on
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button disabled={result === null || finish.isPending} onClick={submit}>
-            {t('audits.web.finish.submit')}
+            <Send className="size-4" aria-hidden /> {t('audits.web.finish.submit')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -160,10 +161,10 @@ function CancelAuditDialog({ audit, onClose }: { audit: AuditDetail; onClose: ()
         <FormError message={cancel.error ? errorText(t, cancel.error) : null} />
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.close')}
+            <X className="size-4" aria-hidden /> {t('common.close')}
           </Button>
           <Button variant="destructive" disabled={!reason.trim() || cancel.isPending} onClick={() => cancel.mutate()}>
-            {t('audits.web.cancel.submit')}
+            <Send className="size-4" aria-hidden /> {t('audits.web.cancel.submit')}
           </Button>
         </DialogFooter>
       </DialogContent>

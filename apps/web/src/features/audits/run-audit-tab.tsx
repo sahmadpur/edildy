@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react';
 import { canStartAudit, type OccurrenceDetail } from '@edildy/contracts';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -42,7 +43,7 @@ function RunAudit({ occurrence, executionId }: { occurrence: OccurrenceDetail; e
         <p className="text-muted-foreground">{t('audits.noAudit')}</p>
         {startable && (
           <Button className="w-fit" disabled={start.isPending} onClick={() => start.mutate(executionId, { onError: (e) => toast.error(errorText(t, e)) })}>
-            {t('audits.actions.start')}
+            <Play className="size-4" aria-hidden /> {t('audits.actions.start')}
           </Button>
         )}
       </div>

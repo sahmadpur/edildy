@@ -1,3 +1,4 @@
+import { ChevronDown, Pencil, RotateCcw } from 'lucide-react';
 import { toListParam } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -128,12 +129,12 @@ export function UsersPage({ tabs }: { tabs?: ReactNode } = {}) {
                 <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
                   <div className="flex justify-end gap-1">
                     <Button size="sm" variant="ghost" onClick={() => void navigate({ to: '/users/$userId', params: { userId: u.id } })}>
-                      {t('common.edit')}
+                      <Pencil className="size-4" aria-hidden /> {t('common.edit')}
                     </Button>
                     {u.id !== me.user.id &&
                       (u.status === 'deactivated' ? (
                         <Button size="sm" variant="ghost" onClick={() => void toggle(() => api.users.reactivate(u.id))}>
-                          {t('users.detail.reactivate')}
+                          <RotateCcw className="size-4" aria-hidden /> {t('users.detail.reactivate')}
                         </Button>
                       ) : (
                         <ConfirmButton
@@ -162,7 +163,7 @@ export function UsersPage({ tabs }: { tabs?: ReactNode } = {}) {
       {users.hasNextPage && (
         <div className="mt-4 flex justify-center">
           <Button variant="outline" disabled={users.isFetchingNextPage} onClick={() => void users.fetchNextPage()}>
-            {t('common.loadMore')}
+            <ChevronDown className="size-4" aria-hidden /> {t('common.loadMore')}
           </Button>
         </div>
       )}

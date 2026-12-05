@@ -8,15 +8,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-[var(--tp-primary-deep)]",
+        // Every button is a contour with text (owner feedback of 5 Dec 2026, point 14): the colour is the border and the
+        // text, the fill only tints on hover. Primary is the brand blue, destructive the deep red #6B0F1A.
+        default:
+          "border-primary bg-transparent text-primary hover:bg-primary/10 aria-expanded:bg-primary/10",
         outline:
-          "border-input bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "border-input bg-card text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "border-status-active-text/50 bg-transparent text-status-active-text hover:bg-status-active-soft aria-expanded:bg-status-active-soft",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+          "border-border/70 bg-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
-          "bg-status-bad-soft text-status-bad-text hover:bg-destructive hover:text-white focus-visible:border-destructive/40 focus-visible:ring-destructive/20",
+          "border-status-bad-text bg-transparent text-status-bad-text hover:bg-status-bad-soft focus-visible:border-destructive/40 focus-visible:ring-destructive/20",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

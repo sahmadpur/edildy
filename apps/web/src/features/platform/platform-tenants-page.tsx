@@ -1,3 +1,4 @@
+import { Plus, RotateCcw } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import type { PlatformTenantDto } from '@edildy/contracts';
 import { formatDateTime, formatLocalDate } from '@edildy/i18n';
@@ -87,7 +88,7 @@ export function PlatformTenantsTable({ tenants, onSuspend, onReactivate, onOpenC
                 />
               ) : (
                 <Button variant="outline" onClick={() => void onReactivate(tn.id)}>
-                  {t('platform.tenants.reactivate')}
+                  <RotateCcw className="size-4" aria-hidden /> {t('platform.tenants.reactivate')}
                 </Button>
               )}
             </TableCell>
@@ -127,7 +128,7 @@ export function PlatformTenantsPage() {
     <div className="grid gap-4">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{t('platform.tenants.title')}</h1>
-        <Button onClick={() => setCreating(true)}>{t('platform.tenants.create')}</Button>
+        <Button onClick={() => setCreating(true)}><Plus className="size-4" aria-hidden /> {t('platform.tenants.create')}</Button>
       </div>
       <Input
         type="search"

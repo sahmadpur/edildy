@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type RoleDto, updateUserInputSchema, type UserDto } from '@edildy/contracts';
 import { useState } from 'react';
@@ -90,7 +91,7 @@ export function UserProfileForm({ user, roles, managers, isSelf, canManage, onSa
       {canManage && (
         <div>
           <Button type="submit" disabled={form.formState.isSubmitting}>
-            {t('common.save')}
+            <Check className="size-4" aria-hidden /> {t('common.save')}
           </Button>
         </div>
       )}

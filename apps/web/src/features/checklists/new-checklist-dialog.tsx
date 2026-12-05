@@ -1,3 +1,4 @@
+import { Plus, X } from 'lucide-react';
 import { TEMPLATE_CATEGORIES, type CreateChecklistInput, type TemplateCategory, type TemplateSummary } from '@edildy/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -133,10 +134,10 @@ export function NewChecklistDialog({ open, onOpenChange, initialMode = 'blank', 
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button disabled={busy} onClick={() => void submit()}>
-            {t('common.create')}
+            <Plus className="size-4" aria-hidden /> {t('common.create')}
           </Button>
         </DialogFooter>
       </DialogContent>

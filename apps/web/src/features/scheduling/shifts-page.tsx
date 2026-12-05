@@ -1,3 +1,4 @@
+import { Pencil, RotateCcw } from 'lucide-react';
 import { formatShiftRanges, type ShiftDto } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
@@ -71,7 +72,7 @@ export function ShiftsPage({ tabs }: { tabs?: ReactNode } = {}) {
                 {canManage && (
                   <div className="flex justify-end gap-1">
                     <Button size="sm" variant="ghost" onClick={() => setEditing(s)}>
-                      {t('common.edit')}
+                      <Pencil className="size-4" aria-hidden /> {t('common.edit')}
                     </Button>
                     {s.active ? (
                       <ConfirmButton
@@ -84,7 +85,7 @@ export function ShiftsPage({ tabs }: { tabs?: ReactNode } = {}) {
                       />
                     ) : (
                       <Button size="sm" variant="ghost" onClick={() => void toggle(s)}>
-                        {t('common.reactivate')}
+                        <RotateCcw className="size-4" aria-hidden /> {t('common.reactivate')}
                       </Button>
                     )}
                   </div>

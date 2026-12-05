@@ -1,3 +1,4 @@
+import { Check, Plus, X } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { createWorkerInputSchema, type UserWithSecret } from '@edildy/contracts';
 import { useState } from 'react';
@@ -95,7 +96,7 @@ export function CreateWorkerDialog({ open, onOpenChange, orgCode, onCreated }: P
           <>
             <SecretBlock orgCode={orgCode} username={created.username} secret={created.secret} />
             <DialogFooter>
-              <Button onClick={() => close(false)}>{t('users.secret.done')}</Button>
+              <Button onClick={() => close(false)}><Check className="size-4" aria-hidden /> {t('users.secret.done')}</Button>
             </DialogFooter>
           </>
         ) : (
@@ -187,10 +188,10 @@ export function CreateWorkerDialog({ open, onOpenChange, orgCode, onCreated }: P
             <FormError message={canSeeRoles ? error : t('users.form.rolesViewRequired')} />
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => close(false)}>
-                {t('common.cancel')}
+                <X className="size-4" aria-hidden /> {t('common.cancel')}
               </Button>
               <Button type="submit" disabled={!canSeeRoles || form.formState.isSubmitting}>
-                {t('common.create')}
+                <Plus className="size-4" aria-hidden /> {t('common.create')}
               </Button>
             </DialogFooter>
           </form>

@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { PROBLEM_SEVERITIES, type ProblemSeverity, type ReportFiltersQuery as ReportFilters } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -95,7 +96,7 @@ export function ProblemsTab({ filters, severity, onSeverity }: { filters: Report
       )}
       {problems.hasNextPage && (
         <Button variant="outline" className="w-fit" disabled={problems.isFetchingNextPage} onClick={() => void problems.fetchNextPage()}>
-          {t('reports.table.more')}
+          <ChevronDown className="size-4" aria-hidden /> {t('reports.table.more')}
         </Button>
       )}
       {run && <RunDrawer id={run} tab="execution" onClose={() => setRun(null)} />}

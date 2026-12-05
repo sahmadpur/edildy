@@ -79,6 +79,17 @@
   --shadow-raised: var(--tp-shadow-raised);
 }
 
+:root:not(.dark):not([data-theme='dark']) {
+  /*
+   * Owner feedback of 5 Dec 2026 (point 15): status chips are outlined on white, bad statuses in #6B0F1A, good ones in
+   * #355834 (light theme only; dark keeps the brand's lighter shades, which these would vanish against).
+   */
+  --tp-bad-text: #6b0f1a;
+  --tp-bad-solid: #6b0f1a;
+  --tp-ok-text: #355834;
+  --tp-ok-solid: #355834;
+}
+
 :root {
   /* Kept for components that read the raw shadcn variables (charts, sonner). */
   --background: var(--tp-canvas);
@@ -135,8 +146,10 @@
   background-color: var(--tp-late-soft);
 }
 
+/* Outlined like the badges since 5 Dec 2026 (point 15): white fill, the status colour on the border and the text. */
 @utility status-chip-* {
-  background-color: --value(--color-status-*-soft);
+  background-color: var(--color-card);
+  border: 1px solid --value(--color-status-*-text);
   color: --value(--color-status-*-text);
 }
 
@@ -223,30 +236,30 @@
   }
 
   /* Page actions on the tab line (feedback 2026-11-14): a tab key's size and corners, in the primary colour. */
+  /* Since 5 Dec 2026 (point 14) a contour with text, like every button: the primary blue on the border and the words. */
   .tp-tab-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     height: 32px;
     padding: 0 14px;
     border-radius: 9px;
-    border: 1px solid color-mix(in oklab, var(--tp-primary) 80%, black);
-    color: var(--tp-on-primary);
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--tp-primary) 88%, white) 0%,
-      var(--tp-primary) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.25),
-      0 1px 2px rgb(2 27 43 / 0.18),
-      0 3px 8px -2px rgb(2 27 43 / 0.2);
+    border: 1px solid var(--tp-primary);
+    color: var(--tp-primary);
+    background: transparent;
     transition:
-      filter 160ms ease,
+      background-color 160ms ease,
       transform 120ms ease;
+  }
+  :is(.dark, [data-theme='dark']) .tp-tab-action {
+    border-color: var(--tp-focus);
+    color: var(--tp-focus);
   }
   .tp-tab-action + .tp-tab-action {
     margin-left: 4px;
   }
   .tp-tab-action:hover:not(:disabled) {
-    filter: brightness(1.06);
+    background: color-mix(in oklab, var(--tp-primary) 10%, transparent);
   }
   .tp-tab-action:active:not(:disabled) {
     transform: translateY(1px);

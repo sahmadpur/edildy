@@ -2,7 +2,7 @@ import { CALENDAR_FILTER_STATUSES, type CalendarItem, type CalendarStatus, isWho
 import { formatLocalDate, formatMonthYear } from '@edildy/i18n';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import { type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { addMonths, monthGrid, monthOf } from '@/components/month-grid';
@@ -213,7 +213,7 @@ export function CalendarPage({ tabs, initialDate, initialOccurrenceId, initialTa
             <ChevronLeft />
           </Button>
           <Button variant="outline" onClick={() => setMonth(monthOf(today))}>
-            {t('scheduling.calendar.today')}
+            <CalendarDays className="size-4" aria-hidden /> {t('scheduling.calendar.today')}
           </Button>
           <Button variant="outline" size="icon" aria-label={t('scheduling.calendar.next')} title={t('scheduling.calendar.next')} onClick={() => setMonth(addMonths(month, 1))}>
             <ChevronRight />

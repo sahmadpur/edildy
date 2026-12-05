@@ -1,3 +1,4 @@
+import { Ban, Check, X } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -51,7 +52,8 @@ export function ConfirmButton({
       >
         {icon ?? (
           <>
-            {leadingIcon}
+            {/* Every button shows an icon (point 14, 5 Dec 2026): a destructive one without its own gets a ban sign. */}
+            {leadingIcon ?? (variant === 'destructive' ? <Ban className="size-4" aria-hidden /> : null)}
             {label}
           </>
         )}
@@ -64,7 +66,7 @@ export function ConfirmButton({
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
-              {t('common.cancel')}
+              <X className="size-4" aria-hidden /> {t('common.cancel')}
             </Button>
             <Button
               variant={variant === 'destructive' ? 'destructive' : 'default'}
@@ -79,7 +81,7 @@ export function ConfirmButton({
                 }
               }}
             >
-              {t('common.confirm')}
+              <Check className="size-4" aria-hidden /> {t('common.confirm')}
             </Button>
           </DialogFooter>
         </DialogContent>

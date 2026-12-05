@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { forgotPasswordInputSchema } from '@edildy/contracts';
 import { Link } from '@tanstack/react-router';
@@ -38,7 +39,7 @@ export function ForgotPasswordPage() {
           <TextField form={form} name="email" label={t('auth.forgot.email')} type="email" autoComplete="email" required />
           <FormError message={error} />
           <Button type="submit" disabled={form.formState.isSubmitting}>
-            {t('auth.forgot.submit')}
+            <Send className="size-4" aria-hidden /> {t('auth.forgot.submit')}
           </Button>
         </>
       )}

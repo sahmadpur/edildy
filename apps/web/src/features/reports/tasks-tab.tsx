@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { type ReportFiltersQuery as ReportFilters, TASK_STATUSES } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -74,7 +75,7 @@ export function TasksTab({ filters }: { filters: ReportFilters }) {
       )}
       {tasks.hasNextPage && (
         <Button variant="outline" className="w-fit" disabled={tasks.isFetchingNextPage} onClick={() => void tasks.fetchNextPage()}>
-          {t('reports.table.more')}
+          <ChevronDown className="size-4" aria-hidden /> {t('reports.table.more')}
         </Button>
       )}
       {open && <ReportTaskDrawer id={open} onClose={() => setOpen(null)} />}

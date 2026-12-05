@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import { PROBLEM_REPORT_LIMITS, type ProblemReportDto } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -54,10 +55,10 @@ export function CloseReportDialog({ report, onClose }: { report: ProblemReportDt
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={close.isPending}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button onClick={() => void submit()} disabled={close.isPending}>
-            {t('executions.reportsTab.closeSave')}
+            <Check className="size-4" aria-hidden /> {t('executions.reportsTab.closeSave')}
           </Button>
         </DialogFooter>
       </DialogContent>

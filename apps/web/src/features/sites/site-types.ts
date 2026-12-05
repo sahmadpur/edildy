@@ -53,3 +53,19 @@ export const hasLowerLevel = (types: readonly SiteTypeDto[], typeId: string): bo
 };
 
 export const isRootType = (ty: SiteTypeDto): boolean => ty.sortOrder === ROOT_SITE_LEVEL;
+
+/**
+ * One colour per structure level (Filiallar redesign, 5 Dec 2026): the ruler above the tree and each place's level dot
+ * share it, so a place reads against the structure at a glance. From the brand palette, repeating past five levels.
+ */
+const LEVEL_TONES = ['var(--tp-deep)', 'var(--tp-primary)', 'var(--tp-saffron)', 'var(--tp-ok-solid)', 'var(--tp-audit-solid)'];
+export const levelTone = (level: number | undefined): string => LEVEL_TONES[(level ?? 0) % LEVEL_TONES.length]!;
+
+/** Whether `dragged` may go inside `target`: not into itself or its own subtree, and only to a lower level (point 16). */
+export function canDropInside(types: readonly SiteTypeDto[], dragged: SiteDto, target: SiteDto): boolean {
+  if (target.id === dragged.id || target.path === dragged.path || target.path.startsWith(`${dragged.path}.`)) return false;
+  if (dragged.parentId === target.id) return false;
+  const parentLevel = levelOf(types, target.typeId);
+  const level = levelOf(types, dragged.typeId);
+  return parentLevel !== undefined && level !== undefined && siteLevelAllowed(parentLevel, level);
+}
