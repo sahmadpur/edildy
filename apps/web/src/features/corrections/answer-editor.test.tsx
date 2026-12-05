@@ -71,10 +71,10 @@ describe('AnswerEditor', () => {
 
   it('reads and writes a date-time answer on the tenant clock, and a date as it is', () => {
     const at = newItem('datetime') as DateTimeItem;
-    at.label = 'Yoxlama vaxtı';
+    at.label = 'İcra vaxtı';
     const onAnswer = vi.fn();
     render(<Harness item={at} initial={{ datetime: '2026-11-02T05:30:00.000Z' }} onAnswer={onAnswer} />);
-    const input = screen.getByLabelText('Yoxlama vaxtı');
+    const input = screen.getByLabelText('İcra vaxtı');
     expect(input).toHaveValue('2026-11-02T09:30');
     fireEvent.change(input, { target: { value: '2026-11-02T18:45' } });
     expect(onAnswer).toHaveBeenLastCalledWith({ datetime: '2026-11-02T14:45:00.000Z' });

@@ -98,7 +98,7 @@ export const reportRun = (over: Partial<ReportRun> = {}): ReportRun => ({
   executionId: null,
   localDate: TODAY,
   dueAt: '2026-11-04T06:00:00.000Z',
-  checklist: { id: IDS.checklist, name: 'Açılış yoxlaması' },
+  checklist: { id: IDS.checklist, name: 'Açılış icrası' },
   site: { id: IDS.zoneA, name: 'Zona A1' },
   status: 'overdue',
   assignees: [AYNUR, KAMRAN],
@@ -144,7 +144,7 @@ export const reportProblem = (over: Partial<ReportProblem> = {}): ReportProblem 
     siteId: IDS.zoneA,
     siteName: 'Zona A1',
     checklistId: IDS.checklist,
-    checklistName: 'Açılış yoxlaması',
+    checklistName: 'Açılış icrası',
     itemLabel: 'Soyuducunun temperaturu',
     note: 'Kondisioner xarabdır',
     executorName: 'Aynur Quliyeva',
@@ -202,7 +202,7 @@ export const SITES: SiteDto[] = [
 
 const checklist = (over: Partial<ChecklistSummary>): ChecklistSummary => ({
   id: IDS.checklist,
-  name: 'Açılış yoxlaması',
+  name: 'Açılış icrası',
   description: null,
   category: null,
   status: 'active',
@@ -212,7 +212,7 @@ const checklist = (over: Partial<ChecklistSummary>): ChecklistSummary => ({
   updatedAt: '2026-11-01T08:00:00.000Z',
   ...over,
 });
-export const CHECKLISTS: ChecklistSummary[] = [checklist({}), checklist({ id: IDS.oldChecklist, name: 'Köhnə yoxlama', status: 'deactivated' })];
+export const CHECKLISTS: ChecklistSummary[] = [checklist({}), checklist({ id: IDS.oldChecklist, name: 'Köhnə icra', status: 'deactivated' })];
 
 /** The signed-in user as `useMe()` returns it in the report tests. */
 export const meWith = (permissions: readonly string[], tenant: { timezone?: string } = {}) => ({

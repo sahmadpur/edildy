@@ -57,7 +57,7 @@ describe('Team run screen', () => {
     mockOccurrence.mockResolvedValue(occurrenceDetail());
     mockExecution.mockResolvedValue(executionDetail(c));
     await open();
-    expect(await screen.findByText('Açılış yoxlaması')).toBeTruthy();
+    expect(await screen.findByText('Açılış icrası')).toBeTruthy();
     expect(screen.getByText('Bakı filialı 1')).toBeTruthy();
     expect(screen.getByLabelText('Tarix: 02.11.2026')).toBeTruthy();
     for (const badge of ['Tamamlanıb', 'Gecikib', 'Telefon saatı şübhəlidir']) expect(screen.getByText(badge)).toBeTruthy();

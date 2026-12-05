@@ -37,7 +37,7 @@ describe('RunsTab', () => {
     expect(mocks.api.reports.runs).toHaveBeenCalledWith({ ...FILTERS, bucket: 'all' });
     expect(rows).toHaveLength(3);
     // Overdue and never started: both assignees, no times, no score.
-    for (const text of [formatLocalDate(TODAY), '10:00', 'Açılış yoxlaması', 'Zona A1', 'Gecikib', 'Aynur Quliyeva, Kamran Əliyev']) expect(rows[1]).toHaveTextContent(text);
+    for (const text of [formatLocalDate(TODAY), '10:00', 'Açılış icrası', 'Zona A1', 'Gecikib', 'Aynur Quliyeva, Kamran Əliyev']) expect(rows[1]).toHaveTextContent(text);
     // Completed offline by Aynur at 09:40 and received at 13:00: the executor only, both times, score and flags.
     for (const text of ['Tamamlanıb', 'Aynur Quliyeva', '09:40', 'Serverə çatıb:', '13:00', '87,5%', 'Telefon saatı şübhəlidir', 'Kritik: 1']) {
       expect(rows[2]).toHaveTextContent(text);
@@ -48,7 +48,7 @@ describe('RunsTab', () => {
   it('switches the bucket with the chips', async () => {
     const onBucket = vi.fn();
     renderWithRouter(<RunsTab filters={FILTERS} bucket="overdue" onBucket={onBucket} />);
-    const chips = await screen.findByRole('group', { name: 'Yoxlamalar' });
+    const chips = await screen.findByRole('group', { name: 'İcralar' });
     expect(within(chips).getAllByRole('button').map((b) => b.textContent)).toEqual(['Hamısı', 'Planlanmış', 'Tamamlanan', 'Gecikən', 'Problemli', 'Gecikmiş', 'Yarımçıq', 'Buraxılmış', 'Davam edən']);
     expect(within(chips).getByRole('button', { name: 'Gecikmiş' })).toHaveAttribute('aria-pressed', 'true');
     expect(within(chips).getByRole('button', { name: 'Hamısı' })).toHaveAttribute('aria-pressed', 'false');
@@ -69,7 +69,7 @@ describe('RunsTab', () => {
   it('opens a run in the run drawer on its overview', async () => {
     renderWithRouter(<RunsTab filters={FILTERS} bucket="all" onBucket={vi.fn()} />);
     const rows = await screen.findAllByRole('row');
-    await userEvent.click(within(rows[1]!).getByRole('button', { name: 'Açılış yoxlaması' }));
+    await userEvent.click(within(rows[1]!).getByRole('button', { name: 'Açılış icrası' }));
     const drawer = await screen.findByRole('dialog');
     expect(await within(drawer).findByRole('tab', { name: 'Ümumi' })).toHaveAttribute('aria-selected', 'true');
     expect(mocks.api.occurrences.get).toHaveBeenCalledWith(IDS.run);

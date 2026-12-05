@@ -88,7 +88,7 @@ describe('ReviewScreen', () => {
   it('says when the task no longer awaits review', async () => {
     mockGet.mockResolvedValue(awaiting({ status: 'completed', canReview: false }));
     await opened();
-    expect(await screen.findByText('Bu tapşırıq artıq yoxlama gözləmir.')).toBeTruthy();
+    expect(await screen.findByText('Bu tapşırıq artıq təsdiq gözləmir.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Təsdiqlə' })).toBeNull();
   });
 
@@ -113,7 +113,7 @@ describe('ReviewScreen', () => {
   it('offers no decision when the server says the caller cannot review this task', async () => {
     mockGet.mockResolvedValue(awaiting({ canReview: false }));
     await opened();
-    expect(await screen.findByText('Bu tapşırıq artıq yoxlama gözləmir.')).toBeTruthy();
+    expect(await screen.findByText('Bu tapşırıq artıq təsdiq gözləmir.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Təsdiqlə' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Geri qaytar' })).toBeNull();
   });

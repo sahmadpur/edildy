@@ -65,7 +65,7 @@ describe('FinishScreen', () => {
     expect(screen.getByText('Problemlər: 1')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Tamamla' }));
     await eventually(async () => expect(await t.services.store.execution(id)).toMatchObject({ state: 'completed' }));
-    expect(alert).toHaveBeenCalledWith('Yoxlama bitdi.');
+    expect(alert).toHaveBeenCalledWith('İcra bitdi.');
     expect(mockReplace).toHaveBeenCalledWith('/');
     alert.mockRestore();
   });

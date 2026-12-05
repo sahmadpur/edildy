@@ -197,6 +197,13 @@
       "when": 1795788000000,
       "tag": "0027_site_type_levels",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796479200000,
+      "tag": "0028_icra_wording",
+      "breakpoints": true
     }
   ]
 }

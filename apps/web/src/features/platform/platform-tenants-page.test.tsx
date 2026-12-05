@@ -34,7 +34,7 @@ describe('PlatformTenantsTable', () => {
   it('opens a tenant\'s checklists', async () => {
     const onOpenChecklists = vi.fn();
     renderWithProviders(<PlatformTenantsTable tenants={[tenant('active')]} onSubscription={vi.fn()} onSuspend={vi.fn()} onReactivate={vi.fn()} onOpenChecklists={onOpenChecklists} onOpen={vi.fn()} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Yoxlama vərəqələri' }));
+    await userEvent.click(screen.getByRole('button', { name: 'İcra vərəqləri' }));
     expect(onOpenChecklists).toHaveBeenCalledWith('t1');
   });
 

@@ -80,9 +80,9 @@ describe('picker options', () => {
   });
 
   it('lists active checklists by name, deactivated ones only when asked or selected', () => {
-    expect(checklistOptions(CHECKLISTS, false).map((c) => c.name)).toEqual(['Açılış yoxlaması']);
-    expect(checklistOptions([...CHECKLISTS].reverse(), true).map((c) => c.name)).toEqual(['Açılış yoxlaması', 'Köhnə yoxlama']);
-    expect(checklistOptions(CHECKLISTS, false, [IDS.oldChecklist]).map((c) => c.name)).toEqual(['Açılış yoxlaması', 'Köhnə yoxlama']);
+    expect(checklistOptions(CHECKLISTS, false).map((c) => c.name)).toEqual(['Açılış icrası']);
+    expect(checklistOptions([...CHECKLISTS].reverse(), true).map((c) => c.name)).toEqual(['Açılış icrası', 'Köhnə icra']);
+    expect(checklistOptions(CHECKLISTS, false, [IDS.oldChecklist]).map((c) => c.name)).toEqual(['Açılış icrası', 'Köhnə icra']);
   });
 });
 

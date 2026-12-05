@@ -324,7 +324,7 @@ describe('failures', () => {
 
   it('parks a command refused with a 4xx, shows it red and moves on to the next execution', async () => {
     const h = await createHarness();
-    await h.seed(syncResponse({ occurrences: [occurrence(), occurrence({ id: OCC2, checklistName: 'Kassa yoxlaması' })], checklistVersions: [versionOf(h.c.content)] }));
+    await h.seed(syncResponse({ occurrences: [occurrence(), occurrence({ id: OCC2, checklistName: 'Kassa icrası' })], checklistVersions: [versionOf(h.c.content)] }));
     h.api.on('claim', async (b) => {
       if (b.occurrenceId === OCC) throw new ApiError(422, 'CLOCK_INVALID', 'errors.CLOCK_INVALID');
       return h.api.defaults.claim(b);
@@ -488,7 +488,7 @@ describe('refusals no retry can fix', () => {
 
   it.each(['NOT_FOUND', 'NOT_EXECUTOR'])('a claim refused with %s drops the execution\'s queued work and keeps it read-only with a note', async (code) => {
     const h = await createHarness();
-    await h.seed(syncResponse({ occurrences: [occurrence(), occurrence({ id: OCC2, checklistName: 'Kassa yoxlaması' })], checklistVersions: [versionOf(h.c.content)] }));
+    await h.seed(syncResponse({ occurrences: [occurrence(), occurrence({ id: OCC2, checklistName: 'Kassa icrası' })], checklistVersions: [versionOf(h.c.content)] }));
     h.api.on('claim', async (b) => {
       if (b.occurrenceId === OCC) throw new ApiError(code === 'NOT_FOUND' ? 404 : 403, code as never, `errors.${code}`);
       return h.api.defaults.claim(b);

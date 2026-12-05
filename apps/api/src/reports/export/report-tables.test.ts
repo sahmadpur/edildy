@@ -37,21 +37,21 @@ describe('report tables', () => {
   it('writes run rows with Azerbaijani statuses and the device and server times', () => {
     const run: ReportRun = {
       occurrenceId: ID, executionId: ID, localDate: '2026-11-02', dueAt: '2026-11-02T06:00:00.000Z',
-      checklist: { id: ID, name: 'Açılış yoxlaması' }, site: { id: ID, name: 'Zona A1' }, status: 'completed',
+      checklist: { id: ID, name: 'Açılış icrası' }, site: { id: ID, name: 'Zona A1' }, status: 'completed',
       assignees: [{ id: ID, fullName: 'Aynur' }, { id: ID, fullName: 'Kamran' }], executor: { id: ID, fullName: 'Kamran' },
       startedAt: '2026-11-02T04:10:00.000Z', completedAt: '2026-11-02T05:40:00.000Z', completedReceivedAt: '2026-11-04T05:00:00.000Z',
       score: 100, problemCount: 1, criticalCount: 0, late: false, clockSuspect: true, auditState: 'passed', corrected: true,
     };
     const t = runsTable([run], runsTitle('all'));
-    expect(t.title).toBe('Yoxlamalar');
+    expect(t.title).toBe('İcralar');
     expect(t.columns.map((c) => c.label)).toEqual([
-      'Tarix', 'Son vaxt', 'Yoxlama vərəqəsi', 'Filial', 'Status', 'İcraçılar', 'Yoxlayan', 'Başlanıb', 'Tamamlanıb (cihaz)', 'Serverə çatıb', 'Bal', 'Problemlər', 'Kritik', 'Gecikmə ilə', 'Saat şübhəli', 'Audit', 'Düzəliş edilib',
+      'Tarix', 'Son vaxt', 'İcra vərəqi', 'Filial', 'Status', 'İcraçılar', 'Yoxlayan', 'Başlanıb', 'Tamamlanıb (cihaz)', 'Serverə çatıb', 'Bal', 'Problemlər', 'Kritik', 'Gecikmə ilə', 'Saat şübhəli', 'Audit', 'Düzəliş edilib',
     ]);
     expect(t.rows[0]).toEqual([
-      '2026-11-02', '2026-11-02T06:00:00.000Z', 'Açılış yoxlaması', 'Zona A1', 'Tamamlanıb', 'Aynur, Kamran', 'Kamran',
+      '2026-11-02', '2026-11-02T06:00:00.000Z', 'Açılış icrası', 'Zona A1', 'Tamamlanıb', 'Aynur, Kamran', 'Kamran',
       '2026-11-02T04:10:00.000Z', '2026-11-02T05:40:00.000Z', '2026-11-04T05:00:00.000Z', 100, 1, 0, false, true, 'Audit uğurlu', true,
     ]);
-    expect(runsTitle('missed')).toBe('Yoxlamalar (Buraxılmış)');
+    expect(runsTitle('missed')).toBe('İcralar (Buraxılmış)');
   });
 
   it('joins a site’s ancestors and labels the Unassigned employee', () => {
@@ -66,12 +66,12 @@ describe('report tables', () => {
 
   it('writes problem and task rows with their Azerbaijani labels', () => {
     const problem = {
-      id: ID, executionId: ID, occurrenceId: ID, localDate: '2026-11-02', siteId: ID, siteName: 'Filial B', checklistId: ID, checklistName: 'Açılış yoxlaması',
+      id: ID, executionId: ID, occurrenceId: ID, localDate: '2026-11-02', siteId: ID, siteName: 'Filial B', checklistId: ID, checklistName: 'Açılış icrası',
       itemId: ID, itemLabel: 'Temperatur', source: 'manual', severity: 'critical', note: 'Kondisioner xarabdır', mediaIds: [], media: [],
       executorName: 'Nigar', createdAt: '2026-11-02T05:10:00.000Z', resolution: 'open', taskId: ID, executionState: 'completed', taskStatus: 'in_progress', clearedAt: null,
     } satisfies ReportProblem;
     expect(problemsTable([problem]).rows[0]).toEqual([
-      '2026-11-02', 'Filial B', 'Açılış yoxlaması', 'Temperatur', 'Kritik', 'Əl ilə qeyd', 'Kondisioner xarabdır', 'Nigar', '2026-11-02T05:10:00.000Z', 'Açıq', 'İcradadır',
+      '2026-11-02', 'Filial B', 'Açılış icrası', 'Temperatur', 'Kritik', 'Əl ilə qeyd', 'Kondisioner xarabdır', 'Nigar', '2026-11-02T05:10:00.000Z', 'Açıq', 'İcradadır',
     ]);
     const task: ReportTask = {
       id: ID, title: 'Qapını təmir et', priority: 'high', status: 'completed', site: null, assignee: null, team: { id: ID, name: 'Texniki xidmət' },
@@ -85,7 +85,7 @@ describe('report table languages', () => {
   it('labels the headings, columns and enum cells in English and Russian', () => {
     const run: ReportRun = {
       occurrenceId: ID, executionId: ID, localDate: '2026-11-02', dueAt: '2026-11-02T06:00:00.000Z',
-      checklist: { id: ID, name: 'Açılış yoxlaması' }, site: { id: ID, name: 'Zona A1' }, status: 'completed',
+      checklist: { id: ID, name: 'Açılış icrası' }, site: { id: ID, name: 'Zona A1' }, status: 'completed',
       assignees: [], executor: null, startedAt: null, completedAt: null, completedReceivedAt: null,
       score: null, problemCount: 0, criticalCount: 0, late: false, clockSuspect: false, auditState: 'passed', corrected: false,
     };

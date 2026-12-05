@@ -271,7 +271,7 @@ describe('execution translations', () => {
   it('uses the spec wording for the clock and the lost claim', () => {
     expect(az.errors.CLOCK_INVALID).toBe('Telefonun saatını yoxlayın.');
     expect(az.executions.alreadyClaimedBy.replace('{{name}}', 'Murad')).toBe(
-      'Bu yoxlama artıq Murad tərəfindən icra olunur',
+      'Bu icranı artıq Murad aparır',
     );
     expect(az.executions.flags.mediaPending).toContain('{{count}}');
   });
@@ -462,9 +462,9 @@ describe('mobile task translations', () => {
     expect(az.mobile.tasks.sections).toEqual({
       team: 'Komanda üçün',
       mine: 'Mənim',
-      inReview: 'Yoxlamada',
+      inReview: 'Təsdiqdə',
       done: 'Tamamlanıb',
-      review: 'Yoxlama',
+      review: 'Təsdiq',
     });
     expect(az.mobile.tasks.detail.accept).toBe('Qəbul et');
     expect(az.mobile.tasks.detail.start).toBe('Başla');
@@ -480,7 +480,7 @@ describe('task web translations', () => {
   it('has the strings the tasks page, the dialog, the drawer and the problems page use', () => {
     expect(az.tasks.page.tabs).toEqual({
       all: 'Hamısı',
-      review: 'Yoxlamamı gözləyir',
+      review: 'Təsdiqimi gözləyir',
       overdue: 'Gecikmiş',
       mine: 'Mənim yaratdıqlarım',
     });
@@ -502,7 +502,7 @@ describe('task web translations', () => {
     expect(az.tasks.problems.create).toBe('Tapşırıq yarat');
     // Part 1's keys are untouched.
     expect(az.tasks.flags.overdue).toBe('Gecikib');
-    expect(az.tasks.statuses.awaiting_review).toBe('Yoxlamada');
+    expect(az.tasks.statuses.awaiting_review).toBe('Təsdiq gözləyir');
   });
 });
 
@@ -534,10 +534,10 @@ describe('notification translations', () => {
   });
 
   it('uses the agreed wording and registers the nav, audit and role labels', () => {
-    expect(az.notifications.types['checklist.due_soon']).toBe('Yoxlamanın vaxtı yaxınlaşır');
+    expect(az.notifications.types['checklist.due_soon']).toBe('İcranın vaxtı yaxınlaşır');
     expect(az.notifications.types.manual).toBe('Admin mesajı');
     expect(az.notifications.groups).toEqual({
-      checklist: 'Yoxlamalar',
+      checklist: 'İcralar',
       problem: 'Problemlər',
       task: 'Tapşırıqlar',
       audit: 'Audit və düzəlişlər',
@@ -744,7 +744,7 @@ describe('report web translations', () => {
     expect(az.reports.picker.unknown).toBeTypeOf('string');
     expect(az.reports.picker.unknownEmployee).toBeTypeOf('string');
     expect(az.reports.tiles.link).toBe('{{label}}: {{value}}');
-    expect(az.reports.chart.table).toBe('Gündəlik yoxlama cədvəli');
+    expect(az.reports.chart.table).toBe('Gündəlik icra cədvəli');
     expect(az.reports.live.refresh).toBe('Yenilə');
     expect(az.reports.live.updatedAt).toBe('Son yenilənmə: {{time}}');
     expect(az.reports.table.more).toBe('Daha çox göstər');
@@ -754,7 +754,7 @@ describe('report web translations', () => {
     // Part 1's keys are untouched.
     expect(az.nav.home).toBe('Göstəricilər');
     expect(az.reports.export.thisTable).toBe('Bu cədvəl');
-    expect(az.reports.measures.completionHint).toBe('Vaxtı çatmış yoxlamalardan tamamlananların payı');
+    expect(az.reports.measures.completionHint).toBe('Vaxtı çatmış icralardan tamamlananların payı');
     expect(az.nav.reports).toBe('Hesabatlar');
   });
 });
@@ -907,7 +907,7 @@ describe('audit and correction translations', () => {
   });
 
   it('names the finished-run notification in every language, with the executor in its text', () => {
-    expect(az.notifications.templates['checklist.completed']).toEqual({ title: 'Yoxlama bitdi', body: '{{checklist}} — {{site}}: {{executor}}' });
+    expect(az.notifications.templates['checklist.completed']).toEqual({ title: 'İcra bitdi', body: '{{checklist}} — {{site}}: {{executor}}' });
     expect(en.notifications.templates['checklist.completed'].title).toBe('Check finished');
     expect(ru.notifications.templates['checklist.completed'].title).toBe('Проверка завершена');
     for (const t of [az, en, ru]) expect(t.notifications.types['checklist.completed']).toBe(t.notifications.templates['checklist.completed'].title);

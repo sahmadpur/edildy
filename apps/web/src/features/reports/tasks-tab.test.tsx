@@ -40,7 +40,7 @@ describe('TasksTab', () => {
     const counts = await screen.findByRole('region', { name: 'Tapşırıqlar' });
     expect(stat(counts, 'Yeni')).toHaveTextContent('1');
     expect(stat(counts, 'İcradadır')).toHaveTextContent('2');
-    expect(stat(counts, 'Yoxlamada')).toHaveTextContent('1');
+    expect(stat(counts, 'Təsdiq gözləyir')).toHaveTextContent('1');
     expect(stat(counts, 'Tamamlanıb')).toHaveTextContent('3');
     expect(stat(counts, 'Gecikmiş (açıq)')).toHaveTextContent('1');
     expect(stat(counts, 'Vaxtında tamamlanıb')).toHaveTextContent('2');

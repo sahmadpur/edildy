@@ -12,10 +12,10 @@ const TASK = '0192f1e2-7c3a-7b4d-8e5f-0a1b2c3d4e02';
 // 08:00–10:00 in Baku (UTC+4).
 const occurrence: OccurrenceTarget = {
   kind: 'occurrence', occurrenceId: OCC, assignmentId: OCC, localDate: '2026-11-02', startsAt: new Date('2026-11-02T04:00:00Z'),
-  dueAt: new Date('2026-11-02T06:00:00Z'), status: 'pending', checklistName: 'Açılış yoxlaması', siteName: 'Filial 1', timezone: 'Asia/Baku',
+  dueAt: new Date('2026-11-02T06:00:00Z'), status: 'pending', checklistName: 'Açılış icrası', siteName: 'Filial 1', timezone: 'Asia/Baku',
 };
 const problem: ProblemTarget = { kind: 'problem', problemId: OCC, severity: 'critical', note: 'Kondisioner xarabdır', occurrence };
-const assignment: AssignmentTarget = { kind: 'assignment', assignmentId: OCC, addedUserIds: [], checklistName: 'Açılış yoxlaması', siteName: 'Filial 1' };
+const assignment: AssignmentTarget = { kind: 'assignment', assignmentId: OCC, addedUserIds: [], checklistName: 'Açılış icrası', siteName: 'Filial 1' };
 const task: TaskTarget = {
   kind: 'task', taskId: TASK, title: 'Soyuducunun qapısını təmir edin', assigneeUserId: null, assigneeTeamId: null, createdByUserId: TASK,
   dueAt: new Date('2026-11-02T10:30:00Z'), timezone: 'Asia/Baku',
@@ -34,15 +34,15 @@ const nowhere = { targetKind: 'none', targetId: null, targetDate: null } as cons
 
 describe('renderNotification', () => {
   it.each([
-    ['checklist.assigned', assignment, 'Yeni yoxlama təyin edildi', 'Açılış yoxlaması — Filial 1', nowhere],
-    ['checklist.available', occurrence, 'Yoxlama başladı', 'Açılış yoxlaması — Filial 1. Son vaxt: 10:00.', onOccurrence],
-    ['checklist.due_soon', occurrence, 'Yoxlamanın vaxtı yaxınlaşır', 'Açılış yoxlaması — Filial 1. 10:00-dək tamamlayın.', onOccurrence],
-    ['checklist.overdue', occurrence, 'Yoxlama gecikir', 'Açılış yoxlaması — Filial 1. Son vaxt 10:00 idi (02.11.2026).', onOccurrence],
-    ['checklist.missed', occurrence, 'Yoxlama keçirilmədi', 'Açılış yoxlaması — Filial 1, 02.11.2026.', onOccurrence],
-    ['problem.recorded', { ...problem, severity: 'normal' }, 'Yeni problem', 'Filial 1, Açılış yoxlaması: Kondisioner xarabdır', onOccurrence],
-    ['problem.critical', problem, 'Kritik problem!', 'Filial 1, Açılış yoxlaması: Kondisioner xarabdır', onOccurrence],
+    ['checklist.assigned', assignment, 'Yeni icra təyin edildi', 'Açılış icrası — Filial 1', nowhere],
+    ['checklist.available', occurrence, 'İcra başladı', 'Açılış icrası — Filial 1. Son vaxt: 10:00.', onOccurrence],
+    ['checklist.due_soon', occurrence, 'İcranın vaxtı yaxınlaşır', 'Açılış icrası — Filial 1. 10:00-dək tamamlayın.', onOccurrence],
+    ['checklist.overdue', occurrence, 'İcra gecikir', 'Açılış icrası — Filial 1. Son vaxt 10:00 idi (02.11.2026).', onOccurrence],
+    ['checklist.missed', occurrence, 'İcra keçirilmədi', 'Açılış icrası — Filial 1, 02.11.2026.', onOccurrence],
+    ['problem.recorded', { ...problem, severity: 'normal' }, 'Yeni problem', 'Filial 1, Açılış icrası: Kondisioner xarabdır', onOccurrence],
+    ['problem.critical', problem, 'Kritik problem!', 'Filial 1, Açılış icrası: Kondisioner xarabdır', onOccurrence],
     ['task.assigned', task, 'Yeni tapşırıq', 'Soyuducunun qapısını təmir edin. Son vaxt: 02.11.2026 14:30.', onTask],
-    ['task.submitted', task, 'Tapşırıq yoxlamaya göndərildi', 'Soyuducunun qapısını təmir edin', onTask],
+    ['task.submitted', task, 'Tapşırıq təsdiqə göndərildi', 'Soyuducunun qapısını təmir edin', onTask],
     ['task.rejected', task, 'Tapşırıq geri qaytarıldı', 'Soyuducunun qapısını təmir edin', onTask],
     ['task.completed', task, 'Tapşırıq tamamlandı', 'Soyuducunun qapısını təmir edin', onTask],
     ['task.overdue', task, 'Tapşırıq gecikir', 'Soyuducunun qapısını təmir edin. Son vaxt 02.11.2026 14:30 idi.', onTask],
@@ -55,17 +55,17 @@ describe('renderNotification', () => {
   it('leaves the due part out of a task without a due time, and the note out of a problem without one', () => {
     expect(renderNotification('task.assigned', { ...task, dueAt: null }).body).toBe('Soyuducunun qapısını təmir edin');
     expect(renderNotification('task.overdue', { ...task, dueAt: null }).body).toBe('Soyuducunun qapısını təmir edin');
-    expect(renderNotification('problem.critical', { ...problem, note: null }).body).toBe('Filial 1, Açılış yoxlaması');
+    expect(renderNotification('problem.critical', { ...problem, note: null }).body).toBe('Filial 1, Açılış icrası');
   });
 
   it('cuts a long problem note', () => {
     const body = renderNotification('problem.recorded', { ...problem, note: 'x'.repeat(300) }).body;
-    expect(body).toBe(`Filial 1, Açılış yoxlaması: ${'x'.repeat(200)}…`);
+    expect(body).toBe(`Filial 1, Açılış icrası: ${'x'.repeat(200)}…`);
   });
 
   it('writes times in the tenant’s timezone', () => {
-    expect(renderNotification('checklist.due_soon', { ...occurrence, timezone: 'UTC' }).body).toBe('Açılış yoxlaması — Filial 1. 06:00-dək tamamlayın.');
-    expect(renderNotification('checklist.due_soon', { ...occurrence, timezone: 'Europe/Istanbul' }).body).toBe('Açılış yoxlaması — Filial 1. 09:00-dək tamamlayın.');
+    expect(renderNotification('checklist.due_soon', { ...occurrence, timezone: 'UTC' }).body).toBe('Açılış icrası — Filial 1. 06:00-dək tamamlayın.');
+    expect(renderNotification('checklist.due_soon', { ...occurrence, timezone: 'Europe/Istanbul' }).body).toBe('Açılış icrası — Filial 1. 09:00-dək tamamlayın.');
     // 23:30 UTC is already the next day in Baku.
     expect(renderNotification('task.overdue', { ...task, dueAt: new Date('2026-11-02T23:30:00Z') }).body).toBe('Soyuducunun qapısını təmir edin. Son vaxt 03.11.2026 03:30 idi.');
   });
@@ -74,34 +74,34 @@ describe('renderNotification', () => {
 describe('SP8 texts', () => {
   it('renders the three types on the run, opening the occurrence', () => {
     expect(renderNotification('run.correction_required', run)).toEqual({
-      title: 'Düzəliş tələb olunur', body: 'Açılış yoxlaması — Filial 1: 3 bənd düzəliş gözləyir.', ...onOccurrence,
+      title: 'Düzəliş tələb olunur', body: 'Açılış icrası — Filial 1: 3 bənd düzəliş gözləyir.', ...onOccurrence,
     });
     expect(renderNotification('run.resubmitted', run)).toEqual({
-      title: 'Düzəliş təqdim edildi', body: 'Açılış yoxlaması — Filial 1: Aysel düzəlişləri təqdim etdi (raund 2).', ...onOccurrence,
+      title: 'Düzəliş təqdim edildi', body: 'Açılış icrası — Filial 1: Aysel düzəlişləri təqdim etdi (raund 2).', ...onOccurrence,
     });
     expect(renderNotification('audit.finished', run)).toEqual({
-      title: 'Audit tamamlandı', body: 'Açılış yoxlaması — Filial 1: Uğursuz, audit balı 66.7%.', ...onOccurrence,
+      title: 'Audit tamamlandı', body: 'Açılış icrası — Filial 1: Uğursuz, audit balı 66.7%.', ...onOccurrence,
     });
     expect(() => renderNotification('task.assigned', run)).toThrow(/cannot be rendered/);
   });
 
   it('renders checklist.completed on the run with the executor, opening the occurrence, in every language', () => {
-    expect(renderNotification('checklist.completed', run)).toEqual({ title: 'Yoxlama bitdi', body: 'Açılış yoxlaması — Filial 1: Aysel', ...onOccurrence });
-    expect(render('checklist.completed', run, 'en')).toMatchObject({ title: 'Check finished', body: 'Açılış yoxlaması — Filial 1: Aysel' });
-    expect(render('checklist.completed', run, 'ru')).toMatchObject({ title: 'Проверка завершена', body: 'Açılış yoxlaması — Filial 1: Aysel' });
+    expect(renderNotification('checklist.completed', run)).toEqual({ title: 'İcra bitdi', body: 'Açılış icrası — Filial 1: Aysel', ...onOccurrence });
+    expect(render('checklist.completed', run, 'en')).toMatchObject({ title: 'Check finished', body: 'Açılış icrası — Filial 1: Aysel' });
+    expect(render('checklist.completed', run, 'ru')).toMatchObject({ title: 'Проверка завершена', body: 'Açılış icrası — Filial 1: Aysel' });
     expect(() => renderNotification('checklist.completed', occurrence)).toThrow('checklist.completed cannot be rendered for a occurrence target');
   });
 
   it('adds the due date to a send-back that has one, in the tenant timezone', () => {
     // 2026-11-03T06:00Z is 10:00 in Baku.
     expect(renderNotification('run.correction_required', { ...run, dueAt: new Date('2026-11-03T06:00:00Z') }).body).toBe(
-      'Açılış yoxlaması — Filial 1: 3 bənd düzəliş gözləyir. Son tarix: 03.11.2026 10:00.',
+      'Açılış icrası — Filial 1: 3 bənd düzəliş gözləyir. Son tarix: 03.11.2026 10:00.',
     );
   });
 
   it('writes one percent sign, a passed result, and a dash for a missing score', () => {
-    expect(renderNotification('audit.finished', { ...run, auditResult: 'passed', auditPercent: 85 }).body).toBe('Açılış yoxlaması — Filial 1: Uğurlu, audit balı 85%.');
-    expect(renderNotification('audit.finished', { ...run, auditResult: null, auditPercent: null }).body).toBe('Açılış yoxlaması — Filial 1: —, audit balı —.');
+    expect(renderNotification('audit.finished', { ...run, auditResult: 'passed', auditPercent: 85 }).body).toBe('Açılış icrası — Filial 1: Uğurlu, audit balı 85%.');
+    expect(renderNotification('audit.finished', { ...run, auditResult: null, auditPercent: null }).body).toBe('Açılış icrası — Filial 1: —, audit balı —.');
   });
 });
 
@@ -159,7 +159,7 @@ describe('links and email', () => {
     expect(notificationMail({ to: 'menecer@example.az', webUrl: web, locale: 'az', notification: { type: 'problem.critical', ...rendered } })).toEqual({
       to: 'menecer@example.az',
       subject: 'Kritik problem!',
-      text: `Filial 1, Açılış yoxlaması: Kondisioner xarabdır\n\nAçmaq üçün: ${web}/calendar?date=2026-11-02&occurrence=${OCC}&tab=execution\n\nBu e-poçtları profil ayarlarında söndürə bilərsiniz.`,
+      text: `Filial 1, Açılış icrası: Kondisioner xarabdır\n\nAçmaq üçün: ${web}/calendar?date=2026-11-02&occurrence=${OCC}&tab=execution\n\nBu e-poçtları profil ayarlarında söndürə bilərsiniz.`,
     });
   });
 });
@@ -168,11 +168,11 @@ describe('languages', () => {
   it('renders the same notification in English and Russian', () => {
     expect(render('task.assigned', task, 'en')).toMatchObject({ title: 'New task', body: 'Soyuducunun qapısını təmir edin. Due: 02.11.2026 14:30.' });
     expect(render('task.assigned', task, 'ru')).toMatchObject({ title: 'Новая задача', body: 'Soyuducunun qapısını təmir edin. Срок: 02.11.2026 14:30.' });
-    expect(render('checklist.overdue', occurrence, 'en').body).toBe('Açılış yoxlaması — Filial 1. Was due at 10:00 (02.11.2026).');
-    expect(render('checklist.overdue', occurrence, 'ru').body).toBe('Açılış yoxlaması — Filial 1. Срок был 10:00 (02.11.2026).');
-    expect(render('problem.critical', problem, 'en')).toMatchObject({ title: 'Critical problem!', body: 'Filial 1, Açılış yoxlaması: Kondisioner xarabdır' });
-    expect(render('audit.finished', run, 'en').body).toBe('Açılış yoxlaması — Filial 1: Failed, audit score 66.7%.');
-    expect(render('audit.finished', run, 'ru').body).toBe('Açılış yoxlaması — Filial 1: Не пройден, балл аудита 66.7%.');
+    expect(render('checklist.overdue', occurrence, 'en').body).toBe('Açılış icrası — Filial 1. Was due at 10:00 (02.11.2026).');
+    expect(render('checklist.overdue', occurrence, 'ru').body).toBe('Açılış icrası — Filial 1. Срок был 10:00 (02.11.2026).');
+    expect(render('problem.critical', problem, 'en')).toMatchObject({ title: 'Critical problem!', body: 'Filial 1, Açılış icrası: Kondisioner xarabdır' });
+    expect(render('audit.finished', run, 'en').body).toBe('Açılış icrası — Filial 1: Failed, audit score 66.7%.');
+    expect(render('audit.finished', run, 'ru').body).toBe('Açılış icrası — Filial 1: Не пройден, балл аудита 66.7%.');
     expect(render('checklist.assigned', assignment, 'ru').title).toBe('Назначен новый чек-лист');
     // A manual message is the sender's own words in any language.
     expect(render('manual', manual, 'en')).toMatchObject({ title: 'Diqqət', body: 'Sabah iclas var.' });

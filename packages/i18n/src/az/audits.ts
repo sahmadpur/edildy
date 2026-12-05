@@ -47,7 +47,7 @@ export default {
   /** The PDF report (spec §7.2). */
   report: {
     title: 'Audit hesabatı',
-    checklist: 'Yoxlama vərəqəsi',
+    checklist: 'İcra vərəqi',
     version: 'Versiya {{number}}',
     site: 'Filial',
     run: 'İcra',

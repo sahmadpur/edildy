@@ -52,7 +52,7 @@ describe('AuditPage (İstifadə jurnalı)', () => {
     expect(rows).toHaveLength(3);
     expect(rows[0]).toHaveTextContent('Mənbə');
     expect(rows[1]).toHaveTextContent('Mobil');
-    expect(rows[1]).toHaveTextContent('Yoxlama tamamlandı');
+    expect(rows[1]).toHaveTextContent('İcra tamamlandı');
     expect(rows[2]).toHaveTextContent('Veb');
     expect(rows[2]).toHaveTextContent('Komanda yaradıldı');
     // Only labels, never the raw code (feedback 2026-11-11, item 9).

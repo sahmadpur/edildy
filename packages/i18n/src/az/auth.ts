@@ -42,6 +42,6 @@ export default {
     submit: 'Hesabı aktivləşdir',
   },
   missingToken: 'Keçid natamamdır. E-poçtdakı keçidi yenidən açın.',
-  tagline: 'Sahə komandaları üçün yoxlama vərəqələri, tapşırıqlar və auditlər.',
-  taglineBody: 'İşçilər yoxlamaları telefonda, oflayn da olsa icra edir; siz planlaşdırır, nəticələrə baxır və düzəliş tələb edirsiniz.',
+  tagline: 'Sahə komandaları üçün icra vərəqləri, tapşırıqlar və auditlər.',
+  taglineBody: 'İşçilər icra vərəqlərini telefonda, oflayn da olsa doldurur; siz planlaşdırır, nəticələrə baxır və düzəliş tələb edirsiniz.',
 } as const;

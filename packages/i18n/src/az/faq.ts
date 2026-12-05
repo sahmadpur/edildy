@@ -4,8 +4,8 @@ export default {
   intro: 'Veb və mobil tətbiq haqqında ən çox verilən suallar. Cavab tapmadınızsa, Edildy dəstəyinə yazın.',
   items: {
     offline: {
-      q: 'İnternet olmayanda işçi yoxlamanı apara bilər?',
-      a: 'Bəli. Telefona əvvəlcədən yüklənmiş yoxlamalar internetsiz tam aparılır; cavablar, foto və videolar telefonda saxlanılır və əlaqə yaranan kimi göndərilir. Yeni yoxlamalar və tapşırıqlar isə yalnız internetlə yüklənir, ona görə işçi günə internetlə başlamalıdır.',
+      q: 'İnternet olmayanda işçi icranı apara bilər?',
+      a: 'Bəli. Telefona əvvəlcədən yüklənmiş icralar internetsiz tam aparılır; cavablar, foto və videolar telefonda saxlanılır və əlaqə yaranan kimi göndərilir. Yeni icralar və tapşırıqlar isə yalnız internetlə yüklənir, ona görə işçi günə internetlə başlamalıdır.',
     },
     workerLogin: {
       q: 'İşçilər mobil tətbiqə necə daxil olur?',
@@ -21,31 +21,31 @@ export default {
     },
     branches: {
       q: 'Filial, zona və bölmə nədir?',
-      a: 'Filial təşkilatın ayrıca ünvanıdır (hər təşkilatın ən azı bir filialı var). Filialın içində zonalar, zonaların içində bölmələr yaradılır. Onları «Filiallar» səhifəsində əlavə edin; yoxlamanı təyin edərkən filialı, sonra zona və ya bölməni seçirsiniz.',
+      a: 'Filial təşkilatın ayrıca ünvanıdır (hər təşkilatın ən azı bir filialı var). Filialın içində zonalar, zonaların içində bölmələr yaradılır. Onları «Filiallar» səhifəsində əlavə edin; icranı təyin edərkən filialı, sonra zona və ya bölməni seçirsiniz.',
     },
     severalTimes: {
-      q: 'Bir yoxlamanı gündə bir neçə dəfə necə təyin edim?',
-      a: 'Yeni təyinatda «Sabit vaxt» seçin və «Vaxt əlavə et» ilə lazımi saatları əlavə edin (məsələn, 08:00, 13:00, 18:00) — hər vaxt ayrıca yoxlamadır və öz icra müddəti var. Bərabər aralıqla təkrar üçün (məsələn, hər saat 08:00–20:00) «Gün ərzində təkrar» seçin.',
+      q: 'Bir icranı gündə bir neçə dəfə necə təyin edim?',
+      a: 'Yeni təyinatda «Sabit vaxt» seçin və «Vaxt əlavə et» ilə lazımi saatları əlavə edin (məsələn, 08:00, 13:00, 18:00) — hər vaxt ayrıca icradır və öz icra müddəti var. Bərabər aralıqla təkrar üçün (məsələn, hər saat 08:00–20:00) «Gün ərzində təkrar» seçin.',
     },
     takenByOther: {
-      q: 'Telefonda «Bu yoxlamanı başqa əməkdaş aparır» yazılır.',
-      a: 'Yoxlama bir neçə icraçıya təyin olunub və onu başqası artıq başladıb. İnternetsiz başlanmış yoxlama göndəriləndə də server bu səbəblə onu qəbul etməyə bilər; cavablar itmir, amma nəticəyə sayılmır.',
+      q: 'Telefonda «Bu icranı başqa əməkdaş aparır» yazılır.',
+      a: 'İcra bir neçə icraçıya təyin olunub və onu başqası artıq başladıb. İnternetsiz başlanmış icra göndəriləndə də server bu səbəblə onu qəbul etməyə bilər; cavablar itmir, amma nəticəyə sayılmır.',
     },
     clock: {
       q: '«Telefonun saatı serverdən fərqlənir» xəbərdarlığı çıxır.',
-      a: 'Telefonun ayarlarında tarix və vaxtı avtomatik rejimə qoyun. Fərq 5 dəqiqədən çox olanda yoxlama «saat şübhəli» kimi işarələnir.',
+      a: 'Telefonun ayarlarında tarix və vaxtı avtomatik rejimə qoyun. Fərq 5 dəqiqədən çox olanda icra «saat şübhəli» kimi işarələnir.',
     },
     update: {
       q: '«Tətbiqi yeniləyin» yazılır.',
-      a: 'Yoxlama vərəqəsi tətbiqin daha yeni versiyasını tələb edir. Tətbiqi App Store və ya Google Play-dən yeniləyin.',
+      a: 'İcra vərəqi tətbiqin daha yeni versiyasını tələb edir. Tətbiqi App Store və ya Google Play-dən yeniləyin.',
     },
     partial: {
-      q: 'Yoxlama «Yarımçıq» oldu. Davam etmək olar?',
-      a: 'Xeyr. Yoxlamanın vaxtı bitəndə yarımçıq qalan yoxlama kilidlənir. Gələcək yoxlamalar üçün təyinatda icra müddətini artırın.',
+      q: 'İcra «Yarımçıq» oldu. Davam etmək olar?',
+      a: 'Xeyr. İcranın vaxtı bitəndə yarımçıq qalan icra kilidlənir. Gələcək icralar üçün təyinatda icra müddətini artırın.',
     },
     versions: {
-      q: 'Dərc olunmuş vərəqədə sualı dəyişsəm, köhnə nəticələr pozulur?',
-      a: 'Xeyr. Hər dərc yeni versiyadır; keçirilmiş yoxlamalar öz versiyası ilə saxlanılır.',
+      q: 'Dərc olunmuş vərəqdə sualı dəyişsəm, köhnə nəticələr pozulur?',
+      a: 'Xeyr. Hər dərc yeni versiyadır; keçirilmiş icralar öz versiyası ilə saxlanılır.',
     },
     media: {
       q: 'Foto və videolar harada saxlanılır?',

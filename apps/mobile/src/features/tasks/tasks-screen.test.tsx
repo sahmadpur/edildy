@@ -49,7 +49,7 @@ describe('Tapşırıqlar', () => {
     const t = await world();
     await t.services.tasks.start(TASK);
     await renderWithServices(t.services, <TasksScreen />);
-    const headers = { team: 'Komanda üçün', mine: 'Mənim', inReview: 'Yoxlamada', done: 'Tamamlanıb' };
+    const headers = { team: 'Komanda üçün', mine: 'Mənim', inReview: 'Təsdiqdə', done: 'Tamamlanıb' };
     for (const [key, title] of Object.entries(headers)) expect((await screen.findByTestId(`section-${key}`)).props.children).toBe(title);
     expect(screen.getAllByTestId(/^task-/).map((e) => e.props.testID)).toEqual([`task-${TASK3}`, `task-${TASK2}`, `task-${TASK}`, `task-${TASK4}`, `task-${TASK5}`]);
     expect(within(screen.getByTestId(`task-${TASK3}`)).getByText('Komanda: Texniki xidmət')).toBeTruthy();
@@ -99,7 +99,7 @@ describe('Tapşırıqlar', () => {
     });
     const t = await createTestServices({ online: true });
     await renderWithServices(t.services, <TasksScreen />);
-    expect((await screen.findByTestId('section-review')).props.children).toBe('Yoxlama');
+    expect((await screen.findByTestId('section-review')).props.children).toBe('Təsdiq');
     const row = await screen.findByTestId(`review-${TASK4}`);
     expect(within(row).getByText('Murad Həsənov')).toBeTruthy();
     expect(mockList).toHaveBeenCalledWith({ awaitingMyReview: 'true' });
@@ -109,7 +109,7 @@ describe('Tapşırıqlar', () => {
     expect((mockPush.mock.calls[0]![0] as { params: { n: string } }).params.n).not.toBe((mockPush.mock.calls[1]![0] as { params: { n: string } }).params.n);
   });
 
-  it('shows no Yoxlama to workers, and asks managers for a connection while offline', async () => {
+  it('shows no İcra to workers, and asks managers for a connection while offline', async () => {
     const t = await world();
     const view = await renderWithServices(t.services, <TasksScreen />);
     await screen.findByTestId('section-mine');

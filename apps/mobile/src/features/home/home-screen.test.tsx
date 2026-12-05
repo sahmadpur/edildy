@@ -29,10 +29,10 @@ async function world(extra: { version?: string } = {}): Promise<TestServices> {
     syncResponse({
       occurrences: [
         occurrence(),
-        occurrence({ id: OCC2, checklistName: 'Kassa yoxlaması', status: 'started', claim }),
-        occurrence({ id: OCC3, checklistName: 'Bağlanış yoxlaması', startsAt: '2026-11-02T14:00:00.000Z', dueAt: '2026-11-02T16:00:00.000Z', closesAt: '2026-11-02T17:00:00.000Z' }),
-        occurrence({ id: OCC4, checklistName: 'Anbar yoxlaması', status: 'completed' }),
-        occurrence({ id: OCC5, checklistName: 'Mətbəx yoxlaması', ...(extra.version ? { checklistVersionId: extra.version } : {}) }),
+        occurrence({ id: OCC2, checklistName: 'Kassa icrası', status: 'started', claim }),
+        occurrence({ id: OCC3, checklistName: 'Bağlanış icrası', startsAt: '2026-11-02T14:00:00.000Z', dueAt: '2026-11-02T16:00:00.000Z', closesAt: '2026-11-02T17:00:00.000Z' }),
+        occurrence({ id: OCC4, checklistName: 'Anbar icrası', status: 'completed' }),
+        occurrence({ id: OCC5, checklistName: 'Mətbəx icrası', ...(extra.version ? { checklistVersionId: extra.version } : {}) }),
       ],
       checklistVersions: [versionOf(t.c.content), versionOf({ schemaVersion: 2 }, VERSION2, 2)],
     }),
@@ -73,7 +73,7 @@ describe('My checklists', () => {
     // No box list is open at first.
     expect(screen.queryByTestId('section-toggle-myTasks')).toBeNull();
     expect(screen.getByTestId('section-toggle-late').props.accessibilityState).toEqual({ expanded: false });
-    expect(within(screen.getByTestId(`occurrence-${OCC}`)).getByRole('button', { name: 'Davam et: Açılış yoxlaması' })).toBeTruthy();
+    expect(within(screen.getByTestId(`occurrence-${OCC}`)).getByRole('button', { name: 'Davam et: Açılış icrası' })).toBeTruthy();
     expect(within(screen.getByTestId(`occurrence-${OCC5}`)).getByText('Gecikir')).toBeTruthy();
     expect(screen.getByText('Murad Həsənov icra edir')).toBeTruthy();
     expect(screen.queryByTestId(`occurrence-${OCC3}`)).toBeNull();
@@ -107,7 +107,7 @@ describe('My checklists', () => {
     const cards = within(screen.getByTestId('section-myTasks')).getAllByTestId(/^occurrence-/);
     const heights = cards.map((c) => StyleSheet.flatten(typeof c.props.style === 'function' ? c.props.style({ pressed: false }) : c.props.style).height);
     expect(new Set(heights)).toEqual(new Set([98]));
-    expect(within(screen.getByTestId(`occurrence-${OCC}`)).getByText('Açılış yoxlaması').props.numberOfLines).toBe(1);
+    expect(within(screen.getByTestId(`occurrence-${OCC}`)).getByText('Açılış icrası').props.numberOfLines).toBe(1);
   });
 
   it('shows İşə başla only while it holds a run', async () => {
@@ -116,7 +116,7 @@ describe('My checklists', () => {
       syncResponse({
         occurrences: [
           occurrence({ status: 'completed' }),
-          occurrence({ id: OCC3, checklistName: 'Bağlanış yoxlaması', startsAt: '2026-11-02T14:00:00.000Z', dueAt: '2026-11-02T16:00:00.000Z', closesAt: '2026-11-02T17:00:00.000Z' }),
+          occurrence({ id: OCC3, checklistName: 'Bağlanış icrası', startsAt: '2026-11-02T14:00:00.000Z', dueAt: '2026-11-02T16:00:00.000Z', closesAt: '2026-11-02T17:00:00.000Z' }),
         ],
         checklistVersions: [versionOf(t.c.content)],
       }),
@@ -132,7 +132,7 @@ describe('My checklists', () => {
     const t = await createTestServices();
     await t.seed(
       syncResponse({
-        occurrences: [occurrence({ checklistName: 'Çox uzun adı olan gündəlik təmizlik və təhlükəsizlik yoxlaması', siteName: 'Nərimanov filialı' })],
+        occurrences: [occurrence({ checklistName: 'Çox uzun adı olan gündəlik təmizlik və təhlükəsizlik icrası', siteName: 'Nərimanov filialı' })],
         checklistVersions: [versionOf(t.c.content)],
       }),
     );
@@ -154,7 +154,7 @@ describe('My checklists', () => {
     await renderWithServices(t.services, <HomeScreen />);
     expect(await screen.findByRole('header', { name: 'Salam, Aysel Əliyeva!' })).toBeTruthy();
     expect(screen.getByText('6 Noy 2026')).toBeTruthy(); // no weekday; months are capitalised since PR #19
-    expect(screen.queryByText('Bugünkü yoxlamalarınız')).toBeNull();
+    expect(screen.queryByText('Bugünkü icralarınız')).toBeNull();
     expect(screen.queryByTestId('home-tasks')).toBeNull();
     expect(screen.getByTestId('sync-indicator-offline')).toBeTruthy(); // the test world is offline
     expect(screen.queryByText('Oflayn')).toBeNull(); // a dot, no words
@@ -163,7 +163,7 @@ describe('My checklists', () => {
   it('starts an open checklist and opens it by its occurrence id', async () => {
     const t = await world();
     await renderWithServices(t.services, <HomeScreen />);
-    await fireEvent.press(await screen.findByRole('button', { name: 'Başla: Mətbəx yoxlaması' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Başla: Mətbəx icrası' }));
     await eventually(async () => expect(mockPush).toHaveBeenCalledWith({ pathname: '/execution/[id]', params: { id: OCC5 } }));
     const views = await t.services.store.occurrences();
     expect(views.find((o) => o.id === OCC5)!.execution).toMatchObject({ state: 'active', claim: 'pending' });
@@ -174,7 +174,7 @@ describe('My checklists', () => {
     await t.services.store.start(OCC, ME);
     const start = jest.spyOn(t.services.store, 'start');
     await renderWithServices(t.services, <HomeScreen />);
-    await fireEvent.press(await screen.findByRole('button', { name: 'Davam et: Açılış yoxlaması' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Davam et: Açılış icrası' }));
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/execution/[id]', params: { id: OCC } });
     expect(start).not.toHaveBeenCalled();
   });
@@ -183,7 +183,7 @@ describe('My checklists', () => {
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
     const t = await world({ version: VERSION2 });
     await renderWithServices(t.services, <HomeScreen />);
-    await fireEvent.press(await screen.findByRole('button', { name: 'Başla: Mətbəx yoxlaması' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Başla: Mətbəx icrası' }));
     await eventually(async () => expect(alert).toHaveBeenCalledWith('Tətbiqi yeniləyin'));
     expect(mockPush).not.toHaveBeenCalled();
     alert.mockRestore();
@@ -219,7 +219,7 @@ describe('Needs correction (spec §8.1)', () => {
     const due = card.getByText(tr('corrections.dueAt', { date: formatDateTime(REWORK_DUE, { locale: 'az', timeZone: 'Asia/Baku' }) }));
     expect(StyleSheet.flatten(due.props.style).color).toBe(colors.muted);
     expect(card.queryByText('Gecikir')).toBeNull();
-    await fireEvent.press(card.getByRole('button', { name: 'Düzəliş et: Açılış yoxlaması' }));
+    await fireEvent.press(card.getByRole('button', { name: 'Düzəliş et: Açılış icrası' }));
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/execution/[id]', params: { id: OCC } });
   });
 

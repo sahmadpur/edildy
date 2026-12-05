@@ -10,7 +10,7 @@ const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 async function world(o: { manager?: boolean; serverAlsoHas?: 'OCC3' } = {}) {
   const t = await createTestServices({ online: true });
   const seeded = syncResponse({
-    occurrences: [occurrence(), occurrence({ id: OCC2, checklistName: 'Kassa yoxlaması' })],
+    occurrences: [occurrence(), occurrence({ id: OCC2, checklistName: 'Kassa icrası' })],
     checklistVersions: [versionOf(t.c.content)],
     tasks: [syncTask()],
   });
@@ -18,7 +18,7 @@ async function world(o: { manager?: boolean; serverAlsoHas?: 'OCC3' } = {}) {
   t.api.sync = seeded; // the claim's own sync must not drop OCC2
   await t.services.store.start(OCC, ME);
   await t.services.engine.idle();
-  if (o.serverAlsoHas) t.api.sync = { ...seeded, occurrences: [...seeded.occurrences, occurrence({ id: OCC3, checklistName: 'Anbar yoxlaması' })] };
+  if (o.serverAlsoHas) t.api.sync = { ...seeded, occurrences: [...seeded.occurrences, occurrence({ id: OCC3, checklistName: 'Anbar icrası' })] };
   const ctx = createRouteContext(t.services, () => o.manager ?? false);
   const pulls = () => t.api.calls.filter((c) => c.method === 'pull').length;
   return { t, ctx, pulls };

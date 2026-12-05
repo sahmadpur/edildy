@@ -71,7 +71,7 @@ describe('sync screen', () => {
     await t.services.store.start(OCC, ME);
     await t.services.engine.idle();
     await renderWithServices(t.services, <SyncScreen />);
-    expect(await screen.findByText('Başlama · Açılış yoxlaması')).toBeTruthy();
+    expect(await screen.findByText('Başlama · Açılış icrası')).toBeTruthy();
     expect(screen.getByText(tr('errors.SUBSCRIPTION_EXPIRED'))).toBeTruthy();
     expect(t.services.engine.status()).toMatchObject({ failed: 1 });
     expect((await t.services.store.occurrences()).find((o) => o.id === OCC)?.execution).not.toBeNull();
@@ -86,9 +86,9 @@ describe('sync screen', () => {
     await t.db.run(`UPDATE meta SET value = '-420000' WHERE key = 'clockOffsetMs'`);
     await t.services.engine.refresh();
     await renderWithServices(t.services, <SyncScreen />);
-    expect(await screen.findByText('Başlama · Açılış yoxlaması')).toBeTruthy();
+    expect(await screen.findByText('Başlama · Açılış icrası')).toBeTruthy();
     expect(screen.getByText('Telefonun saatını yoxlayın.')).toBeTruthy();
-    expect(screen.getByText('Cavablar · Açılış yoxlaması')).toBeTruthy();
+    expect(screen.getByText('Cavablar · Açılış icrası')).toBeTruthy();
     expect(screen.getByText('Gözləyir')).toBeTruthy();
     expect(screen.getByText('Telefonun saatı serverdən 7 dəqiqə fərqlənir. Telefonun saatını yoxlayın.')).toBeTruthy();
     t.net.online = true;
@@ -106,9 +106,9 @@ describe('sync screen', () => {
     await t.services.engine.refresh();
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
     await renderWithServices(t.services, <SyncScreen />);
-    expect(await screen.findByText('Başlama · Açılış yoxlaması')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Sil: Cavablar · Açılış yoxlaması' })).toBeNull();
-    await fireEvent.press(screen.getByRole('button', { name: 'Sil: Başlama · Açılış yoxlaması' }));
+    expect(await screen.findByText('Başlama · Açılış icrası')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Sil: Cavablar · Açılış icrası' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Sil: Başlama · Açılış icrası' }));
     expect(alert.mock.calls[0]![0]).toBe('Silinsin?');
     expect(alert.mock.calls[0]![1]).toBe('Başlama silinsə, bu icranın göndərilməmiş cavabları və faylları da silinəcək. Bu, geri qaytarıla bilməz.');
     const buttons = alert.mock.calls[0]![2] as AlertButton[];
@@ -130,11 +130,11 @@ describe('sync screen', () => {
     await t.services.engine.refresh();
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
     await renderWithServices(t.services, <SyncScreen />);
-    await fireEvent.press(await screen.findByRole('button', { name: 'Sil: Fayl yükləmə · Açılış yoxlaması' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Sil: Fayl yükləmə · Açılış icrası' }));
     expect(alert.mock.calls[0]![1]).toBe('Bu dəyişiklik serverə göndərilməyəcək və telefondan silinəcək. Bu, geri qaytarıla bilməz.');
     await act(async () => (alert.mock.calls[0]![2] as AlertButton[]).find((b) => b.text === 'İmtina et')!.onPress?.());
     expect(t.services.engine.status().failed).toBe(1);
-    await fireEvent.press(screen.getByRole('button', { name: 'Sil: Fayl yükləmə · Açılış yoxlaması' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Sil: Fayl yükləmə · Açılış icrası' }));
     await act(async () => (alert.mock.calls[1]![2] as AlertButton[]).find((b) => b.text === 'Sil')!.onPress?.());
     await eventually(async () => expect(t.services.engine.status().failed).toBe(0));
     expect(await t.services.store.mediaRefusals(id)).toHaveLength(1);

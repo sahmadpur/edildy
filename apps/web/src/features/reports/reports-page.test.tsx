@@ -84,7 +84,7 @@ describe('ReportsPage', () => {
     });
     // The three Göstəricilər and Problemli, and a multi-day period has its trend.
     expect(screen.getByRole('link', { name: 'Planlanmış: 4' })).toBeInTheDocument();
-    expect(screen.getByRole('figure', { name: 'Gündəlik yoxlamalar' })).toBeInTheDocument();
+    expect(screen.getByRole('figure', { name: 'Gündəlik icralar' })).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByLabelText('Dövr'), 'last_7');
     await waitFor(() =>
@@ -109,7 +109,7 @@ describe('ReportsPage', () => {
         bucket: 'late',
       }),
     );
-    expect(screen.getByRole('tab', { name: 'Yoxlamalar' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'İcralar' })).toHaveAttribute('aria-selected', 'true');
 
     await userEvent.click(screen.getByRole('tab', { name: 'Filiallar' }));
     await waitFor(() =>
@@ -183,7 +183,7 @@ describe('ReportsPage', () => {
   it('keeps the runs bucket and the problems severity in the URL', async () => {
     mocks.api.reports.runs.mockResolvedValue(page([reportRun()]));
     const router = renderWithRouter(<ReportsPage today={TODAY} />, '/reports?tab=runs');
-    await screen.findByRole('button', { name: 'Açılış yoxlaması' });
+    await screen.findByRole('button', { name: 'Açılış icrası' });
     expect(mocks.api.reports.runs).toHaveBeenCalledWith({ from: LAST_30_FROM, to: TODAY, bucket: 'all' });
     await userEvent.click(screen.getByRole('button', { name: 'Buraxılmış' }));
     await waitFor(() => expect(router.state.location.search).toEqual({ tab: 'runs', bucket: 'missed' }));
@@ -204,7 +204,7 @@ describe('ReportsPage', () => {
       filename: 'edildy-runs-2026-11-04_2026-11-04.csv',
     });
     renderWithRouter(<ReportsPage today={TODAY} />, '/reports?tab=runs');
-    await screen.findByRole('button', { name: 'Açılış yoxlaması' });
+    await screen.findByRole('button', { name: 'Açılış icrası' });
     await userEvent.click(screen.getByRole('button', { name: 'İxrac et' }));
     await userEvent.click(
       within(await screen.findByRole('group', { name: 'Bu cədvəl' })).getByRole('menuitem', { name: 'CSV' }),

@@ -63,7 +63,7 @@ describe('TaskDialog from a problem report (2026-11-06 design §8)', () => {
     expect(screen.getByRole('dialog', { name: 'Bildirilən problemdən tapşırıq' })).toBeInTheDocument();
     expect(screen.getByLabelText('Başlıq')).toHaveValue('Anbarın qapısı bağlanmır, kilid sınıb');
     expect(within(screen.getByRole('radiogroup', { name: 'Prioritet' })).getByRole('radio', { name: 'Yüksək' })).toBeChecked();
-    expect(screen.getByRole('checkbox', { name: 'Tamamlandıqdan sonra yoxlama tələb olunur' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Tamamlandıqdan sonra təsdiq tələb olunur' })).toBeChecked();
     expect(screen.queryByLabelText('Filial')).not.toBeInTheDocument();
     await pickAssignee('Nigar Səfərli');
     await userEvent.click(screen.getByRole('button', { name: 'Göndər' }));
@@ -93,7 +93,7 @@ describe('TaskDialog', () => {
     fireEvent.change(screen.getByLabelText('Son tarix'), { target: { value: '2026-11-02' } });
     fireEvent.change(screen.getByLabelText('Saat'), { target: { value: '09:00' } });
     expect(screen.getByText(/Europe\/Berlin/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Tamamlandıqdan sonra yoxlama tələb olunur' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Tamamlandıqdan sonra təsdiq tələb olunur' }));
     await userEvent.click(within(screen.getByRole('radiogroup', { name: 'Foto' })).getByRole('radio', { name: 'Mütləq' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Yalnız kamera ilə çəkilmiş (qalereyadan yox)' }));
     await userEvent.click(screen.getByRole('button', { name: 'Göndər' }));
@@ -144,7 +144,7 @@ describe('TaskDialog', () => {
     expect(screen.getByLabelText('Başlıq')).toHaveValue('Temperatur');
     expect(screen.getByLabelText('Təlimat')).toHaveValue('Kondisioner xarabdır');
     expect(within(screen.getByRole('radiogroup', { name: 'Prioritet' })).getByRole('radio', { name: 'Yüksək' })).toBeChecked();
-    expect(screen.getByRole('checkbox', { name: 'Tamamlandıqdan sonra yoxlama tələb olunur' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Tamamlandıqdan sonra təsdiq tələb olunur' })).toBeChecked();
     expect(screen.getByText('Filial problemdən götürülür: Anbar №1')).toBeInTheDocument();
     expect(screen.queryByLabelText('Filial')).not.toBeInTheDocument();
     // No site list for a problem task: nothing is asked for until the picker opens.
@@ -350,7 +350,7 @@ describe('TaskDialog', () => {
     for (const label of ['Başlıq', 'Təlimat', 'Son tarix', 'Saat']) expect(screen.getByLabelText(label)).toBeDisabled();
     for (const radio of within(screen.getByRole('radiogroup', { name: 'Prioritet' })).getAllByRole('radio')) expect(radio).toBeDisabled();
     expect(screen.getByRole('combobox', { name: 'İcraçı' })).toBeDisabled();
-    expect(screen.getByRole('checkbox', { name: 'Tamamlandıqdan sonra yoxlama tələb olunur' })).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: 'Tamamlandıqdan sonra təsdiq tələb olunur' })).toBeDisabled();
     expect(screen.getByLabelText('Təlimat faylları')).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Faylları yenidən yüklə' })).toBeEnabled();
   });

@@ -4,8 +4,8 @@ export default {
     filters: {
       site: 'Filial',
       allSites: 'Bütün filiallar',
-      checklist: 'Yoxlama vərəqəsi',
-      allChecklists: 'Bütün yoxlama vərəqələri',
+      checklist: 'İcra vərəqi',
+      allChecklists: 'Bütün icra vərəqləri',
       auditor: 'Auditor',
       allAuditors: 'Bütün auditorlar',
       result: 'Nəticə',
@@ -19,7 +19,7 @@ export default {
     },
     columns: {
       date: 'Tarix',
-      checklist: 'Yoxlama vərəqəsi',
+      checklist: 'İcra vərəqi',
       site: 'Filial',
       executor: 'İcraçı',
       completedAt: 'Tamamlanıb',
@@ -53,8 +53,8 @@ export default {
   },
   finish: {
     title: 'Auditi bitir',
-    checklistEmails: 'Yoxlama vərəqəsinin ünvanları',
-    noChecklistEmails: 'Yoxlama vərəqəsində ünvan yoxdur.',
+    checklistEmails: 'İcra vərəqinin ünvanları',
+    noChecklistEmails: 'İcra vərəqində ünvan yoxdur.',
     submit: 'Auditi bitir',
     done: 'Audit bitdi',
   },
@@ -86,7 +86,7 @@ export default {
   },
   settings: {
     title: 'Audit',
-    requiresAuditHint: 'Bu vərəqənin tamamlanan icraları avtomatik audit növbəsinə düşür.',
+    requiresAuditHint: 'Bu vərəqin tamamlanan icraları avtomatik audit növbəsinə düşür.',
     emailsHint: 'Audit bitəndə PDF hesabat bu ünvanlara göndərilir (ən çox 10).',
   },
   resultFilter: 'Audit nəticəsi',
