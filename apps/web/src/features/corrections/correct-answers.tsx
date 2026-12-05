@@ -1,3 +1,4 @@
+import { Check, Trash2, X } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import { type Answer, type Answers, AUDIT_LIMITS, type ExecutionDetail, type Missing, requirements, visibleItems } from '@edildy/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -118,10 +119,10 @@ export function CorrectAnswers({ detail, conflict, onConflict, onDone }: { detai
           {changes.length > 0 ? t('corrections.web.edit.changed', { count: changes.length }) : t('corrections.web.edit.noChanges')}
         </span>
         <Button variant="outline" onClick={onDone}>
-          {t('corrections.web.edit.discard')}
+          <Trash2 className="size-4" aria-hidden /> {t('corrections.web.edit.discard')}
         </Button>
         <Button disabled={changes.length === 0} onClick={trySave}>
-          {t('corrections.web.edit.save')}
+          <Check className="size-4" aria-hidden /> {t('corrections.web.edit.save')}
         </Button>
       </div>
       {asking && <ReasonDialog busy={save.isPending} error={otherError} onSubmit={(reason) => save.mutate(reason)} onClose={() => setAsking(false)} />}
@@ -146,10 +147,10 @@ function ReasonDialog({ busy, error, onSubmit, onClose }: { busy: boolean; error
         <FormError message={error} />
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button disabled={!reason.trim() || busy} onClick={() => onSubmit(reason.trim())}>
-            {t('common.confirm')}
+            <Check className="size-4" aria-hidden /> {t('common.confirm')}
           </Button>
         </DialogFooter>
       </DialogContent>

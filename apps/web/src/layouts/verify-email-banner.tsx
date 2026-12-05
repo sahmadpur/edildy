@@ -1,3 +1,4 @@
+import { RotateCw } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -29,7 +30,7 @@ export function VerifyEmailBanner() {
           }
         }}
       >
-        {t('auth.verifyBanner.resend')}
+        <RotateCw className="size-4" aria-hidden /> {t('auth.verifyBanner.resend')}
       </Button>
     </div>
   );

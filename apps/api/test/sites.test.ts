@@ -122,14 +122,15 @@ describe('site types and sites', () => {
     const swapped = await owner.post('/api/v1/site-types/order', { ids: [anbar.id, zona, bolme, nokte] });
     expect(swapped.status, JSON.stringify(swapped.body)).toBe(200);
     expect(swapped.body.map((x: { name: string; sortOrder: number }) => `${x.sortOrder}:${x.name}`)).toEqual(['0:Filial', '1:Anbar', '2:Zona', '3:Bölmə', '4:İcra nöqtəsi']);
-    // With a zone holding a bölmə, putting Bölmə above Zona would leave a place inside a lower one.
+    // Once a place sits inside a branch the levels are fixed (owner feedback of 5 Dec 2026, point 16): no reorder, no new
+    // level, no switching one off; a rename still works.
     const a = (await owner.post('/api/v1/sites', { parentId: null, typeId: filial, name: 'A' })).body;
-    const z = (await owner.post('/api/v1/sites', { parentId: a.id, typeId: zona, name: 'Z' })).body;
-    await owner.post('/api/v1/sites', { parentId: z.id, typeId: bolme, name: 'S' });
-    expect((await owner.post('/api/v1/site-types/order', { ids: [anbar.id, bolme, zona, nokte] })).body.error.code).toBe('SITE_TYPE_ORDER_CONFLICT');
-    // A place that already broke the levels (made before them) does not block an order.
-    await ownerQuery("update sites set type_id = $1 where name = 'S' and tenant_id = $2", [anbar.id, s.tenantId]);
-    expect((await owner.post('/api/v1/site-types/order', { ids: [nokte, anbar.id, zona, bolme] })).status).toBe(200);
+    expect((await owner.post('/api/v1/site-types/order', { ids: [zona, anbar.id, bolme, nokte] })).status).toBe(200);
+    await owner.post('/api/v1/sites', { parentId: a.id, typeId: zona, name: 'Z' });
+    expect((await owner.post('/api/v1/site-types/order', { ids: [anbar.id, zona, bolme, nokte] })).body.error.code).toBe('SITE_TYPES_LOCKED');
+    expect((await owner.post('/api/v1/site-types', { name: 'Rəf' })).body.error.code).toBe('SITE_TYPES_LOCKED');
+    expect((await owner.patch(`/api/v1/site-types/${nokte}`, { active: false })).body.error.code).toBe('SITE_TYPES_LOCKED');
+    expect((await owner.patch(`/api/v1/site-types/${nokte}`, { name: 'Nöqtə' })).body).toMatchObject({ name: 'Nöqtə' });
     const audit = await ownerQuery("select count(*)::int as n from audit_log where tenant_id = $1 and action = 'site_type.reordered'", [s.tenantId]);
     expect(audit.rows[0]).toEqual({ n: 2 });
   });

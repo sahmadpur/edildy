@@ -1,3 +1,4 @@
+import { PencilLine, Send } from 'lucide-react';
 import { canCorrect, canSendBack, canWithdrawSendBack, type ExecutionDetail, type OccurrenceStatus } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -37,12 +38,12 @@ export function RunActions({ status, detail, onCorrect }: { status: OccurrenceSt
     <div className="flex flex-wrap gap-2">
       {correctable && (
         <Button variant="outline" onClick={onCorrect}>
-          {t('corrections.actions.correct')}
+          <PencilLine className="size-4" aria-hidden /> {t('corrections.actions.correct')}
         </Button>
       )}
       {returnable && (
         <Button variant="outline" onClick={() => setSending(true)}>
-          {t('corrections.actions.sendBack')}
+          <Send className="size-4" aria-hidden /> {t('corrections.actions.sendBack')}
         </Button>
       )}
       {withdrawable && (

@@ -1,3 +1,4 @@
+import { Send, X } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import { AUDIT_LIMITS, type ExecutionDetail, type SendBackInput, visibleItems } from '@edildy/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -106,10 +107,10 @@ export function SendBackDialog({ detail, onClose, onSubmit }: { detail: Executio
         <FormError message={error} />
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button disabled={send.isPending} onClick={submit}>
-            {t('corrections.actions.sendBack')}
+            <Send className="size-4" aria-hidden /> {t('corrections.actions.sendBack')}
           </Button>
         </DialogFooter>
       </DialogContent>

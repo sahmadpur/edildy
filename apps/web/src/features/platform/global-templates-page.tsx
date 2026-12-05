@@ -1,3 +1,4 @@
+import { EyeOff, Pencil, Plus, Send } from 'lucide-react';
 import { formatDateTime } from '@edildy/i18n';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -38,7 +39,7 @@ export function GlobalTemplatesPage() {
     <div>
       <PageHeader
         title={t('checklists.templates.edildy')} description={t('pages.globalTemplates')}
-        actions={<Button onClick={() => setCreating(true)}>{t('checklists.templates.new')}</Button>}
+        actions={<Button onClick={() => setCreating(true)}><Plus className="size-4" aria-hidden /> {t('checklists.templates.new')}</Button>}
       />
       <Table>
         <TableHeader>
@@ -71,7 +72,7 @@ export function GlobalTemplatesPage() {
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
                   <Button size="sm" variant="ghost" onClick={() => open(g.id)}>
-                    {t('checklists.templates.editTemplate')}
+                    <Pencil className="size-4" aria-hidden /> {t('checklists.templates.editTemplate')}
                   </Button>
                   {g.published ? (
                     <Button
@@ -79,14 +80,14 @@ export function GlobalTemplatesPage() {
                       variant="outline"
                       onClick={() => void act(() => platformApi.globalTemplates.unpublish(g.id))}
                     >
-                      {t('checklists.templates.unpublish')}
+                      <EyeOff className="size-4" aria-hidden /> {t('checklists.templates.unpublish')}
                     </Button>
                   ) : (
                     <Button
                       size="sm"
                       onClick={() => void act(() => platformApi.globalTemplates.publish(g.id))}
                     >
-                      {t('checklists.templates.publish')}
+                      <Send className="size-4" aria-hidden /> {t('checklists.templates.publish')}
                     </Button>
                   )}
                 </div>

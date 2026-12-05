@@ -1,3 +1,4 @@
+import { CheckCheck, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/components/page-header';
@@ -26,7 +27,7 @@ export function NotificationsPage() {
         title={t('notifications.title')} description={t('pages.notifications')}
         actions={
           <Button variant="outline" disabled={(unread.data?.count ?? 0) === 0 || markAll.isPending} onClick={() => markAll.mutate()}>
-            {t('notifications.markAllRead')}
+            <CheckCheck className="size-4" aria-hidden /> {t('notifications.markAllRead')}
           </Button>
         }
       />
@@ -58,7 +59,7 @@ export function NotificationsPage() {
       )}
       {inbox.hasNextPage && (
         <Button variant="outline" className="w-fit" disabled={inbox.isFetchingNextPage} onClick={() => void inbox.fetchNextPage()}>
-          {t('notifications.inbox.more')}
+          <ChevronDown className="size-4" aria-hidden /> {t('notifications.inbox.more')}
         </Button>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import type { PlatformTenantDetail } from '@edildy/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -65,10 +66,10 @@ function Editor({ tenant, onClose, onSaved }: { tenant: PlatformTenantDetail; on
       <FormError message={error} />
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>
-          {t('common.cancel')}
+          <X className="size-4" aria-hidden /> {t('common.cancel')}
         </Button>
         <Button onClick={() => void save()} disabled={busy}>
-          {t('platform.subscription.save')}
+          <Check className="size-4" aria-hidden /> {t('platform.subscription.save')}
         </Button>
       </DialogFooter>
     </>

@@ -1,3 +1,4 @@
+import { Check, RotateCcw } from 'lucide-react';
 import type { UserDto } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -61,7 +62,7 @@ export function UserAccessCard({ user, orgCode, isSelf, canManage, onChanged }: 
             />
             {user.status === 'deactivated' ? (
               <Button variant="outline" onClick={() => void run(() => api.users.reactivate(user.id))}>
-                {t('users.detail.reactivate')}
+                <RotateCcw className="size-4" aria-hidden /> {t('users.detail.reactivate')}
               </Button>
             ) : (
               <ConfirmButton
@@ -82,7 +83,7 @@ export function UserAccessCard({ user, orgCode, isSelf, canManage, onChanged }: 
           </DialogHeader>
           {secret && <SecretBlock orgCode={orgCode} username={user.username ?? ''} secret={secret} />}
           <DialogFooter>
-            <Button onClick={() => setSecret(null)}>{t('users.secret.done')}</Button>
+            <Button onClick={() => setSecret(null)}><Check className="size-4" aria-hidden /> {t('users.secret.done')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -1,3 +1,4 @@
+import { Plus, X } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { inviteStaffInputSchema } from '@edildy/contracts';
 import { useState } from 'react';
@@ -95,10 +96,10 @@ export function InviteStaffDialog({ open, onOpenChange, onInvited }: Props) {
           <FormError message={error} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              {t('common.cancel')}
+              <X className="size-4" aria-hidden /> {t('common.cancel')}
             </Button>
             <Button type="submit" disabled={form.formState.isSubmitting}>
-              {t('users.invite')}
+              <Plus className="size-4" aria-hidden /> {t('users.invite')}
             </Button>
           </DialogFooter>
         </form>

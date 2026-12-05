@@ -1,3 +1,4 @@
+import { MoveVertical, X } from 'lucide-react';
 import { siteLevelAllowed, type SiteDto, type SiteTypeDto } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -45,9 +46,9 @@ export function MoveSiteDialog({ site, sites, types, open, onOpenChange, onMove 
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
-          <Button onClick={() => onMove(target || null)}>{t('sites.tree.move')}</Button>
+          <Button onClick={() => onMove(target || null)}><MoveVertical className="size-4" aria-hidden /> {t('sites.tree.move')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

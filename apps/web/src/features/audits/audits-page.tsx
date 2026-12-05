@@ -1,3 +1,4 @@
+import { ChevronDown, Play } from 'lucide-react';
 import { AUDIT_QUEUES, AUDIT_RESULTS, type AuditQueue, type AuditQueueRow } from '@edildy/contracts';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -125,7 +126,7 @@ export function AuditsPage() {
             {!issue && items.length > 0 && <QueueTable queue={q} items={items} />}
             {!issue && rows.hasNextPage && (
               <Button variant="outline" className="w-fit" disabled={rows.isFetchingNextPage} onClick={() => void rows.fetchNextPage()}>
-                {t('audits.web.page.more')}
+                <ChevronDown className="size-4" aria-hidden /> {t('audits.web.page.more')}
               </Button>
             )}
           </TabsContent>
@@ -201,7 +202,7 @@ function QueueTable({ queue, items }: { queue: AuditQueue; items: AuditQueueRow[
             {queue === 'waiting' && (
               <TableCell>
                 <Button size="sm" disabled={start.isPending} onClick={() => start.mutate(r.executionId, { onError: (e) => toast.error(errorText(t, e)) })}>
-                  {t('audits.actions.start')}
+                  <Play className="size-4" aria-hidden /> {t('audits.actions.start')}
                 </Button>
               </TableCell>
             )}

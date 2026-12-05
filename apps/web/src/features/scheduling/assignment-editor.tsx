@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import { type AssignmentDetail, expandSchedule, type SiteDto, type PreviewAssignmentInput, type Recurrence, type Slot, type Timing } from '@edildy/contracts';
 import { useQuery } from '@tanstack/react-query';
@@ -262,7 +263,7 @@ export function AssignmentEditor({ initial, preset, today: todayProp, onSaved, o
             {initial ? t('common.save') : t('scheduling.assignments.send')}
           </Button>
           <Button variant="outline" onClick={onCancel}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
         </div>
       </div>

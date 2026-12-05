@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type LoginResult, loginStaffInputSchema } from '@edildy/contracts';
 import { useState } from 'react';
@@ -33,7 +34,7 @@ export function LoginForm({ onSuccess }: { onSuccess: (result: LoginResult) => v
       <TextField form={form} name="password" label={t('auth.login.password')} type="password" autoComplete="current-password" required />
       <FormError message={error} />
       <Button type="submit" disabled={form.formState.isSubmitting}>
-        {t('auth.login.submit')}
+        <Send className="size-4" aria-hidden /> {t('auth.login.submit')}
       </Button>
     </form>
   );

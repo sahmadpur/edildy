@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { passwordSchema } from '@edildy/contracts';
 import { useNavigate, useSearch } from '@tanstack/react-router';
@@ -38,7 +39,7 @@ export function AcceptInvitePage() {
       <TextField form={form} name="confirm" label={t('auth.invite.confirm')} type="password" autoComplete="new-password" required />
       <FormError message={error} />
       <Button type="submit" disabled={!token || form.formState.isSubmitting}>
-        {t('auth.invite.submit')}
+        <Send className="size-4" aria-hidden /> {t('auth.invite.submit')}
       </Button>
     </form>
   );

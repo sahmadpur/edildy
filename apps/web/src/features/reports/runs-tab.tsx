@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import {
   isOpenEnded,
   type ReportFiltersQuery as ReportFilters,
@@ -212,7 +213,7 @@ export function RunsTable({
           disabled={runs.isFetchingNextPage}
           onClick={() => void runs.fetchNextPage()}
         >
-          {t('reports.table.more')}
+          <ChevronDown className="size-4" aria-hidden /> {t('reports.table.more')}
         </Button>
       )}
       {open && <RunDrawer id={open} onClose={() => setOpen(null)} />}

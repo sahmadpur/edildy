@@ -1,6 +1,6 @@
 import { type RoleDto, SYSTEM_ROLE_EXCLUDED } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
-import { LockIcon } from 'lucide-react';
+import { LockIcon, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -39,7 +39,7 @@ export function RolesPanel() {
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted-foreground text-sm">{t('pages.roles')}</p>
-        {canManage && <Button onClick={() => setSelected('new')}>{t('roles.add')}</Button>}
+        {canManage && <Button onClick={() => setSelected('new')}><Plus className="size-4" aria-hidden /> {t('roles.add')}</Button>}
       </div>
       <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
         <Card>

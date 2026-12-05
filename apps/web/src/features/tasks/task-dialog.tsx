@@ -1,3 +1,4 @@
+import { Trash2, X } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import {
   EVIDENCE_LEVELS,
@@ -301,7 +302,7 @@ export function TaskDialog({ task: latest, problem, problemReport, onClose, onSa
                     {f.error && <span className="text-destructive">{t(f.error, { count: TASK_LIMITS.instructionMedia })}</span>}
                     {(f.state === 'waiting' || f.state === 'failed' || f.state === 'refused') && (
                       <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setFiles((fs) => fs.filter((x) => x.id !== f.id))}>
-                        {t('tasks.dialog.remove')}
+                        <Trash2 className="size-4" aria-hidden /> {t('tasks.dialog.remove')}
                       </Button>
                     )}
                   </li>
@@ -313,7 +314,7 @@ export function TaskDialog({ task: latest, problem, problemReport, onClose, onSa
         </div>
         <DialogFooter>
           <Button variant="outline" disabled={busy} onClick={close}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button disabled={busy || done} onClick={() => void submit()}>
             {saved ? t('tasks.dialog.retryUpload') : t(task ? 'common.save' : 'tasks.dialog.send')}

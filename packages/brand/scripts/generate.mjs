@@ -66,16 +66,18 @@ ${vars(dark)}
 
 // ---- logo SVGs ----
 const L = light;
+// App icon and favicon tiles are navy, the colour of the menu bars (owner feedback of 5 Dec 2026, point 22).
+const ICON_BG = L.deep;
 await out(join(pkg, 'logo', 'mark.svg'), markSvg());
 await out(join(pkg, 'logo', 'mark-caspian.svg'), markSvg({ color: L.primary }));
 await out(join(pkg, 'logo', 'wordmark.svg'), wordmarkSvg({ color: L.ink, markColor: L.primary }));
 await out(join(pkg, 'logo', 'wordmark-white.svg'), wordmarkSvg({ color: '#FFFFFF' }));
-await out(join(pkg, 'logo', 'tile.svg'), tileSvg({ background: L.primary, color: '#FFFFFF', radius: 0.22 }));
+await out(join(pkg, 'logo', 'tile.svg'), tileSvg({ background: ICON_BG, color: '#FFFFFF', radius: 0.22 }));
 await out(join(pkg, 'logo', 'tile-deep-saffron.svg'), tileSvg({ background: L.deep, color: L.saffron, radius: 0.22 }));
 
 // ---- favicons for the web app and the landing page ----
-const favicon = tileSvg({ background: L.primary, color: '#FFFFFF', radius: 0.22 });
-const touch = tileSvg({ background: L.primary, color: '#FFFFFF', radius: 0 });
+const favicon = tileSvg({ background: ICON_BG, color: '#FFFFFF', radius: 0.22 });
+const touch = tileSvg({ background: ICON_BG, color: '#FFFFFF', radius: 0 });
 for (const app of ['web', 'landing']) {
   const dir = join(root, 'apps', app, 'public');
   await out(join(dir, 'favicon.svg'), favicon);
@@ -87,14 +89,14 @@ for (const app of ['web', 'landing']) {
   await png(favicon, 192, join(dir, 'icon-192.png'));
   await png(favicon, 512, join(dir, 'icon-512.png'));
   // Maskable: the mark inside the 80% safe zone of a square tile.
-  await png(tileSvg({ background: L.primary, color: '#FFFFFF', radius: 0, scale: 0.5 }), 512, join(dir, 'icon-maskable-512.png'));
+  await png(tileSvg({ background: ICON_BG, color: '#FFFFFF', radius: 0, scale: 0.5 }), 512, join(dir, 'icon-maskable-512.png'));
 }
 
 // ---- Open Graph image (1200×630): deep canvas, wordmark, the tagline in the three languages ----
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="${L.deep}"/>
 <rect x="0" y="618" width="1200" height="12" fill="${L.saffron}"/>
-<g transform="translate(96 120)">${tileSvg({ background: L.primary, color: '#FFFFFF', radius: 0.22, size: 120 })}</g>
+<g transform="translate(96 120)">${tileSvg({ background: ICON_BG, color: '#FFFFFF', radius: 0.22, size: 120 })}</g>
 <text x="240" y="205" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="-2" fill="#FFFFFF">Edildy</text>
 <text x="96" y="330" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="44" font-weight="500" fill="#FFFFFF">Sahə komandaları üçün yoxlama vərəqələri</text>
 <text x="96" y="400" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" fill="${L.onDeepMuted}">Checklists, tasks and audits for field teams · Чек-листы для полевых команд</text>
@@ -104,7 +106,7 @@ await out(join(root, 'apps', 'landing', 'public', 'og-image.png'), await sharp(B
 
 // ---- mobile: iOS light/dark/tinted, Android adaptive, splash ----
 const m = join(root, 'apps', 'mobile', 'assets');
-await png(tileSvg({ background: L.primary, color: '#FFFFFF' }), 1024, join(m, 'icon.png'));
+await png(tileSvg({ background: ICON_BG, color: '#FFFFFF' }), 1024, join(m, 'icon.png'));
 // iOS dark icons are drawn on a transparent background: the system adds its own dark gradient.
 await png(tileSvg({ background: 'none', color: '#FFFFFF' }), 1024, join(m, 'icon-dark.png'));
 // iOS tinted icons are greyscale on transparent: the system colours them.

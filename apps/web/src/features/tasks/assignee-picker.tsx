@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -129,7 +130,7 @@ export function AssigneePicker({ label, value, onChange, clearable = false, requ
         />
         {clearable && value && (
           <Button type="button" variant="ghost" size="sm" onClick={() => onChange(null)}>
-            {t('tasks.picker.clear')}
+            <X className="size-4" aria-hidden /> {t('tasks.picker.clear')}
           </Button>
         )}
       </div>

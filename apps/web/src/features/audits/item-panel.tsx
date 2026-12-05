@@ -1,3 +1,4 @@
+import { Check, Undo2, X } from 'lucide-react';
 import { AUDIT_LIMITS, type AuditDetail, type AuditItemVerdict, type AuditVerdict, type ExecutionMediaDto, type Item } from '@edildy/contracts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -120,13 +121,13 @@ export function ItemPanel(props: {
             />
             {props.needComment && <p className="text-destructive text-sm">{t('audits.issues.commentRequired')}</p>}
             <div className="flex flex-wrap gap-2">
-              <Button onClick={() => props.onDecide('approved')}>{t('audits.actions.approve')}</Button>
+              <Button onClick={() => props.onDecide('approved')}><Check className="size-4" aria-hidden /> {t('audits.actions.approve')}</Button>
               <Button variant="destructive" onClick={() => props.onDecide('rejected')}>
-                {t('audits.actions.reject')}
+                <Undo2 className="size-4" aria-hidden /> {t('audits.actions.reject')}
               </Button>
               {props.verdict && (
                 <Button variant="ghost" onClick={props.onClear}>
-                  {t('audits.actions.clearVerdict')}
+                  <X className="size-4" aria-hidden /> {t('audits.actions.clearVerdict')}
                 </Button>
               )}
             </div>

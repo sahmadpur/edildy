@@ -1,3 +1,4 @@
+import { LogOut } from 'lucide-react';
 import { Link, Outlet } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Logo } from '@/components/logo';
@@ -22,7 +23,7 @@ export function PlatformLayout() {
         <div className="ml-auto flex items-center gap-3 text-sm">
           <span>{admin?.fullName}</span>
           <Button size="sm" variant="secondary" onClick={() => void platformSession.signOut()}>
-            {t('platform.logout')}
+            <LogOut className="size-4" aria-hidden /> {t('platform.logout')}
           </Button>
         </div>
       </header>

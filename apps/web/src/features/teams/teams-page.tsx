@@ -1,3 +1,4 @@
+import { Pencil, RotateCcw } from 'lucide-react';
 import type { TeamDto } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
@@ -65,7 +66,7 @@ export function TeamsPage({ tabs }: { tabs?: ReactNode } = {}) {
                 {canManage && (
                   <CardAction className="flex gap-0.5">
                     <Button variant="ghost" size="xs" onClick={() => setEditing(team)}>
-                      {t('common.edit')}
+                      <Pencil className="size-4" aria-hidden /> {t('common.edit')}
                     </Button>
                     {team.active ? (
                       <ConfirmButton
@@ -78,7 +79,7 @@ export function TeamsPage({ tabs }: { tabs?: ReactNode } = {}) {
                       />
                     ) : (
                       <Button variant="ghost" size="xs" onClick={() => void toggle(team)}>
-                        {t('common.reactivate')}
+                        <RotateCcw className="size-4" aria-hidden /> {t('common.reactivate')}
                       </Button>
                     )}
                   </CardAction>

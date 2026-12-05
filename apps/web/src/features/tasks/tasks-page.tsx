@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { TASK_STATUSES, type TaskStatus } from '@edildy/contracts';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';
@@ -139,7 +140,7 @@ export function TasksPage() {
       )}
       {!inverted && tasks.hasNextPage && (
         <Button variant="outline" className="w-fit" disabled={tasks.isFetchingNextPage} onClick={() => void tasks.fetchNextPage()}>
-          {t('tasks.page.more')}
+          <ChevronDown className="size-4" aria-hidden /> {t('tasks.page.more')}
         </Button>
       )}
       {search.task && <TaskDrawer key={search.task} id={search.task} onClose={() => openTask(null)} />}

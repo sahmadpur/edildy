@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import { AUDIT_LIMITS, type ChecklistDetail } from '@edildy/contracts';
 import { useState } from 'react';
@@ -68,7 +69,7 @@ export function AuditSettings({ checklist, editable, onSave }: { checklist: Chec
         <FormError message={error} />
         {editable && (
           <Button className="w-fit" disabled={!dirty || busy} onClick={() => void save()}>
-            {t('common.save')}
+            <Check className="size-4" aria-hidden /> {t('common.save')}
           </Button>
         )}
       </div>

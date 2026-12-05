@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { SiteDto, SiteTypeDto } from '@edildy/contracts';
 import { useEffect, useState } from 'react';
@@ -112,10 +113,10 @@ export function SiteFormDialog({ open, onOpenChange, types, site, parent, sites 
           <FormError message={error} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              {t('common.cancel')}
+              <X className="size-4" aria-hidden /> {t('common.cancel')}
             </Button>
             <Button type="submit" disabled={form.formState.isSubmitting}>
-              {t('common.save')}
+              <Check className="size-4" aria-hidden /> {t('common.save')}
             </Button>
           </DialogFooter>
         </form>

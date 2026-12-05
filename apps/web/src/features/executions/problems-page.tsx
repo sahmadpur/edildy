@@ -1,3 +1,4 @@
+import { ChevronDown, Plus } from 'lucide-react';
 import {
   PROBLEM_RESOLUTIONS,
   PROBLEM_SEVERITIES,
@@ -202,7 +203,7 @@ export function ProblemsPage({ today: fixedToday, tab = 'checklist', report }: {
       )}
       {!rangeError && problems.hasNextPage && (
         <Button variant="outline" className="w-fit" disabled={problems.isFetchingNextPage} onClick={() => void problems.fetchNextPage()}>
-          {t('executions.problemsPage.more')}
+          <ChevronDown className="size-4" aria-hidden /> {t('executions.problemsPage.more')}
         </Button>
       )}
       {/* Saving invalidates ['problems'] (storeTask), so the row then shows its open task. */}
@@ -230,7 +231,7 @@ function ResolutionCell({ problem: p, canCreate, onCreate }: { problem: ProblemD
   return (
     <span title={runOpen ? t('tasks.problems.runOpen') : undefined} className="inline-block">
       <Button size="sm" variant="outline" disabled={runOpen} onClick={onCreate}>
-        {t('tasks.problems.create')}
+        <Plus className="size-4" aria-hidden /> {t('tasks.problems.create')}
       </Button>
     </span>
   );

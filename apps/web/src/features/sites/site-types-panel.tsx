@@ -1,6 +1,6 @@
 import type { SiteTypeDto } from '@edildy/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, Lock, Plus, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -10,13 +10,18 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { errorText } from '@/lib/errors';
 import { api } from '@/lib/session';
-import { isRootType, siteTypeLabel } from './site-types';
+import { isRootType, levelTone, siteTypeLabel } from './site-types';
 
 /**
  * Structure types as levels (feedback 2026-11-27): Filial is always level 1 and stays active; the others are moved up
  * and down with the arrows, and a new type is added as the lowest level.
  */
-export function SiteTypesPanel({ types, canManage }: { types: SiteTypeDto[]; canManage: boolean }) {
+/**
+ * `locked`: places already sit inside the branches, so the levels are fixed (owner feedback of 5 Dec 2026, point 16). The
+ * panel says so and offers no add, reorder or switch-off; the API refuses them too.
+ */
+export function SiteTypesPanel({ types, canManage: canManageAll, locked = false }: { types: SiteTypeDto[]; canManage: boolean; locked?: boolean }) {
+  const canManage = canManageAll && !locked;
   const { t } = useTranslation();
   const qc = useQueryClient();
   const [name, setName] = useState('');
@@ -49,6 +54,12 @@ export function SiteTypesPanel({ types, canManage }: { types: SiteTypeDto[]; can
   });
   return (
     <div className="grid gap-3">
+      {locked && (
+        <p className="text-muted-foreground flex items-start gap-2 rounded-md border border-dashed px-3 py-2 text-sm">
+          <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
+          {t('sites.types.locked')}
+        </p>
+      )}
       <ul className="grid gap-2">
         {sorted.map((ty) => {
           const label = siteTypeLabel(t, ty.name);
@@ -57,6 +68,7 @@ export function SiteTypesPanel({ types, canManage }: { types: SiteTypeDto[]; can
           return (
             <li key={ty.id} className="flex items-center justify-between gap-2 rounded-md border px-3 py-2">
               <div className="flex min-w-0 items-center gap-2">
+                <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: levelTone(ty.sortOrder) }} />
                 <span className="text-muted-foreground w-[4.5rem] shrink-0 text-xs tabular-nums">
                   {t('sites.types.level', { n: ty.sortOrder + 1 })}
                 </span>
@@ -111,7 +123,7 @@ export function SiteTypesPanel({ types, canManage }: { types: SiteTypeDto[]; can
                     />
                   ) : (
                     <Button size="xs" variant="ghost" onClick={() => toggle.mutate(ty)}>
-                      {t('common.reactivate')}
+                      <RotateCcw className="size-4" aria-hidden /> {t('common.reactivate')}
                     </Button>
                   ))}
               </div>
@@ -134,7 +146,7 @@ export function SiteTypesPanel({ types, canManage }: { types: SiteTypeDto[]; can
             onChange={(e) => setName(e.target.value)}
           />
           <Button type="submit" disabled={create.isPending}>
-            {t('sites.types.add')}
+            <Plus className="size-4" aria-hidden /> {t('sites.types.add')}
           </Button>
         </form>
       )}

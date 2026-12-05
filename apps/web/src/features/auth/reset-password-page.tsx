@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { passwordSchema } from '@edildy/contracts';
 import { Link, useSearch } from '@tanstack/react-router';
@@ -44,7 +45,7 @@ export function ResetPasswordPage() {
           <TextField form={form} name="password" label={t('auth.reset.password')} type="password" autoComplete="new-password" required />
           <FormError message={error} />
           <Button type="submit" disabled={!token || form.formState.isSubmitting}>
-            {t('auth.reset.submit')}
+            <Send className="size-4" aria-hidden /> {t('auth.reset.submit')}
           </Button>
         </>
       )}

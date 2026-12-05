@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { platformLoginInputSchema } from '@edildy/contracts';
 import { useNavigate } from '@tanstack/react-router';
@@ -38,7 +39,7 @@ export function PlatformLoginPage() {
         <TextField form={form} name="password" label={t('platform.login.password')} type="password" autoComplete="current-password" required />
         <FormError message={error} />
         <Button type="submit" disabled={form.formState.isSubmitting}>
-          {t('platform.login.submit')}
+          <Send className="size-4" aria-hidden /> {t('platform.login.submit')}
         </Button>
       </form>
     </div>

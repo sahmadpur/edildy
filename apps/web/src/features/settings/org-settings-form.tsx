@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type TenantDto, updateTenantInputSchema } from '@edildy/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -69,7 +70,7 @@ export function OrgSettingsForm({ tenant, canEdit }: { tenant: TenantDto; canEdi
       <FormError message={error} />
       {canEdit && (
         <Button type="submit" disabled={save.isPending}>
-          {t('common.save')}
+          <Check className="size-4" aria-hidden /> {t('common.save')}
         </Button>
       )}
     </form>

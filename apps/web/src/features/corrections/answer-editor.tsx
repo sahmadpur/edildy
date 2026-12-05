@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { type Answer, EXECUTION_LIMITS, type Item } from '@edildy/contracts';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -84,7 +85,7 @@ export function AnswerEditor({ item, answer, onChange }: { item: Item; answer: A
       {media && <EmptyState title={t('corrections.web.edit.mediaLocked')} />}
       {!media && hasValue && (
         <Button type="button" variant="ghost" size="sm" className="w-fit" onClick={() => patch({ optionIds: undefined, number: undefined, text: undefined, datetime: undefined })}>
-          {t('corrections.web.edit.clear')}
+          <X className="size-4" aria-hidden /> {t('corrections.web.edit.clear')}
         </Button>
       )}
       <Textarea

@@ -1,7 +1,7 @@
 import type { ChecklistVersionSummary } from '@edildy/contracts';
 import { formatDateTime } from '@edildy/i18n';
 import { useQueryClient } from '@tanstack/react-query';
-import { Download, Trash2 } from 'lucide-react';
+import { BookmarkPlus, Copy, Download, Pencil, RotateCcw, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -64,7 +64,7 @@ export function ChecklistDetailPage({ checklistId }: { checklistId: string }) {
         titleAction={
           editable && (
             <Button size="sm" variant="ghost" aria-label={t('checklists.detail.editDetails')} onClick={() => setDialog('details')}>
-              {t('checklists.detail.editTitle')}
+              <Pencil className="size-4" aria-hidden /> {t('checklists.detail.editTitle')}
             </Button>
           )
         }
@@ -73,7 +73,7 @@ export function ChecklistDetailPage({ checklistId }: { checklistId: string }) {
             {editable && <Button onClick={() => void openEditor()}>{hasDraft ? t('checklists.detail.continueDraft') : t('checklists.detail.edit')}</Button>}
             {ws.can.manage && c.currentVersionId && (
               <Button variant="outline" onClick={() => setDialog('copy')}>
-                {t('checklists.detail.copy')}
+                <Copy className="size-4" aria-hidden /> {t('checklists.detail.copy')}
               </Button>
             )}
             {editable && hasDraft && (
@@ -125,7 +125,7 @@ export function ChecklistDetailPage({ checklistId }: { checklistId: string }) {
                 />
               ) : (
                 <Button variant="outline" onClick={() => void act(() => ws.checklists.reactivate(checklistId))}>
-                  {t('common.reactivate')}
+                  <RotateCcw className="size-4" aria-hidden /> {t('common.reactivate')}
                 </Button>
               ))}
           </>
@@ -180,12 +180,12 @@ export function ChecklistDetailPage({ checklistId }: { checklistId: string }) {
                           })
                         }
                       >
-                        {t('checklists.detail.restore')}
+                        <RotateCcw className="size-4" aria-hidden /> {t('checklists.detail.restore')}
                       </Button>
                     )}
                     {v.state === 'published' && ws.can.templates && (
                       <Button size="sm" variant="ghost" onClick={() => setDialog({ saveAsTemplate: v })}>
-                        {t('checklists.detail.saveAsTemplate')}
+                        <BookmarkPlus className="size-4" aria-hidden /> {t('checklists.detail.saveAsTemplate')}
                       </Button>
                     )}
                   </div>

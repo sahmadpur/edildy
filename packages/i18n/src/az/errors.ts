@@ -27,6 +27,7 @@ export default {
   SITE_LEVEL_INVALID: 'Bu növ burada ola bilməz: ən üst səviyyədə yalnız filial olur, içindəki yer isə yuxarıdakından aşağı səviyyədə olmalıdır.',
   SITE_TYPE_ROOT: 'Filial əsas növdür: o, ləğv edilə və ya sırası dəyişdirilə bilməz.',
   SITE_TYPE_ORDER_CONFLICT: 'Bu sıra mövcud yerlərlə uyğun gəlmir: bəzi yerlər aşağı səviyyəli yerin içində qalardı.',
+  SITE_TYPES_LOCKED: 'Struktur səviyyələri artıq istifadədədir: filialların içində yerlər var, ona görə səviyyə əlavə etmək, sırasını dəyişmək və ya söndürmək olmur. Adını dəyişə bilərsiniz.',
   MANAGER_CYCLE: 'Bu rəhbər təyinatı dövri tabeçilik yaradır.',
   SELF_MODIFICATION: 'Bu əməliyyatı öz hesabınıza tətbiq edə bilməzsiniz.',
   CHECKLIST_NO_DRAFT: 'Bu icra vərəqinin qaralaması yoxdur.',

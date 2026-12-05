@@ -1,3 +1,4 @@
+import { Plus, Trash2 } from 'lucide-react';
 import { CONTENT_LIMITS, type Item, NUMBER_OPS, RANGE_OPS, type Rule, type RuleItem } from '@edildy/contracts';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -32,7 +33,7 @@ export function RulesEditor({ item, depth, dispatch, readOnly }: { item: RuleIte
       ))}
       {!readOnly && (
         <Button variant="outline" size="sm" onClick={() => dispatch({ type: 'addRule', itemId: item.id })}>
-          {t('checklists.builder.rules.add')}
+          <Plus className="size-4" aria-hidden /> {t('checklists.builder.rules.add')}
         </Button>
       )}
     </div>
@@ -150,7 +151,7 @@ function RuleCard({ item, rule, n, depth, dispatch, readOnly }: { item: RuleItem
         ))}
       {!readOnly && (
         <Button variant="ghost" size="sm" onClick={() => dispatch({ type: 'removeRule', itemId: item.id, ruleId: rule.id })}>
-          {t('checklists.builder.rules.remove')}
+          <Trash2 className="size-4" aria-hidden /> {t('checklists.builder.rules.remove')}
         </Button>
       )}
     </fieldset>

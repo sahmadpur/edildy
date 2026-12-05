@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { DATA_SCOPES, type DataScope, type PermissionCatalog, type PermissionKey, type RoleDto, SYSTEM_ROLE_EXCLUDED } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -86,7 +87,7 @@ export function RoleEditor({ role, catalog, held, canManage, onSave, onToggleAct
               }
             }}
           >
-            {t('common.save')}
+            <Check className="size-4" aria-hidden /> {t('common.save')}
           </Button>
           {role && !role.systemKey && onToggleActive && (
             <Button

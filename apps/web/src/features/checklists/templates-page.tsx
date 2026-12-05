@@ -1,3 +1,4 @@
+import { Ban, FilePlus2, RotateCcw } from 'lucide-react';
 import { TEMPLATE_CATEGORIES, type TemplateSource, type TemplateSummary, toListParam } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -85,7 +86,7 @@ export function TemplatesPage() {
               <div className="flex flex-wrap gap-2">
                 {ws.can.manage && tpl.status === 'active' && (
                   <Button size="sm" onClick={() => setUsing(tpl)}>
-                    {t('checklists.templates.use')}
+                    <FilePlus2 className="size-4" aria-hidden /> {t('checklists.templates.use')}
                   </Button>
                 )}
                 <Button size="sm" variant="outline" onClick={() => ws.go(`/templates/${tpl.source}/${tpl.id}`)}>
@@ -95,11 +96,11 @@ export function TemplatesPage() {
                   ws.can.templates &&
                   (tpl.status === 'active' ? (
                     <Button size="sm" variant="ghost" onClick={() => void act(() => ws.templates.deactivate(tpl.id))}>
-                      {t('common.deactivate')}
+                      <Ban className="size-4" aria-hidden /> {t('common.deactivate')}
                     </Button>
                   ) : (
                     <Button size="sm" variant="ghost" onClick={() => void act(() => ws.templates.reactivate(tpl.id))}>
-                      {t('common.reactivate')}
+                      <RotateCcw className="size-4" aria-hidden /> {t('common.reactivate')}
                     </Button>
                   ))}
               </div>

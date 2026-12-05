@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -53,7 +54,7 @@ export function ChecklistDraftPage({ checklistId }: { checklistId: string }) {
               }
             }}
           >
-            {t('checklists.builder.startDraft')}
+            <Play className="size-4" aria-hidden /> {t('checklists.builder.startDraft')}
           </Button>
         )}
       </div>

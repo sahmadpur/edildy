@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { TEMPLATE_CATEGORIES, type TemplateCategory } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -74,7 +75,7 @@ export function DetailsDialog(props: {
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={props.onClose}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button disabled={busy} onClick={() => void submit()}>
             {props.submitLabel}

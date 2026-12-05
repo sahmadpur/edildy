@@ -1,3 +1,4 @@
+import { MoveVertical, X } from 'lucide-react';
 import type { ChecklistContent } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -77,9 +78,9 @@ export function MoveToDialog({ content, node, onClose, onMove }: Props) {
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
-          <Button onClick={submit}>{t('checklists.builder.moveTitle')}</Button>
+          <Button onClick={submit}><MoveVertical className="size-4" aria-hidden /> {t('checklists.builder.moveTitle')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

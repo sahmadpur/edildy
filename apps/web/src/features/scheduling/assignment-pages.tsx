@@ -1,3 +1,4 @@
+import { Copy, Pause, Play } from 'lucide-react';
 import { ASSIGNMENT_STATUSES, type AssignmentDto, toListParam } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
@@ -49,11 +50,11 @@ function AssignmentRowActions({ a }: { a: AssignmentDto }) {
       </Link>
       {a.status === 'active' ? (
         <Button variant="ghost" size="xs" onClick={() => void act(() => api.assignments.pause(a.id))}>
-          {t('scheduling.assignments.pause')}
+          <Pause className="size-4" aria-hidden /> {t('scheduling.assignments.pause')}
         </Button>
       ) : (
         <Button variant="ghost" size="xs" onClick={() => void act(() => api.assignments.resume(a.id))}>
-          {t('scheduling.assignments.resume')}
+          <Play className="size-4" aria-hidden /> {t('scheduling.assignments.resume')}
         </Button>
       )}
       <ConfirmButton
@@ -212,12 +213,12 @@ export function AssignmentDetailPage({ assignmentId }: { assignmentId: string })
             <>
               {a.status === 'active' && (
                 <Button variant="outline" onClick={() => void act(() => api.assignments.pause(a.id))}>
-                  {t('scheduling.assignments.pause')}
+                  <Pause className="size-4" aria-hidden /> {t('scheduling.assignments.pause')}
                 </Button>
               )}
               {a.status === 'paused' && (
                 <Button variant="outline" onClick={() => void act(() => api.assignments.resume(a.id))}>
-                  {t('scheduling.assignments.resume')}
+                  <Play className="size-4" aria-hidden /> {t('scheduling.assignments.resume')}
                 </Button>
               )}
               {a.status !== 'ended' && (
@@ -230,7 +231,7 @@ export function AssignmentDetailPage({ assignmentId }: { assignmentId: string })
                 />
               )}
               <Button variant="outline" onClick={() => void navigate({ to: '/assignments/new', search: { copyFrom: a.id } })}>
-                {t('scheduling.assignments.copyToSites')}
+                <Copy className="size-4" aria-hidden /> {t('scheduling.assignments.copyToSites')}
               </Button>
             </>
           )

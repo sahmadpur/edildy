@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
@@ -118,7 +118,7 @@ export function EmailListInput(props: {
             }}
           />
           <Button type="button" variant="outline" onClick={() => commit()}>
-            {t('audits.web.emails.add')}
+            <Plus className="size-4" aria-hidden /> {t('audits.web.emails.add')}
           </Button>
         </div>
       )}

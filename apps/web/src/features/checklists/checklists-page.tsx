@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { type ChecklistStatus, TEMPLATE_CATEGORIES, toListParam } from '@edildy/contracts';
 import { formatDateTime } from '@edildy/i18n';
 import { useDeferredValue, useState } from 'react';
@@ -129,7 +130,7 @@ export function ChecklistsPage() {
           disabled={pages.isFetchingNextPage}
           onClick={() => void pages.fetchNextPage()}
         >
-          {t('common.loadMore')}
+          <ChevronDown className="size-4" aria-hidden /> {t('common.loadMore')}
         </Button>
       )}
       {creating && <NewChecklistDialog open onOpenChange={setCreating} />}

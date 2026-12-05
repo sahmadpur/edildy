@@ -27,6 +27,7 @@ export default {
   SITE_LEVEL_INVALID: 'This type can’t go here: only a branch stands at the top, and a place inside another must be of a lower level.',
   SITE_TYPE_ROOT: 'Branch is the root type: it can’t be deactivated or moved.',
   SITE_TYPE_ORDER_CONFLICT: 'This order doesn’t fit existing places: some would end up inside a place of a lower level.',
+  SITE_TYPES_LOCKED: 'The structure levels are in use: there are places inside your branches, so levels can’t be added, reordered or switched off. You can still rename them.',
   MANAGER_CYCLE: 'This manager assignment creates a circular reporting line.',
   SELF_MODIFICATION: 'You cannot apply this action to your own account.',
   CHECKLIST_NO_DRAFT: 'This checklist has no draft.',

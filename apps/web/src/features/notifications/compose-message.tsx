@@ -1,3 +1,4 @@
+import { Send, X } from 'lucide-react';
 import { ApiError } from '@edildy/api-client';
 import { MESSAGE_LIMITS, type SendMessageInput } from '@edildy/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -121,7 +122,7 @@ export function ComposeMessage() {
         </div>
         <FormError message={error} />
         <Button type="submit" className="w-fit" disabled={!canPreview(draft) || preview.isPending}>
-          {t('notifications.messages.send')}
+          <Send className="size-4" aria-hidden /> {t('notifications.messages.send')}
         </Button>
       </form>
       <Dialog
@@ -141,10 +142,10 @@ export function ComposeMessage() {
           {pending && <p className="font-medium">{pending.body.title}</p>}
           <DialogFooter>
             <Button variant="outline" disabled={send.isPending} onClick={() => setPending(null)}>
-              {t('common.cancel')}
+              <X className="size-4" aria-hidden /> {t('common.cancel')}
             </Button>
             <Button disabled={verdict?.ok !== true || send.isPending} onClick={() => pending && send.mutate(pending.body)}>
-              {t('notifications.messages.send')}
+              <Send className="size-4" aria-hidden /> {t('notifications.messages.send')}
             </Button>
           </DialogFooter>
         </DialogContent>

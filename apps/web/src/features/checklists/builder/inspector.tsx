@@ -1,5 +1,5 @@
 import { type ChecklistContent, DATETIME_MODES, type EvidenceLevel, hasRules, isLikert, type Item } from '@edildy/contracts';
-import { ArrowDown, ArrowUp, Copy, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Copy, Plus, Trash2, X } from 'lucide-react';
 import { type ReactNode, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NativeSelect } from '@/components/native-select';
@@ -224,7 +224,7 @@ function TypeFields({ item, patch, readOnly }: { item: Item; patch: (p: Partial<
           ))}
           {!readOnly && !fixed && item.options.length < 50 && (
             <Button variant="outline" size="sm" onClick={() => setOptions([...item.options, { id: crypto.randomUUID(), label: '' }])}>
-              {t('checklists.builder.item.addOption')}
+              <Plus className="size-4" aria-hidden /> {t('checklists.builder.item.addOption')}
             </Button>
           )}
         </div>

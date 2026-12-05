@@ -1,6 +1,7 @@
 export default {
   title: 'Branches',
   types: {
+    locked: 'Places already sit inside your branches, so the levels are fixed: no new level, no reordering, no switching off. You can still rename them.',
     title: 'Structure types',
     add: 'Add type',
     name: 'Type name',
@@ -21,6 +22,9 @@ export default {
     empty: 'No branches found.',
   },
   tree: {
+    dragHint: 'Drag a place by its grip onto another to move it inside. A place can only go under a higher level.',
+    drag: 'Drag “{{name}}”',
+    moved: '“{{name}}” moved into “{{target}}”.',
     title: 'Branch structure',
     hint: 'Build the structure: zones inside a branch, sections inside a zone.',
     addRoot: 'New branch',

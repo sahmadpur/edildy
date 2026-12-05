@@ -1,5 +1,5 @@
 import { type ChecklistContent, type ContentSaveResult, validateForPublish } from '@edildy/contracts';
-import { ArrowLeft, Redo2, Undo2 } from 'lucide-react';
+import { ArrowLeft, Redo2, RotateCw, Send, Undo2, X } from 'lucide-react';
 import { type ReactNode, useEffect, useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -141,7 +141,7 @@ export function Builder(props: BuilderProps) {
           <AlertDescription className="flex items-center gap-3">
             {t('checklists.builder.save.conflict')}
             <Button size="sm" variant="outline" onClick={() => window.confirm(t('checklists.builder.save.confirmReload')) && props.onReload?.()}>
-              {t('checklists.builder.save.reload')}
+              <RotateCw className="size-4" aria-hidden /> {t('checklists.builder.save.reload')}
             </Button>
           </AlertDescription>
         </Alert>
@@ -187,7 +187,7 @@ function PublishDialog({ onClose, onSubmit }: { onClose: () => void; onSubmit: (
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {t('common.cancel')}
+            <X className="size-4" aria-hidden /> {t('common.cancel')}
           </Button>
           <Button
             disabled={busy}
@@ -200,7 +200,7 @@ function PublishDialog({ onClose, onSubmit }: { onClose: () => void; onSubmit: (
               }
             }}
           >
-            {t('checklists.builder.publish')}
+            <Send className="size-4" aria-hidden /> {t('checklists.builder.publish')}
           </Button>
         </DialogFooter>
       </DialogContent>

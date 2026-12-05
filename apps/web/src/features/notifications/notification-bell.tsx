@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Bell } from 'lucide-react';
+import { Bell, CheckCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -42,7 +42,7 @@ export function NotificationBell() {
         <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
           <span className="font-medium">{t('notifications.title')}</span>
           <Button variant="ghost" size="sm" disabled={count === 0 || markAll.isPending} onClick={() => markAll.mutate()}>
-            {t('notifications.markAllRead')}
+            <CheckCheck className="size-4" aria-hidden /> {t('notifications.markAllRead')}
           </Button>
         </div>
         <div className="max-h-96 overflow-y-auto p-1">

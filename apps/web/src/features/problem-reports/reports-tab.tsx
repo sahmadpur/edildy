@@ -1,3 +1,4 @@
+import { ChevronDown, Plus, X } from 'lucide-react';
 import { type ProblemReportDto, type ProblemReportState, type ProblemReportStateFilter, toListParam } from '@edildy/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
@@ -152,10 +153,10 @@ export function ReportsTab({ highlight }: { highlight?: string }) {
                   {canManageTasks && r.state === 'open' && (
                     <div className="flex gap-2">
                       <Button size="sm" variant="outline" onClick={() => { seen(r); setTaskFor(r); }}>
-                        {t('executions.reportsTab.createTask')}
+                        <Plus className="size-4" aria-hidden /> {t('executions.reportsTab.createTask')}
                       </Button>
                       <Button size="sm" variant="ghost" onClick={() => { seen(r); setClosing(r); }}>
-                        {t('executions.reportsTab.close')}
+                        <X className="size-4" aria-hidden /> {t('executions.reportsTab.close')}
                       </Button>
                     </div>
                   )}
@@ -167,7 +168,7 @@ export function ReportsTab({ highlight }: { highlight?: string }) {
       )}
       {reports.hasNextPage && (
         <Button variant="outline" className="w-fit" disabled={reports.isFetchingNextPage} onClick={() => void reports.fetchNextPage()}>
-          {t('executions.reportsTab.more')}
+          <ChevronDown className="size-4" aria-hidden /> {t('executions.reportsTab.more')}
         </Button>
       )}
       {taskFor && <TaskDialog problemReport={taskFor} onClose={() => setTaskFor(null)} onSaved={() => void reports.refetch()} />}

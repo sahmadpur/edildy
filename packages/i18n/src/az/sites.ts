@@ -1,6 +1,7 @@
 export default {
   title: 'Filiallar',
   types: {
+    locked: 'Filialların içində artıq yerlər var, ona görə səviyyələr dəyişdirilmir: yeni səviyyə əlavə etmək, sırasını dəyişmək və söndürmək olmur. Adlarını dəyişə bilərsiniz.',
     title: 'Struktur növləri',
     add: 'Növ əlavə et',
     name: 'Növün adı',
@@ -21,6 +22,9 @@ export default {
     empty: 'Filial tapılmadı.',
   },
   tree: {
+    dragHint: 'Yerləri tutacaqdan sürüşdürüb başqa yerin üzərinə buraxın: içinə köçəcək. Yalnız aşağı səviyyəyə köçürmək olar.',
+    drag: '«{{name}}» yerini sürüşdür',
+    moved: '«{{name}}» «{{target}}» içinə köçürüldü.',
     title: 'Filial strukturu',
     hint: 'Strukturu qurun: filialın içinə zonalar, zonanın içinə bölmələr əlavə edin.',
     addRoot: 'Yeni filial',

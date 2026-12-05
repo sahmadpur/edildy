@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight, Copy, X } from 'lucide-react';
 import { addDays, SCHEDULING_LIMITS } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useMemo, useState } from 'react';
@@ -140,13 +141,13 @@ export function RosterPage({ initialDate, tabs }: { initialDate?: string; tabs?:
           {sites.isError && <p className="text-destructive text-sm">{errorText(t, sites.error)}</p>}
         </div>
         <Button variant="outline" onClick={() => setWeekStart(addDays(weekStart, -7))}>
-          {t('scheduling.roster.prevWeek')}
+          <ChevronLeft className="size-4" aria-hidden /> {t('scheduling.roster.prevWeek')}
         </Button>
         <span className="text-sm">
           {formatLocalDate(weekStart, locale)} – {formatLocalDate(to, locale)}
         </span>
         <Button variant="outline" onClick={() => setWeekStart(addDays(weekStart, 7))}>
-          {t('scheduling.roster.nextWeek')}
+          <ChevronRight className="size-4" aria-hidden /> {t('scheduling.roster.nextWeek')}
         </Button>
         {dirty && <span className="text-sm text-amber-700">{t('scheduling.roster.unsaved')}</span>}
       </div>
@@ -224,9 +225,9 @@ export function RosterPage({ initialDate, tabs }: { initialDate?: string; tabs?:
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCopying(false)}>
-              {t('common.cancel')}
+              <X className="size-4" aria-hidden /> {t('common.cancel')}
             </Button>
-            <Button onClick={() => void copy()}>{t('scheduling.roster.copyAction')}</Button>
+            <Button onClick={() => void copy()}><Copy className="size-4" aria-hidden /> {t('scheduling.roster.copyAction')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
