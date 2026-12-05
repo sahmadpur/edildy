@@ -154,7 +154,10 @@ export class CorrectionsService {
   private async lockForReview(p: Principal, id: string): Promise<LockedRun> {
     const run = await lockRun(this.db, undefined, id);
     const reviewer = await this.audits.reviewerOf(run.o.id);
-    if (!reviewer || reviewer !== p.userId || run.e.executorUserId === p.userId) throw new AppError('NOT_FOUND');
+    // The named reviewer decides; if they are no longer active, owner and admin (roles.manage) may, so no run is stranded.
+    const reviewerActive = reviewer ? await this.audits.userActive(reviewer) : false;
+    const mayDecide = reviewerActive ? reviewer === p.userId : p.permissions.has('roles.manage');
+    if (!mayDecide || run.e.executorUserId === p.userId) throw new AppError('NOT_FOUND');
     if (run.e.reviewState !== 'pending' || run.o.status !== 'completed' || run.e.state !== 'completed') throw new AppError('EXECUTION_NOT_CORRECTABLE');
     return run;
   }

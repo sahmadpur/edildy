@@ -85,7 +85,7 @@ export class AssignmentsService {
     this.rules.window(a, input.timing, shift);
     const assigneeIds = [...new Set(input.assigneeIds)];
     await this.rules.assignees(input.siteId, assigneeIds);
-    await this.rules.auditorAndReviewer(input, assigneeIds);
+    await this.rules.auditorAndReviewer(input, assigneeIds, input.siteId);
     this.rules.nonEmpty(input.schedule, input.timing, shift, await this.writer.tenantTimezone());
 
     const { tenantId } = this.db.context();
@@ -144,6 +144,7 @@ export class AssignmentsService {
     await this.rules.auditorAndReviewer(
       { auditorUserId: auditorUserId !== row.auditorUserId ? auditorUserId : null, reviewerUserId: reviewerUserId !== row.reviewerUserId || assigneesChanged ? reviewerUserId : null },
       assigneeIds,
+      row.siteId,
     );
 
     const tx = this.db.tx();
@@ -164,6 +165,8 @@ export class AssignmentsService {
       await tx.delete(assignmentAssignees).where(eq(assignmentAssignees.assignmentId, id));
       await tx.insert(assignmentAssignees).values(assigneeIds.map((userId) => ({ tenantId: row.tenantId, assignmentId: id, userId })));
     }
+    // A reviewer taken off the assignment releases the runs waiting for them (point 24): they continue as if confirmed.
+    if (row.reviewerUserId && !reviewerUserId) await this.releasePendingReviews(id);
     if (row.status === 'active') {
       if (scheduleChanged || timingChanged) await this.writer.regenerate(id, 'assignment_edited');
       else if (assigneesChanged) await this.writer.refreshSnapshots({ assignmentId: id });
@@ -174,6 +177,19 @@ export class AssignmentsService {
     const after = await this.get(a, id);
     await this.audit.record({ action: 'assignment.updated', entityType: 'assignment', entityId: id, before: auditView(before), after: auditView(after) });
     return after;
+  }
+
+  private async releasePendingReviews(assignmentId: string): Promise<void> {
+    const tx = this.db.tx();
+    const released = await tx.execute<{ occurrence_id: string; checklist_id: string }>(sql`
+      update executions x set review_state = null from occurrences o
+      where o.id = x.occurrence_id and o.assignment_id = ${assignmentId} and x.review_state = 'pending'
+      returning x.occurrence_id, o.checklist_id`);
+    const now = new Date();
+    for (const r of released.rows) {
+      const [req] = (await tx.execute<{ required: boolean }>(sql`select requires_audit as required from checklists where id = ${r.checklist_id}`)).rows;
+      if (req?.required) await this.writer.applyTransitions([{ occurrenceId: r.occurrence_id, from: 'completed', to: 'audit_pending', at: now }]);
+    }
   }
 
   async pause(a: Actor, id: string): Promise<AssignmentDetail> {

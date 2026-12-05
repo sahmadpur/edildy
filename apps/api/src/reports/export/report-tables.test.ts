@@ -45,7 +45,7 @@ describe('report tables', () => {
     const t = runsTable([run], runsTitle('all'));
     expect(t.title).toBe('İcralar');
     expect(t.columns.map((c) => c.label)).toEqual([
-      'Tarix', 'Son vaxt', 'İcra vərəqi', 'Filial', 'Status', 'İcraçılar', 'Yoxlayan', 'Başlanıb', 'Tamamlanıb (cihaz)', 'Serverə çatıb', 'Bal', 'Problemlər', 'Kritik', 'Gecikmə ilə', 'Saat şübhəli', 'Audit', 'Düzəliş edilib',
+      'Tarix', 'Son vaxt', 'İcra vərəqi', 'Filial', 'Status', 'İcraçılar', 'İcra edən', 'Başlanıb', 'Tamamlanıb (cihaz)', 'Serverə çatıb', 'Bal', 'Problemlər', 'Kritik', 'Gecikmə ilə', 'Saat şübhəli', 'Audit', 'Düzəliş edilib',
     ]);
     expect(t.rows[0]).toEqual([
       '2026-11-02', '2026-11-02T06:00:00.000Z', 'Açılış icrası', 'Zona A1', 'Tamamlanıb', 'Aynur, Kamran', 'Kamran',
