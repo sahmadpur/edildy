@@ -45,6 +45,13 @@ describe('RunsTab', () => {
     expect(rows[2]).not.toHaveTextContent('Kamran');
   });
 
+  it('shows one late badge, not two, for an overdue run that is also flagged late', async () => {
+    mocks.api.reports.runs.mockResolvedValue(page([reportRun({ late: true })]));
+    renderWithRouter(<RunsTab filters={FILTERS} bucket="all" onBucket={vi.fn()} />);
+    const rows = await screen.findAllByRole('row');
+    expect(within(rows[1]!).getAllByText('Gecikib')).toHaveLength(1);
+  });
+
   it('switches the bucket with the chips', async () => {
     const onBucket = vi.fn();
     renderWithRouter(<RunsTab filters={FILTERS} bucket="late" onBucket={onBucket} />);

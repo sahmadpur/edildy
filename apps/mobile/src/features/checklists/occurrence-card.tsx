@@ -92,7 +92,7 @@ export function OccurrenceCard({ card, group, timeZone, onStart, onOpen }: Props
                 </Text>
               )}
               {card.overdue ? <StatusChip tone="danger" text={t('mobile.checklists.overdue')} /> : null}
-              {card.late ? <StatusChip tone="warning" text={t('executions.flags.late')} /> : null}
+              {card.late && !card.overdue ? <StatusChip tone="warning" text={t('executions.flags.late')} /> : null}
               {card.claimedBy ? <StatusChip tone="active" text={t('mobile.checklists.claimedBy', { name: card.claimedBy })} /> : null}
               {status && !card.claimedBy ? <StatusChip tone={missed ? 'danger' : group === 'done' ? 'success' : 'neutral'} text={status} /> : null}
               {card.rework ? (

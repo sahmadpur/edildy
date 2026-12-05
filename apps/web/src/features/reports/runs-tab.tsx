@@ -150,7 +150,7 @@ export function RunsTable({
                     <Badge variant={occurrenceVariant(r.status)}>
                       {t(`scheduling.statuses.${r.status}`)}
                     </Badge>
-                    {r.late && <Badge variant="destructive">{t('executions.flags.late')}</Badge>}
+                    {r.late && r.status !== 'overdue' && r.status !== 'missed' && <Badge variant="destructive">{t('executions.flags.late')}</Badge>}
                     {r.clockSuspect && <Badge variant="outline">{t('executions.flags.clockSuspect')}</Badge>}
                   </div>
                 </TableCell>
