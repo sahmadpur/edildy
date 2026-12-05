@@ -1,3 +1,5 @@
+import { EN_NUMBERS } from '../numbers.js';
+
 export default {
   issues: {
     endBeforeStart: 'The end date cannot be before the start date.',
@@ -12,6 +14,8 @@ export default {
     timesTooClose: 'The gap between two times cannot be shorter than the duration.',
     repeatWindowsOverlap: 'Time windows must not overlap.',
   },
+  /** Interval numbers as words (see numbers.ts). */
+  numbers: EN_NUMBERS,
   summary: {
     once: 'On {{date}}',
     dates: 'On {{count}} selected dates',
@@ -145,6 +149,7 @@ export default {
     everyDays: 'Every N days',
     everyWeeks: 'Every N weeks',
     everyMonths: 'Every N months',
+    everyOption: { daily: 'Every {{n}} days', weekly: 'Every {{n}} weeks', monthly: 'Every {{n}} months' },
     weekdays: 'Weekdays',
     monthlyBy: 'Monthly by',
     byDay: 'Day of month',

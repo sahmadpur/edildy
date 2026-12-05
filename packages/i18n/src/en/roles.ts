@@ -6,6 +6,7 @@ export default {
   permissions: 'Permissions',
   users: '{{count}} users',
   system: 'System role',
+  notEditable: 'Not editable',
   locked: 'The Owner role has every permission and cannot be changed.',
   createTitle: 'New role',
   select: 'Select a role to edit.',

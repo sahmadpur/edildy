@@ -1,3 +1,5 @@
+import { AZ_NUMBERS } from '../numbers.js';
+
 export default {
   issues: {
     endBeforeStart: 'Bitmə tarixi başlama tarixindən əvvəl ola bilməz.',
@@ -12,15 +14,17 @@ export default {
     timesTooClose: 'Vaxtlar arasındakı fasilə müddətdən az ola bilməz.',
     repeatWindowsOverlap: 'Vaxt aralıqları bir-birini kəsməməlidir.',
   },
+  /** Interval numbers as words (see numbers.ts). */
+  numbers: AZ_NUMBERS,
   summary: {
     once: '{{date}} tarixində',
     dates: '{{count}} seçilmiş tarixdə',
     daily: 'Hər gün',
-    everyNDays: 'Hər {{n}} gündən bir',
+    everyNDays: '{{n}} gündən bir',
     weekly: 'Hər həftə: {{days}}',
-    everyNWeeks: 'Hər {{n}} həftədən bir: {{days}}',
+    everyNWeeks: '{{n}} həftədən bir: {{days}}',
     monthly: 'Hər ay, {{day}}',
-    everyNMonths: 'Hər {{n}} aydan bir, {{day}}',
+    everyNMonths: '{{n}} aydan bir, {{day}}',
     dayOfMonth: '{{day}}. gün',
     nthWeekday: '{{nth}} {{weekday}}',
     shift: '{{shift}} növbəsi',
@@ -145,6 +149,7 @@ export default {
     everyDays: 'Neçə gündən bir',
     everyWeeks: 'Neçə həftədən bir',
     everyMonths: 'Neçə aydan bir',
+    everyOption: { daily: '{{n}} gündən bir', weekly: '{{n}} həftədən bir', monthly: '{{n}} aydan bir' },
     weekdays: 'Həftə günləri',
     monthlyBy: 'Ay üzrə',
     byDay: 'Ayın günü',

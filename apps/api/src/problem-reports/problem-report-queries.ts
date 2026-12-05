@@ -5,7 +5,7 @@ import { AppError } from '../common/app-error';
 import { inSiteSubtrees } from '../common/sql';
 import type { Principal, TaskReader } from '../common/request';
 import { DbService } from '../db/db.service';
-import { problemReports, sites } from '../db/schema';
+import { problemReports, problemReportViews, sites } from '../db/schema';
 import type { ProblemReportListQueryDto } from './dto';
 import { reportedOn, selectProblemReports, stateFilter, toProblemReportDtos } from './problem-report-rows';
 import { ProblemReportScope } from './problem-report-scope';
@@ -31,15 +31,23 @@ export class ProblemReportQueries {
       .orderBy(desc(problemReports.createdAt), desc(problemReports.id))
       .limit(q.limit + 1);
     const page = rows.slice(0, q.limit);
-    return { items: await toProblemReportDtos(tx, page), nextCursor: rows.length > q.limit ? page[page.length - 1]!.r.id : null };
+    return { items: await toProblemReportDtos(tx, page, p.userId), nextCursor: rows.length > q.limit ? page[page.length - 1]!.r.id : null };
   }
 
   async detail(p: Principal, id: string): Promise<ProblemReportDto> {
     const tx = this.db.tx();
     const rows = await selectProblemReports(tx).where(and(eq(problemReports.id, id), this.scope.readable(p)));
-    const [dto] = await toProblemReportDtos(tx, rows);
+    const [dto] = await toProblemReportDtos(tx, rows, p.userId);
     if (!dto) throw new AppError('NOT_FOUND');
     return dto;
+  }
+
+  /** POST /problem-reports/:id/seen: the caller opened a report they may read; idempotent. */
+  async markSeen(p: Principal, id: string): Promise<void> {
+    const tx = this.db.tx();
+    const [row] = await tx.select({ id: problemReports.id }).from(problemReports).where(and(eq(problemReports.id, id), this.scope.readable(p)));
+    if (!row) throw new AppError('NOT_FOUND');
+    await tx.insert(problemReportViews).values({ tenantId: p.tenantId, reportId: id, userId: p.userId }).onConflictDoNothing();
   }
 
   /** No access check: for the sync section and task cards, whose callers decided access. Keeps the order of `ids`. */

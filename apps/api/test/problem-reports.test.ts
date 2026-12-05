@@ -70,6 +70,20 @@ describe('problem reports', () => {
     expect((await w.managerHere.api.get(`/api/v1/problem-reports/${mine.id}`)).status).toBe(200);
   });
 
+  it('seen: unseen for others until they open it, always seen by the reporter; out of scope → 404 (point 13, 5 Dec 2026)', async () => {
+    const w = await reportWorld(t);
+    const r = await createReport(w.workers[0].api, newReportBody(w.siteId));
+    const seenBy = async (api: typeof w.owner) => ((await api.get('/api/v1/problem-reports')).body.items as ProblemReportDto[]).find((x) => x.id === r.id)?.seen;
+    expect(await seenBy(w.workers[0].api)).toBe(true);
+    expect(await seenBy(w.managerHere.api)).toBe(false);
+    expect((await w.managerHere.api.post(`/api/v1/problem-reports/${r.id}/seen`, {})).status).toBe(204);
+    expect((await w.managerHere.api.post(`/api/v1/problem-reports/${r.id}/seen`, {})).status).toBe(204);
+    expect(await seenBy(w.managerHere.api)).toBe(true);
+    expect((await w.managerHere.api.get(`/api/v1/problem-reports/${r.id}`)).body.seen).toBe(true);
+    expect(await seenBy(w.admin.api)).toBe(false);
+    expect((await w.managerThere.api.post(`/api/v1/problem-reports/${r.id}/seen`, {})).status).toBe(404);
+  });
+
   it('close: a manager in scope closes with a comment; again → PROBLEM_REPORT_CLOSED; out of scope → 404; a worker → 403', async () => {
     const w = await reportWorld(t);
     const r = await createReport(w.workers[0].api, newReportBody(w.siteId));

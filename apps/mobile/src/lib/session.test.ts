@@ -90,7 +90,7 @@ describe('mobile session', () => {
     expect(session.get()).toMatchObject({
       status: 'authenticated',
       offline: true,
-      me: { user: { username: 'elvin', emailNotifications: true, locale: null }, tenant: { name: 'Acme', subscription: XL_SUBSCRIPTION } },
+      me: { user: { username: 'elvin', emailNotifications: false, locale: null }, tenant: { name: 'Acme', subscription: XL_SUBSCRIPTION } },
     });
   });
 

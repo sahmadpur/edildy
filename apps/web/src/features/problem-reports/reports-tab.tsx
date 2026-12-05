@@ -16,9 +16,10 @@ import { TaskDialog } from '@/features/tasks/task-dialog';
 import { errorText } from '@/lib/errors';
 import { useFormatDateTime } from '@/lib/format';
 import { api, useCan, useFeature } from '@/lib/session';
+import { cn } from '@/lib/utils';
 import { CloseReportDialog } from './close-report-dialog';
 import { mapsLink, REPORT_STATE_FILTERS, reportStateVariant } from './labels';
-import { type ReportFilters, useProblemReports } from './queries';
+import { type ReportFilters, useMarkReportSeen, useProblemReports } from './queries';
 import { ReportMediaStrip } from './report-media';
 
 const TEXT_MAX = 80;
@@ -54,6 +55,16 @@ export function ReportsTab({ highlight }: { highlight?: string }) {
   const reports = useProblemReports(filters);
   const items = reports.data?.pages.flatMap((p) => p.items) ?? [];
   const highlighted = useRef<HTMLTableRowElement>(null);
+  // An unseen report shows bold until the caller clicks its row or acts on it (owner feedback of 5 Dec 2026, point 13).
+  const markSeen = useMarkReportSeen();
+  const seen = (r: ProblemReportDto) => {
+    if (r.seen === false) markSeen.mutate(r.id);
+  };
+  useEffect(() => {
+    const r = highlight ? items.find((x) => x.id === highlight) : undefined;
+    if (r?.seen === false) markSeen.mutate(r.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per opened report, not per mutation state
+  }, [highlight, items.length]);
   useEffect(() => {
     highlighted.current?.scrollIntoView?.({ block: 'center' });
   }, [items.length, highlight]);
@@ -101,7 +112,14 @@ export function ReportsTab({ highlight }: { highlight?: string }) {
           </TableHeader>
           <TableBody>
             {items.map((r) => (
-              <TableRow key={r.id} ref={r.id === highlight ? highlighted : undefined} data-highlight={r.id === highlight ? 'true' : undefined} className={r.id === highlight ? 'bg-accent/40' : undefined}>
+              <TableRow
+                key={r.id}
+                ref={r.id === highlight ? highlighted : undefined}
+                data-highlight={r.id === highlight ? 'true' : undefined}
+                data-unseen={r.seen === false ? 'true' : undefined}
+                onClick={() => seen(r)}
+                className={cn(r.id === highlight && 'bg-accent/40', r.seen === false && 'cursor-pointer font-semibold')}
+              >
                 <TableCell>{formatDateTime(r.reportedAt)}</TableCell>
                 <TableCell>{r.siteName}</TableCell>
                 <TableCell>{r.reporter.fullName}</TableCell>
@@ -133,10 +151,10 @@ export function ReportsTab({ highlight }: { highlight?: string }) {
                 <TableCell>
                   {canManageTasks && r.state === 'open' && (
                     <div className="flex gap-2">
-                      <Button size="sm" variant="outline" onClick={() => setTaskFor(r)}>
+                      <Button size="sm" variant="outline" onClick={() => { seen(r); setTaskFor(r); }}>
                         {t('executions.reportsTab.createTask')}
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => setClosing(r)}>
+                      <Button size="sm" variant="ghost" onClick={() => { seen(r); setClosing(r); }}>
                         {t('executions.reportsTab.close')}
                       </Button>
                     </div>

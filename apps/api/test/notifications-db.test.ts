@@ -93,7 +93,7 @@ describe('notification tables', () => {
     await expect(addDevice(b.tenantId, b.ownerId, token)).rejects.toThrow(/push_devices_token_uq/);
   });
 
-  it('allows only the four lead times and defaults email notifications to on', async () => {
+  it('allows only the four lead times and defaults email notifications to off (5 Dec 2026)', async () => {
     const a = await signupTenant(t);
     const rule = (type: string, lead: number | null) =>
       ownerQuery(
@@ -104,7 +104,7 @@ describe('notification tables', () => {
     await expect(rule('checklist.available', 45)).rejects.toThrow(/notification_rules_lead_ck/);
     await rule('checklist.available', null);
     const w = await createUserDirect(t, a.tenantId);
-    expect((await ownerQuery<{ e: boolean }>('select email_notifications as e from users where id = $1', [w.id])).rows[0]!.e).toBe(true);
+    expect((await ownerQuery<{ e: boolean }>('select email_notifications as e from users where id = $1', [w.id])).rows[0]!.e).toBe(false);
   });
 
   it('backfills the notification keys for existing Admin and Manager roles', async () => {

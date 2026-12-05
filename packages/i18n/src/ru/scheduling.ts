@@ -1,3 +1,5 @@
+import { RU_NUMBERS } from '../numbers.js';
+
 export default {
   issues: {
     endBeforeStart: 'Дата окончания не может быть раньше даты начала.',
@@ -12,6 +14,8 @@ export default {
     timesTooClose: 'Промежуток между временами не может быть меньше длительности.',
     repeatWindowsOverlap: 'Интервалы времени не должны пересекаться.',
   },
+  /** Interval numbers as words (see numbers.ts). */
+  numbers: RU_NUMBERS,
   summary: {
     once: '{{date}}',
     dates: 'В выбранные даты (всего: {{count}})',
@@ -145,6 +149,7 @@ export default {
     everyDays: 'Раз в сколько дней',
     everyWeeks: 'Раз в сколько недель',
     everyMonths: 'Раз в сколько месяцев',
+    everyOption: { daily: 'Раз в {{n}} дн.', weekly: 'Раз в {{n}} нед.', monthly: 'Раз в {{n}} мес.' },
     weekdays: 'Дни недели',
     monthlyBy: 'В месяце по',
     byDay: 'Числу месяца',

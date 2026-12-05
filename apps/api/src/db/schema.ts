@@ -170,7 +170,7 @@ export const users = pgTable(
     lockedUntil: ts('locked_until'),
     totpSecretEnc: text('totp_secret_enc'),
     // B-12: the only per-user notification switch (SP6 spec §5).
-    emailNotifications: boolean('email_notifications').notNull().default(true),
+    emailNotifications: boolean('email_notifications').notNull().default(false),
     // The language of server-generated text for this user; null = the tenant's locale.
     locale: text('locale'),
     status: userStatus('status').notNull(),
@@ -856,6 +856,25 @@ export const problemReports = pgTable(
 );
 
 /** A report's photos and videos; the file lives in object storage under storage_key (same flow as task_media). */
+/**
+ * Who has opened which problem report (owner feedback of 5 Dec 2026, point 13): a report nobody but its reporter has
+ * opened shows bold in the caller's list. One row per (report, user), written the first time they open it.
+ */
+export const problemReportViews = pgTable(
+  'problem_report_views',
+  {
+    tenantId: tenantId(),
+    reportId: uuid('report_id').notNull(),
+    userId: uuid('user_id').notNull(),
+    seenAt: ts('seen_at').notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.reportId, t.userId] }),
+    foreignKey({ columns: [t.tenantId, t.reportId], foreignColumns: [problemReports.tenantId, problemReports.id], name: 'problem_report_views_report_fk' }),
+    foreignKey({ columns: [t.tenantId, t.userId], foreignColumns: [users.tenantId, users.id], name: 'problem_report_views_user_fk' }),
+  ],
+);
+
 export const problemReportMedia = pgTable(
   'problem_report_media',
   {

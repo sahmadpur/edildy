@@ -94,7 +94,7 @@ describe('ShiftsPage', () => {
     mocks.api.shifts.list.mockResolvedValue([shift()]);
     mocks.api.shifts.update.mockResolvedValue(shift({ active: false }));
     renderWithProviders(<ShiftsPage />);
-    await userEvent.click(await screen.findByRole('button', { name: 'Ləğv et' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Deaktiv et' }));
     expect(screen.getByText('«Səhər» növbəsi ləğv edilsin? Mövcud təyinatlar dəyişməyəcək.')).toBeInTheDocument();
     expect(mocks.api.shifts.update).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole('button', { name: 'Təsdiqlə' }));

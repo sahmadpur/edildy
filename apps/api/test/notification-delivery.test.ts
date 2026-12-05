@@ -6,7 +6,7 @@ import { JobsService } from '../src/scheduling/jobs.service';
 import { TaskJobs } from '../src/tasks/task-jobs';
 import { createTestApp, type TestApp } from './app';
 import { FakeClock } from './fake-clock';
-import { addDevice, deliverAll, deliveriesOf, fanOutAll, inboxOf, pushSender, staffAt } from './notification-fixtures';
+import { addDevice, deliverAll, deliveriesOf, fanOutAll, inboxOf, pushSender, staffAt, emailOn } from './notification-fixtures';
 import { ownerQuery } from './owner-db';
 import { MONDAY_0800 } from './scheduling-fixtures';
 import { createTask, newTaskBody, taskWorld } from './task-fixtures';
@@ -187,6 +187,7 @@ describe('notification delivery', () => {
       const w = await taskWorld(t);
       expect((await w.owner.put('/api/v1/notification-rules/task.assigned', emailRule)).status).toBe(200);
       const manager = await staffAt(t, w.s.tenantId, w.owner, 'manager', [w.siteId], 'Menecer 2');
+      await emailOn(w.s.tenantId);
       const task = await createTask(w.owner, newTaskBody({ userId: manager.id }));
       await fanOutAll(t, w.s.tenantId);
       return { w, manager, task };

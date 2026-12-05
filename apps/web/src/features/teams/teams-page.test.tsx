@@ -85,7 +85,7 @@ describe('TeamsPage saving', () => {
     expect(screen.getByText('1 üzv')).toBeInTheDocument();
     expect(screen.getByText('Səhər növbəsi')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Düzəliş et' })).toHaveTextContent('Düzəliş et');
-    await userEvent.click(screen.getByRole('button', { name: 'Ləğv et' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Deaktiv et' }));
     expect(screen.getByText('«Alfa» komandası ləğv edilsin? Üzvlər və köhnə tapşırıqlar dəyişməyəcək.')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Təsdiqlə' }));
     await waitFor(() => expect(mocks.api.teams.update).toHaveBeenCalledWith('t1', { active: false }));

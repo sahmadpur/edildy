@@ -6,6 +6,7 @@ export default {
   permissions: 'İcazələr',
   users: '{{count}} əməkdaş',
   system: 'Sistem rolu',
+  notEditable: 'Dəyişdirilə bilməz',
   locked: 'Sahib rolu bütün icazələrə malikdir və dəyişdirilə bilməz.',
   createTitle: 'Yeni rol',
   select: 'Düzəliş etmək üçün rol seçin.',

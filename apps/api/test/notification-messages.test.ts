@@ -3,7 +3,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createTestApp, type TestApp } from './app';
 import { FakeClock } from './fake-clock';
 import { roleIdOf, siteTypeIdOf } from './fixtures';
-import { addDevice, deliverAll, eventRows, fanOutAll, inboxOf, pushSender, staffAt } from './notification-fixtures';
+import { addDevice, deliverAll, eventRows, fanOutAll, inboxOf, pushSender, staffAt, emailOn } from './notification-fixtures';
 import { ownerQuery } from './owner-db';
 import { MONDAY_0800 } from './scheduling-fixtures';
 import { taskWorld } from './task-fixtures';
@@ -140,6 +140,7 @@ describe('manual messages', () => {
     const w = await world();
     const phone = await addDevice(w.s.tenantId, w.workers[0].id);
     const admin = await staffAt(t, w.s.tenantId, w.owner, 'admin', [], 'Admin');
+    await emailOn(w.s.tenantId);
     pushSender(t).ticketFor = (m) => (m.to === phone.token ? { ok: false, error: 'DeviceNotRegistered', message: 'gone' } : { ok: true, id: 'x' });
     const id = (await admin.api.post('/api/v1/notifications/messages', message({ teamIds: [w.teamId], userIds: [w.manager.id], siteIds: [w.siteId], email: true }))).body.id as string;
     await fanOutAll(t, w.s.tenantId);

@@ -1,5 +1,5 @@
-import type { CloseProblemReportInput, ProblemReportListQuery } from '@edildy/contracts';
-import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { CloseProblemReportInput, Page, ProblemReportDto, ProblemReportListQuery } from '@edildy/contracts';
+import { type InfiniteData, useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { MediaUrlSource } from '@/features/executions/queries';
 import { api } from '@/lib/session';
 
@@ -23,6 +23,22 @@ export function useCloseProblemReport() {
   return useMutation({
     mutationFn: ({ id, body }: { id: string; body: CloseProblemReportInput }) => api.problemReports.close(id, body),
     onSuccess: () => qc.invalidateQueries({ queryKey: reportKeys.all }),
+  });
+}
+
+/**
+ * POST /problem-reports/:id/seen (owner feedback of 5 Dec 2026, point 13): the row stops showing bold at once, in every
+ * cached list, without refetching them.
+ */
+export function useMarkReportSeen() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.problemReports.markSeen(id),
+    onMutate: (id: string) => {
+      qc.setQueriesData<InfiniteData<Page<ProblemReportDto>>>({ queryKey: [...reportKeys.all, 'list'] }, (data) =>
+        data ? { ...data, pages: data.pages.map((p) => ({ ...p, items: p.items.map((r) => (r.id === id ? { ...r, seen: true } : r)) })) } : data,
+      );
+    },
   });
 }
 

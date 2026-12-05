@@ -412,6 +412,8 @@ export function createProblemReportsApi(c: ApiClient) {
       create: (body: CreateProblemReportInput) => c.request('POST', '/problem-reports', { body, schema: problemReportDtoSchema }),
       close: (id: string, body: CloseProblemReportInput) => c.request('POST', `/problem-reports/${id}/close`, { body, schema: problemReportDtoSchema }),
       registerMedia: (id: string, body: ProblemReportMediaRegisterInput) => c.request('POST', `/problem-reports/${id}/media`, { body, schema: mediaUploadTicketSchema }),
+      /** The caller opened it, so it no longer shows bold (owner feedback of 5 Dec 2026, point 13). */
+      markSeen: (id: string) => c.request<void>('POST', `/problem-reports/${id}/seen`, { body: {} }),
     },
     problemReportMedia: {
       confirmUploaded: (id: string) => c.request('POST', `/problem-report-media/${id}/uploaded`, { body: {}, schema: mediaConfirmResultSchema }),
