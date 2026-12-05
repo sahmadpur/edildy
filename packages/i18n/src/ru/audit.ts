@@ -77,6 +77,7 @@ export default {
     'checklist.published': 'Чек-лист опубликован',
     'checklist.deactivated': 'Чек-лист деактивирован',
     'checklist.reactivated': 'Чек-лист снова активен',
+    'checklist.deleted': 'Чек-лист удалён',
     'template.created': 'Шаблон создан',
     'template.updated': 'Шаблон изменён',
     'template.deactivated': 'Шаблон деактивирован',

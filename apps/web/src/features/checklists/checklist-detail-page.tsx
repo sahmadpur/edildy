@@ -1,6 +1,7 @@
 import type { ChecklistVersionSummary } from '@edildy/contracts';
 import { formatDateTime } from '@edildy/i18n';
 import { useQueryClient } from '@tanstack/react-query';
+import { Download, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -17,6 +18,7 @@ import { DetailsDialog } from './checklist-dialogs';
 import { categoryLabel } from './labels';
 import { NewChecklistDialog } from './new-checklist-dialog';
 import { useChecklist } from './queries';
+import { saveFile } from '@/features/reports/download';
 import { useWorkspace, WsLink } from './workspace';
 import { useLocale } from '@/lib/i18n';
 import { useFeatureOrStaff } from '@/lib/session';
@@ -45,6 +47,7 @@ export function ChecklistDetailPage({ checklistId }: { checklistId: string }) {
   if (detail.error) return <p className="text-destructive">{errorText(t, detail.error)}</p>;
   const c = detail.data;
   const active = c.status === 'active';
+  const deleted = Boolean(c.deletedAt);
   const hasDraft = c.draftRevision !== null;
   const editable = ws.can.manage && active;
 
@@ -81,7 +84,31 @@ export function ChecklistDetailPage({ checklistId }: { checklistId: string }) {
                 onConfirm={() => act(() => ws.checklists.discardDraft(checklistId))}
               />
             )}
+            {/* A branded PDF of the published version, or of the draft before the first publish (point 4). */}
+            {(c.currentVersionId || hasDraft) && (
+              <Button variant="outline" onClick={() => void act(async () => saveFile(await ws.checklists.downloadPdf(checklistId, c.name)))}>
+                <Download className="size-4" /> {t('checklists.detail.downloadPdf')}
+              </Button>
+            )}
+            {ws.can.manage && !deleted && (
+              // "Sil" (point 11): hidden from every list, its history kept; back to the list afterwards.
+              <ConfirmButton
+                variant="destructive"
+                leadingIcon={<Trash2 className="size-4" />}
+                label={t('checklists.detail.delete')}
+                title={t('checklists.detail.delete')}
+                description={t('checklists.detail.confirmDelete', { name: c.name })}
+                onConfirm={() =>
+                  act(async () => {
+                    await ws.checklists.remove(checklistId);
+                    toast.success(t('checklists.detail.deleted'));
+                    ws.go('/checklists');
+                  })
+                }
+              />
+            )}
             {ws.can.manage &&
+              !deleted &&
               (active ? (
                 <ConfirmButton
                   variant="destructive"

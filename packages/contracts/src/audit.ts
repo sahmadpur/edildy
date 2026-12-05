@@ -129,6 +129,7 @@ export const AUDIT_ACTIONS = [
   'checklist.published',
   'checklist.deactivated',
   'checklist.reactivated',
+  'checklist.deleted',
   'template.created',
   'template.updated',
   'template.deactivated',

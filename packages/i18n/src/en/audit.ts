@@ -77,6 +77,7 @@ export default {
     'checklist.published': 'Checklist published',
     'checklist.deactivated': 'Checklist deactivated',
     'checklist.reactivated': 'Checklist reactivated',
+    'checklist.deleted': 'Checklist deleted',
     'template.created': 'Template created',
     'template.updated': 'Template changed',
     'template.deactivated': 'Template deactivated',

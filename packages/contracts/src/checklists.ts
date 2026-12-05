@@ -21,6 +21,8 @@ export const checklistSummarySchema = z.object({
   /** Revision of the open draft, null when there is none. */
   draftRevision: z.number().int().nullable(),
   updatedAt: isoDateTimeSchema,
+  /** Set when it was deleted ("Sil", owner feedback of 5 Dec 2026, point 11): gone from lists, its history still readable. */
+  deletedAt: isoDateTimeSchema.nullable().optional(),
 });
 export type ChecklistSummary = z.infer<typeof checklistSummarySchema>;
 

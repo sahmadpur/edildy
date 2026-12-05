@@ -318,6 +318,8 @@ export const checklists = pgTable(
     description: text('description'),
     category: templateCategory('category'),
     status: checklistStatus('status').notNull().default('active'),
+    /** Soft delete ("Sil", owner feedback of 5 Dec 2026, point 11): hidden from lists, kept for history. */
+    deletedAt: ts('deleted_at'),
     // FK to checklist_versions (tenant_id, id) is added in 0004 (circular reference).
     currentVersionId: uuid('current_version_id'),
     latestVersionNumber: integer('latest_version_number').notNull().default(0),

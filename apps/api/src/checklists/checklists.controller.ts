@@ -1,5 +1,5 @@
-import { Body, Delete, Get, HttpCode, Inject, Param, Patch, Post, Put, Query } from '@nestjs/common';
-import { ApiOkResponse } from '@nestjs/swagger';
+import { Body, Delete, Get, HttpCode, Inject, Param, Patch, Post, Put, Query, StreamableFile } from '@nestjs/common';
+import { ApiOkResponse, ApiProduces } from '@nestjs/swagger';
 import type { ChecklistDetail, ChecklistSummary, ChecklistVersion, ChecklistVersionSummary, ContentSaveResult, Page, TemplateDto } from '@edildy/contracts';
 import { ParseIdPipe } from '../common/parse-id.pipe';
 import { ChecklistsService } from './checklists.service';
@@ -110,6 +110,23 @@ export function checklistsControllerFor(mode: RouteMode) {
     @ApiOkResponse({ type: ChecklistDetailResponse })
     deactivate(@Param('id', ParseIdPipe) id: string): Promise<ChecklistDetail> {
       return this.checklists.deactivate(id);
+    }
+
+    /** The branded PDF (owner feedback of 5 Dec 2026, point 4). */
+    @Get(':id/pdf')
+    @view
+    @ApiProduces('application/pdf')
+    @ApiOkResponse({ description: 'The checklist as PDF', schema: { type: 'string', format: 'binary' } })
+    async pdf(@Param('id', ParseIdPipe) id: string): Promise<StreamableFile> {
+      const file = await this.checklists.pdf(id);
+      return new StreamableFile(file.body, { type: 'application/pdf', disposition: `attachment; filename*=UTF-8''${encodeURIComponent(file.filename)}`, length: file.body.length });
+    }
+
+    @Delete(':id')
+    @HttpCode(204)
+    @manage
+    remove(@Param('id', ParseIdPipe) id: string): Promise<void> {
+      return this.checklists.remove(id);
     }
 
     @Post(':id/reactivate')

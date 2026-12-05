@@ -40,14 +40,14 @@ describe('Outline', () => {
   it('renders the tree with follow-ups and selects nodes', async () => {
     const { f, dispatch } = setup();
     const tree = screen.getByRole('tree');
-    expect(within(tree).getAllByRole('treeitem').map((n) => n.getAttribute('aria-label'))).toEqual(['S1', 'A', 'A1', 'A11', 'B', 'S2', 'C']);
-    await userEvent.click(screen.getByRole('button', { name: 'A1' }));
+    expect(within(tree).getAllByRole('treeitem').map((n) => n.getAttribute('aria-label'))).toEqual(['S1', '1. A', '1.1. A1', '1.1.1. A11', '2. B', 'S2', '3. C']);
+    await userEvent.click(screen.getByRole('button', { name: '1.1. A1' }));
     expect(dispatch).toHaveBeenCalledWith({ type: 'select', node: { kind: 'item', id: f.a1.id } });
   });
 
   it('moves an item with the Move to dialog', async () => {
     const { f, dispatch } = setup();
-    await userEvent.click(screen.getByRole('button', { name: 'Köçür… — C' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Köçür… — 3. C' }));
     await userEvent.selectOptions(screen.getByLabelText('Hara'), `section:${f.s1.id}`);
     await userEvent.selectOptions(screen.getByLabelText('Mövqe'), '1');
     await userEvent.click(screen.getByRole('button', { name: 'Köçür' }));
@@ -56,7 +56,7 @@ describe('Outline', () => {
 
   it('Move to hides invalid targets', async () => {
     const { f } = setup();
-    await userEvent.click(screen.getByRole('button', { name: 'Köçür… — A' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Köçür… — 1. A' }));
     const values = within(screen.getByLabelText('Hara')).getAllByRole('option').map((o) => (o as HTMLOptionElement).value);
     expect(values).toEqual([`section:${f.s1.id}`, `section:${f.s2.id}`]);
   });

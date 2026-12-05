@@ -11,12 +11,14 @@ import {
   regenerateIds,
   validateForPublish,
 } from '@edildy/contracts';
-import { and, desc, eq, getTableColumns, ilike, inArray, lt, type SQL, sql } from 'drizzle-orm';
+import { and, desc, eq, getTableColumns, ilike, inArray, isNull, lt, type SQL, sql } from 'drizzle-orm';
 import { AppError } from '../common/app-error';
+import { tenantLanguage } from '../common/locale';
+import { buildChecklistPdf } from './checklist-pdf';
 import { escapeLike } from '../common/sql';
 import { AuditService } from '../db/audit.service';
 import { DbService } from '../db/db.service';
-import { checklists, checklistVersions, users } from '../db/schema';
+import { checklists, checklistVersions, tenants, users } from '../db/schema';
 import { DomainEvents } from '../common/domain-events';
 import { actorColumns } from './actor';
 import { parseDraftOrThrow, storedContent } from './content';
@@ -40,7 +42,8 @@ export class ChecklistsService {
   ) {}
 
   async list(q: ChecklistListQueryDto): Promise<Page<ChecklistSummary>> {
-    const conditions: (SQL | undefined)[] = [];
+    // A deleted checklist is gone from every list and picker (point 11); its runs, reports and audits still read it.
+    const conditions: (SQL | undefined)[] = [isNull(checklists.deletedAt)];
     if (q.status) conditions.push(inArray(checklists.status, q.status));
     if (q.category) conditions.push(inArray(checklists.category, q.category));
     if (q.q) conditions.push(ilike(checklists.name, `%${escapeLike(q.q)}%`));
@@ -249,8 +252,49 @@ export class ChecklistsService {
     return this.setStatus(id, 'active');
   }
 
+  /**
+   * GET /checklists/:id/pdf (owner feedback of 5 Dec 2026, point 4): the current published version, else the draft, as a
+   * branded PDF in the tenant's language.
+   */
+  async pdf(id: string): Promise<{ body: Buffer; filename: string }> {
+    const detail = await this.get(id);
+    const published = detail.currentVersionId ? await this.getVersion(id, detail.currentVersionId) : null;
+    const version = published ?? (detail.draftRevision !== null ? await this.getDraft(id) : null);
+    if (!version) throw new AppError('CHECKLIST_NOT_PUBLISHED');
+    const tx = this.db.tx();
+    const [tenant] = await tx.select({ name: tenants.name, timezone: tenants.timezone }).from(tenants);
+    const body = await buildChecklistPdf({
+      tenantName: tenant?.name ?? '',
+      timezone: tenant?.timezone ?? 'Asia/Baku',
+      locale: await tenantLanguage(tx),
+      name: detail.name,
+      description: detail.description,
+      category: detail.category,
+      status: detail.status,
+      requiresAudit: detail.requiresAudit,
+      version: published ? { number: published.number ?? 0, publishedAt: published.publishedAt ? new Date(published.publishedAt) : null, publishedBy: published.publishedBy?.name ?? null } : null,
+      content: version.content,
+      generatedAt: new Date(),
+    });
+    const safe = detail.name.replace(/[^\p{L}\p{N} _-]+/gu, '').trim().replace(/\s+/g, '-') || 'checklist';
+    return { body, filename: `${safe}${published ? `-v${published.number}` : ''}.pdf` };
+  }
+
+  /**
+   * DELETE /checklists/:id ("Sil", owner feedback of 5 Dec 2026, point 11): a soft delete. The checklist is deactivated,
+   * so its assignments stop as with "Deaktiv et", and hidden from every list; past runs, reports and audits keep it.
+   */
+  async remove(id: string): Promise<void> {
+    const c = await this.lock(id);
+    if (c.deletedAt) return;
+    await this.db.tx().update(checklists).set({ status: 'deactivated', deletedAt: new Date(), updatedAt: new Date() }).where(eq(checklists.id, id));
+    await this.audit.record({ action: 'checklist.deleted', entityType: 'checklist', entityId: id, before: { status: c.status }, after: { status: 'deactivated', deleted: true } });
+    if (c.status === 'active') await this.events.emit('checklist.deactivated', { tenantId: c.tenantId, checklistId: id });
+  }
+
   private async setStatus(id: string, status: 'active' | 'deactivated'): Promise<ChecklistDetail> {
     const c = await this.lock(id);
+    if (c.deletedAt) throw new AppError('NOT_FOUND');
     if (c.status !== status) {
       await this.db.tx().update(checklists).set({ status, updatedAt: new Date() }).where(eq(checklists.id, id));
       await this.audit.record({

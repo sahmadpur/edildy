@@ -8,7 +8,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { NumberInput } from './number-input';
 import { Label } from '@/components/ui/label';
 import { optionLabel } from '../labels';
-import { AddItemButton } from './canvas';
+import { AddItemButton, addAction } from './canvas';
 import type { BuilderAction } from './reducer';
 
 function CheckField({ id, label, checked, disabled, onChange }: { id: string; label: string; checked: boolean; disabled: boolean; onChange: (v: boolean) => void }) {
@@ -143,7 +143,7 @@ function RuleCard({ item, rule, n, depth, dispatch, readOnly }: { item: RuleItem
         (canNest ? (
           <AddItemButton
             label={t('checklists.builder.addFollowUp')}
-            onAdd={(type) => dispatch({ type: 'addItem', container: { kind: 'rule', itemId: item.id, ruleId: rule.id }, itemType: type })}
+            onAdd={(choice) => dispatch(addAction(t, { kind: 'rule', itemId: item.id, ruleId: rule.id }, undefined, choice))}
           />
         ) : (
           <p className="text-muted-foreground text-xs">{t('checklists.builder.rules.depthLimit')}</p>

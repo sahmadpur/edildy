@@ -10,6 +10,7 @@ export interface ChecklistRow {
   currentVersionId: string | null;
   draftRevision: number | null;
   updatedAt: Date;
+  deletedAt?: Date | null;
 }
 
 export const toChecklistSummary = (r: ChecklistRow): ChecklistSummary => ({
@@ -22,6 +23,7 @@ export const toChecklistSummary = (r: ChecklistRow): ChecklistSummary => ({
   currentVersionId: r.currentVersionId,
   draftRevision: r.draftRevision,
   updatedAt: r.updatedAt.toISOString(),
+  deletedAt: r.deletedAt?.toISOString() ?? null,
 });
 
 export interface VersionRow {

@@ -77,6 +77,7 @@ export default {
     'checklist.published': 'İcra vərəqi dərc edildi',
     'checklist.deactivated': 'İcra vərəqi ləğv edildi',
     'checklist.reactivated': 'İcra vərəqi yenidən aktiv edildi',
+    'checklist.deleted': 'İcra vərəqi silindi',
     'template.created': 'Şablon yaradıldı',
     'template.updated': 'Şablon dəyişdirildi',
     'template.deactivated': 'Şablon ləğv edildi',

@@ -1,4 +1,5 @@
 import { blankContent, newItem, newSection } from '@edildy/contracts';
+import { extractText } from 'unpdf';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createTestApp, type TestApp } from './app';
 import { sampleContent } from './checklist-fixtures';
@@ -102,11 +103,12 @@ describe('checklists lifecycle', () => {
     const id = (await api.post(B, { name: 'X' })).body.id;
     const saved = await api.put(`${B}/${id}/draft`, { content: blankContent(), revision: 1 });
     expect(saved.status).toBe(200);
-    expect(saved.body.issues.map((i: { code: string }) => i.code)).toEqual(['checklists.issues.titleRequired', 'checklists.issues.noItems']);
+    // One untitled section needs no title (point 8.4, 5 Dec 2026).
+    expect(saved.body.issues.map((i: { code: string }) => i.code)).toEqual(['checklists.issues.noItems']);
     const pub = await api.post(`${B}/${id}/publish`, { revision: 2 });
     expect(pub.status).toBe(422);
     expect(pub.body.error.code).toBe('CHECKLIST_INVALID_CONTENT');
-    expect(pub.body.error.issues).toHaveLength(2);
+    expect(pub.body.error.issues).toHaveLength(1);
   });
 
   it('rejects structurally invalid and oversized drafts', async () => {
@@ -168,6 +170,38 @@ describe('checklists lifecycle', () => {
     expect(item.id).not.toBe(original.sections[0].items[0].id);
     expect(item.rules[0].when.optionIds).toEqual([item.options[0].id]);
     expect((await api.post(`${B}/${copy.id}/publish`, { revision: 1 })).status).toBe(200);
+  });
+
+  it('Sil: a soft delete hides the checklist from lists, keeps it readable, and cannot be reactivated (point 11, 5 Dec 2026)', async () => {
+    const { api } = await owner();
+    const id = (await api.post(B, { name: 'Silinəcək' })).body.id as string;
+    await api.put(`${B}/${id}/draft`, { content: sampleContent(), revision: 1 });
+    await api.post(`${B}/${id}/publish`, { revision: 2 });
+    expect((await api.delete(`${B}/${id}`)).status).toBe(204);
+    expect((await api.delete(`${B}/${id}`)).status).toBe(204);
+    expect(((await api.get(B)).body.items as { id: string }[]).map((c) => c.id)).not.toContain(id);
+    const kept = await api.get(`${B}/${id}`);
+    expect(kept.status).toBe(200);
+    expect(kept.body).toMatchObject({ status: 'deactivated' });
+    expect(kept.body.deletedAt).toEqual(expect.any(String));
+    expect((await api.post(`${B}/${id}/reactivate`)).status).toBe(404);
+    expect((await ownerQuery("select count(*)::int as n from audit_log where entity_id = $1 and action = 'checklist.deleted'", [id])).rows[0]!.n).toBe(1);
+  });
+
+  it('PDF: the published version with Edildy branding, metadata and numbered questions (point 4, 5 Dec 2026)', async () => {
+    const { api } = await owner();
+    const id = (await api.post(B, { name: 'Gündəlik icra', category: 'cleaning' })).body.id as string;
+    await api.put(`${B}/${id}/draft`, { content: sampleContent(), revision: 1 });
+    await api.post(`${B}/${id}/publish`, { revision: 2 });
+    const res = await api.get(`${B}/${id}/pdf`).buffer(true);
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('application/pdf');
+    expect(res.headers['content-disposition']).toBe(`attachment; filename*=UTF-8''${encodeURIComponent('Gündəlik-icra-v1.pdf')}`);
+    const { text } = await extractText(new Uint8Array(res.body as Buffer), { mergePages: true });
+    const flat = text.replace(/\s+/g, ' ');
+    for (const s of ['Edildy', 'İcra vərəqi', 'Gündəlik icra', 'Versiya 1', 'Elvin Əhmədov', 'Giriş', '1. Problem varmı?', '1.1. Təsvir edin', 'Bəli', 'Xeyr', 'Səhifə 1 / 1']) {
+      expect(flat, s).toContain(s);
+    }
   });
 
   it('lists with filters and cursor pagination', async () => {

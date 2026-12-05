@@ -140,7 +140,9 @@ export function auditReportDefinition(d: AuditReportData): TDocumentDefinitions 
       if (it.verdictComment) verdict.push({ text: it.verdictComment, style: 'muted' });
       body.push([{ text: it.label, margin: [it.depth * 10, 0, 0, 0] }, { stack: answer }, { stack: verdict }]);
     }
-    content.push({ text: section.title, style: 'section' }, { table: { headerRows: 1, widths: ['30%', '45%', '25%'], body }, layout: 'lightHorizontalLines' });
+    // An untitled section (a checklist without sections, 5 Dec 2026) gets no heading.
+    if (section.title.trim()) content.push({ text: section.title, style: 'section' });
+    content.push({ table: { headerRows: 1, widths: ['30%', '45%', '25%'], body }, layout: 'lightHorizontalLines' });
   }
   return {
     pageSize: 'A4',

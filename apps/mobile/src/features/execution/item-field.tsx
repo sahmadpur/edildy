@@ -3,6 +3,7 @@ import {
   type DateTimeItem,
   EXECUTION_LIMITS,
   hasRules,
+  isLikert,
   type Item,
   MEDIA_KINDS,
   type MediaKind,
@@ -21,7 +22,7 @@ import { useOffline } from '@/offline/context';
 import type { LocalMedia } from '@/offline/local-model';
 import { fromAnswerDatetime, nowInputFor, toAnswerDatetime } from './datetime-format';
 import { numberKeyboard, parseNumberAnswer } from './number-format';
-import { Chip, choiceOptions, EvidenceRow, Options } from './parts';
+import { Chip, choiceOptions, EvidenceRow, LikertScale, Options } from './parts';
 
 export interface ItemFieldProps {
   item: Item;
@@ -112,6 +113,9 @@ export function AnswerInput(p: AnswerInputProps) {
     case 'confirm_deny':
     case 'single_choice':
     case 'multi_choice':
+      if (isLikert(item)) {
+        return <LikertScale options={item.options} selected={answer?.optionIds ?? []} disabled={p.readOnly} onChange={(optionIds) => p.onPatch({ optionIds })} />;
+      }
       return (
         <Options
           options={choiceOptions(item, t) ?? []}

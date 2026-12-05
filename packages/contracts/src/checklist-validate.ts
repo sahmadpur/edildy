@@ -20,7 +20,9 @@ export function validateForPublish(content: ChecklistContent): ContentIssue[] {
   if (content.sections.length === 0) add(['sections'], 'noSections');
   content.sections.forEach((s, si) => {
     seen(s.id, ['sections', si, 'id']);
-    if (!s.title.trim()) add(['sections', si, 'title'], 'titleRequired');
+    // A checklist may have no sections (owner feedback of 5 Dec 2026, point 8.4): then it keeps one untitled section, and
+    // only once there are two does each need a title.
+    if (!s.title.trim() && content.sections.length > 1) add(['sections', si, 'title'], 'titleRequired');
   });
 
   let itemCount = 0;

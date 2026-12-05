@@ -319,7 +319,7 @@ export function ExecutionScreen({
             <Text style={styles.muted}>
               {t('mobile.execution.section', { n: index + 1, total: content.sections.length })}
             </Text>
-            <Text style={styles.sectionTitle}>{section.title}</Text>
+            {section.title.trim() ? <Text style={styles.sectionTitle}>{section.title}</Text> : null}
             {section.instructions ? <Text style={styles.muted}>{section.instructions}</Text> : null}
             {visible
               .filter((v) => v.sectionId === section.id)

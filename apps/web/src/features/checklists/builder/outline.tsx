@@ -1,9 +1,9 @@
 import { closestCenter, DndContext, type DragEndEvent, KeyboardSensor, PointerSensor, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { type ChecklistContent, hasRules, type Item, type Section } from '@edildy/contracts';
+import { type ChecklistContent, hasRules, type Item, numberItems, type Section } from '@edildy/contracts';
 import { GripVertical, MoveVertical } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -58,7 +58,11 @@ export function Outline({ content, selected, issues, dispatch, readOnly }: Outli
     const action = dropAction(content, a, o);
     if (action) dispatch(action);
   };
-  const ctx: NodeCtx = { selected, issues, dispatch, readOnly, onMove: setMoving };
+  const numbers = useMemo(() => numberItems(content), [content]);
+  const ctx: NodeCtx = { selected, issues, dispatch, readOnly, onMove: setMoving, numbers };
+  // One untitled section is a checklist without sections (owner feedback of 5 Dec 2026, point 8.4): its questions are
+  // listed straight away, with no section row.
+  const flat = content.sections.length === 1 && !content.sections[0]!.title.trim() ? content.sections[0]! : null;
 
   return (
     <nav aria-label={t('checklists.builder.outline')} className="flex min-h-0 flex-col gap-1 overflow-y-auto rounded-md border p-2 text-sm">
@@ -71,11 +75,17 @@ export function Outline({ content, selected, issues, dispatch, readOnly }: Outli
       </button>
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
         <SortableContext items={content.sections.map((s) => `s:${s.id}`)} strategy={verticalListSortingStrategy}>
-          <ul role="tree" className="grid gap-1">
-            {content.sections.map((s, index) => (
-              <SectionNode key={s.id} section={s} index={index} ctx={ctx} />
-            ))}
-          </ul>
+          {flat ? (
+            <div role="tree">
+              <ItemList container={{ kind: 'section', sectionId: flat.id }} items={flat.items} ctx={ctx} />
+            </div>
+          ) : (
+            <ul role="tree" className="grid gap-1">
+              {content.sections.map((s, index) => (
+                <SectionNode key={s.id} section={s} index={index} ctx={ctx} />
+              ))}
+            </ul>
+          )}
         </SortableContext>
       </DndContext>
       {!readOnly && (
@@ -94,6 +104,8 @@ interface NodeCtx {
   dispatch: (a: BuilderAction) => void;
   readOnly: boolean;
   onMove: (node: Exclude<NodeRef, { kind: 'settings' }>) => void;
+  /** "1", "1.1", "2": question numbers (point 8.1). */
+  numbers: Map<string, string>;
 }
 
 function NodeRow(props: {
@@ -185,7 +197,7 @@ function ItemList({ container, items, ctx }: { container: ContainerRef; items: I
 function ItemNode({ item, index, container, ctx }: { item: Item; index: number; container: ContainerRef; ctx: NodeCtx }) {
   const { t } = useTranslation();
   const s = useSortable({ id: `i:${item.id}`, data: { kind: 'item', itemId: item.id, container, index } satisfies DragData, disabled: ctx.readOnly });
-  const label = item.label || t('checklists.builder.untitledItem');
+  const label = `${ctx.numbers.get(item.id) ?? ''}. ${item.label || t('checklists.builder.untitledItem')}`;
   const isSelected = ctx.selected.kind === 'item' && ctx.selected.id === item.id;
   return (
     // eslint-disable-next-line react-hooks/refs -- dnd-kit ref callbacks are misread as ref reads

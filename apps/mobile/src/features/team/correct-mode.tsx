@@ -129,7 +129,7 @@ export function CorrectMode({ detail, online, command, reload, onDone, onCancel 
         if (rows.length === 0) return null;
         return (
           <View key={section.id} style={styles.block}>
-            <Text style={styles.section}>{section.title}</Text>
+            {section.title.trim() ? <Text style={styles.section}>{section.title}</Text> : null}
             {rows.map(({ item, depth }) => {
               const itemMissing = missing.filter((m) => m.itemId === item.id);
               return (

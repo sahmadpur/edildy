@@ -31,8 +31,9 @@ describe('Builder', () => {
   it('blocks publishing while there are issues and lists them', async () => {
     renderWithProviders(<Builder title="X" initialContent={blankContent()} initialRevision={1} readOnly={false} save={vi.fn()} onPublish={vi.fn()} onBack={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'Dərc et' })).toBeDisabled();
-    await userEvent.click(screen.getByRole('button', { name: '2 xəta' }));
-    expect(within(await screen.findByRole('menu')).getByText('Bölmənin adını yazın.')).toBeInTheDocument();
+    // A blank checklist is one untitled section, which needs no title (point 8.4): only "no questions" is left.
+    await userEvent.click(screen.getByRole('button', { name: '1 xəta' }));
+    expect(within(await screen.findByRole('menu')).queryByText('Bölmənin adını yazın.')).not.toBeInTheDocument();
   });
 
   it('read-only and no-publish modes', () => {
