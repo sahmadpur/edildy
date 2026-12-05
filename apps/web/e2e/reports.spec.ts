@@ -134,7 +134,7 @@ test('the dashboard shows the seeded runs; Overdue opens the runs report on its 
   const detail = page.getByRole('region', { name: 'Son 7 gün' });
   await expect(detail.getByRole('group', { name: 'Tamamlanma faizi' })).toContainText('50%');
   await expect(detail.getByRole('group', { name: 'Orta bal' })).toContainText(/87[,.]5%/);
-  await expect(detail.getByRole('group', { name: 'Yoxlamalar' }).getByRole('button', { name: 'Gecikən' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(detail.getByRole('group', { name: 'İcralar' }).getByRole('button', { name: 'Gecikən' })).toHaveAttribute('aria-pressed', 'true');
   const homeRows = detail.getByRole('table').getByRole('row');
   await expect(homeRows).toHaveCount(2);
   // Göstəricilər shortens names to "Ad S." (feedback 2026-11-14).
@@ -143,8 +143,8 @@ test('the dashboard shows the seeded runs; Overdue opens the runs report on its 
 
   // The runs report, overdue bucket, same period.
   await page.goto('/reports?period=last_7&tab=runs&bucket=overdue');
-  await expect(page.getByRole('tab', { name: 'Yoxlamalar' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('group', { name: 'Yoxlamalar' }).getByRole('button', { name: 'Gecikmiş' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('tab', { name: 'İcralar' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('group', { name: 'İcralar' }).getByRole('button', { name: 'Gecikmiş' })).toHaveAttribute('aria-pressed', 'true');
   const rows = page.getByRole('table').getByRole('row');
   await expect(rows).toHaveCount(2);
   for (const text of ['E2E hesabat', 'Anbar №1', 'Gecikib', 'Nigar Səfərli']) await expect(rows.nth(1)).toContainText(text);
