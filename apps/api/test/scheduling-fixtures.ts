@@ -21,7 +21,7 @@ export interface SchedulingWorld {
   checklistId: string;
 }
 
-export async function publishedChecklist(api: Api, name = 'Açılış yoxlaması'): Promise<string> {
+export async function publishedChecklist(api: Api, name = 'Açılış icrası'): Promise<string> {
   const id = (await api.post('/api/v1/checklists', { name })).body.id as string;
   await api.put(`/api/v1/checklists/${id}/draft`, { content: sampleContent(), revision: 1 });
   const res = await api.post(`/api/v1/checklists/${id}/publish`, { revision: 2 });

@@ -65,7 +65,7 @@ describe('GET /reports/summary', () => {
   it('agrees with classifyRun for every status, due or not yet due', async () => {
     const b = await reportBase(t);
     const site = await addSite(b, 'Filial');
-    const checklist = await addChecklist(b, 'Yoxlama');
+    const checklist = await addChecklist(b, 'İcra');
     const worker = await createUserDirect(t, b.s.tenantId, { fullName: 'İşçi' });
     const executionState: Partial<Record<OccurrenceStatus, 'active' | 'completed' | 'partial'>> = {
       started: 'active', in_progress: 'active', completed: 'completed', partial: 'partial', audit_pending: 'completed', audited: 'completed',
@@ -107,7 +107,7 @@ describe('GET /reports/summary', () => {
     const b = await reportBase(t);
     await ownerQuery("update tenants set timezone = 'Europe/Berlin' where id = $1", [b.s.tenantId]);
     const site = await addSite(b, 'Berlin');
-    const checklist = await addChecklist(b, 'Yoxlama');
+    const checklist = await addChecklist(b, 'İcra');
     const worker = await createUserDirect(t, b.s.tenantId, { fullName: 'İşçi' });
     // 23:30 on the 25-hour day 25 October (CET, UTC+1): the run's day is its stored local_date.
     await addRun(b, { date: '2026-10-25', siteId: site, checklist, status: 'missed', dueAt: '2026-10-25T22:30:00Z', startsAt: '2026-10-25T21:30:00Z', assignees: [worker.id] });

@@ -39,7 +39,7 @@ describe('GET /reports/problems and /reports/tasks', () => {
       [w.problems.p1, 'normal', 'none', null],
     ]);
     expect(r.items[2]).toMatchObject({
-      localDate: '2026-11-02', siteName: 'Filial B', checklistName: 'Açılış yoxlaması', source: 'manual',
+      localDate: '2026-11-02', siteName: 'Filial B', checklistName: 'Açılış icrası', source: 'manual',
       note: 'Kondisioner, "xarab"\nyenisi lazımdır', executorName: 'Nigar Həsənova', taskId: w.tasks.t3, occurrenceId: w.runs.r4.occurrenceId,
     });
     expect(r.nextCursor).toBeNull();
@@ -57,7 +57,7 @@ describe('GET /reports/problems and /reports/tasks', () => {
   it('pages problems with the /problems cursor, keeping the counts on every page', async () => {
     const b = await reportBase(t);
     const site = await addSite(b, 'Filial');
-    const checklist = await addChecklist(b, 'Yoxlama');
+    const checklist = await addChecklist(b, 'İcra');
     const worker = await createUserDirect(t, b.s.tenantId, { fullName: 'İşçi' });
     const run = await addRun(b, { date: '2026-11-03', siteId: site, checklist, status: 'completed', dueAt: '2026-11-03T06:00:00Z', assignees: [worker.id], executions: [{ executor: worker.id, state: 'completed', score: 10, completedAt: '2026-11-03T05:00:00Z' }] });
     const created: string[] = [];

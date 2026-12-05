@@ -14,7 +14,7 @@ import { ownerQuery } from './owner-db';
 import { noisePng } from './png';
 import { MONDAY_0800 } from './scheduling-fixtures';
 
-const FILE = 'edildy-audit-icra-yoxlamasi-2026-11-02.pdf';
+const FILE = 'edildy-audit-icra-icrasi-2026-11-02.pdf';
 
 interface AuditDbRow {
   report_status: string;
@@ -70,12 +70,12 @@ describe('the audit report job (spec §7.2)', () => {
     expect(stored.contentType).toBe('application/pdf');
     const mails = t.mailer.sent.filter((m) => m.attachments?.length && ['qa@acme.az', 'boss@acme.az'].includes(m.to));
     expect(mails.map((m) => [m.to, m.subject, m.attachments![0]!.filename])).toEqual([
-      ['qa@acme.az', 'Audit hesabatı: İcra yoxlaması — Filial 1, 02.11.2026', FILE],
-      ['boss@acme.az', 'Audit hesabatı: İcra yoxlaması — Filial 1, 02.11.2026', FILE],
+      ['qa@acme.az', 'Audit hesabatı: İcra icrası — Filial 1, 02.11.2026', FILE],
+      ['boss@acme.az', 'Audit hesabatı: İcra icrası — Filial 1, 02.11.2026', FILE],
     ]);
     const { text } = await extractText(new Uint8Array(stored.body), { mergePages: true });
     const flat = text.replace(/\s+/g, ' ');
-    for (const s of ['Audit hesabatı', 'İcra yoxlaması · Versiya 1', 'Filial 1', 'İşçi 1', 'Nəticə Uğursuz', 'Audit balı 75.0% (3/4)', 'Temperatur yüksəkdir', 'Problem: Adi — isti', 'Auditor']) {
+    for (const s of ['Audit hesabatı', 'İcra icrası · Versiya 1', 'Filial 1', 'İşçi 1', 'Nəticə Uğursuz', 'Audit balı 75.0% (3/4)', 'Temperatur yüksəkdir', 'Problem: Adi — isti', 'Auditor']) {
       expect(flat, s).toContain(s);
     }
     expect((stored.body.toString('latin1').match(/\/Subtype \/Image/g) ?? []).length).toBe(1);

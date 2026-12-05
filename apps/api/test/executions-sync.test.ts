@@ -28,7 +28,7 @@ describe('download sync (GET /me/sync)', () => {
     expect(res.body.occurrences[0]).toEqual({
       id: w.occurrenceId,
       checklistId: w.checklistId,
-      checklistName: 'İcra yoxlaması',
+      checklistName: 'İcra icrası',
       siteId: w.siteId,
       siteName: 'Filial 1',
       shiftName: null,

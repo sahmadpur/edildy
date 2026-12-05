@@ -201,7 +201,7 @@ export async function reportWorld(t: TestApp): Promise<ReportWorld> {
   const zoneA1 = await addSite(b, 'Zona A1', branchA);
   const zoneA2 = await addSite(b, 'Zona A2', branchA);
   const branchB = await addSite(b, 'Filial B');
-  const opening = await addChecklist(b, 'Açılış yoxlaması');
+  const opening = await addChecklist(b, 'Açılış icrası');
   // Scoring off: its executions carry no score.
   const stock = await addChecklist(b, 'Anbar sayımı');
 
@@ -269,7 +269,7 @@ export async function reportWorld(t: TestApp): Promise<ReportWorld> {
     t8: await addTask(b, { title: 'Açarları təhvil ver', status: 'completed', assigneeUserId: aynur.id, completedAt: '2026-11-04T05:00:00Z', createdAt: '2026-11-04T04:00:00Z' }),
     t9: await addTask(b, { title: 'Gələn həftə', status: 'new', assigneeUserId: aynur.id, siteId: zoneA1, dueAt: '2026-11-10T10:00:00Z', createdAt: '2026-11-03T08:00:00Z' }),
     // 21:30Z on 1 November is 01:30 on 2 November in Baku: inside the period.
-    t10: await addTask(b, { title: 'Gecə yoxlaması', status: 'new', assigneeUserId: nigar.id, siteId: branchB, dueAt: '2026-11-01T21:30:00Z', createdAt: '2026-11-01T08:00:00Z' }),
+    t10: await addTask(b, { title: 'Gecə icrası', status: 'new', assigneeUserId: nigar.id, siteId: branchB, dueAt: '2026-11-01T21:30:00Z', createdAt: '2026-11-01T08:00:00Z' }),
   };
 
   return { ...b, sites: { branchA, zoneA1, zoneA2, branchB }, checklists: { opening, stock }, leyla: { id: leyla.id, api: leyla.api }, rauf, aynur, kamran, nigar, samir, runs, problems, tasks };

@@ -98,7 +98,7 @@ describe('occurrences', () => {
     const planned = mine.filter((i: { kind: string }) => i.kind === 'planned');
     expect(runs).toHaveLength(15);
     expect(planned).toHaveLength(14);
-    expect(planned[0]).toMatchObject({ localDate: '2026-11-17', status: 'planned', occurrenceId: null, checklistName: 'Açılış yoxlaması' });
+    expect(planned[0]).toMatchObject({ localDate: '2026-11-17', status: 'planned', occurrenceId: null, checklistName: 'Açılış icrası' });
     expect(runs[0].assigneeNames).toHaveLength(1);
     expect(planned[0].assigneeNames).toEqual(runs[0].assigneeNames);
     expect(res.body.truncated).toBe(false);
@@ -117,7 +117,7 @@ describe('occurrences', () => {
     expect(paused.body.items.filter((i: { assignmentId: string }) => i.assignmentId === a.id)).toHaveLength(0);
   });
 
-  it('calendar never shows cancelled yoxlamalar but keeps their completed runs (feedback 2026-11-11 item 1, 2026-11-15)', async () => {
+  it('calendar never shows cancelled icralar but keeps their completed runs (feedback 2026-11-11 item 1, 2026-11-15)', async () => {
     const w = await schedulingWorld(t);
     const a = await createAssignment(w);
     const rows = await occurrenceRows(a.id);
