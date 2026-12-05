@@ -127,7 +127,10 @@ export class ReworkService {
       .set({ state: 'completed', lastSyncedAt: receivedAt, clockOffsetMs: cmd.clientOffsetMs, clockSuspect: e.clockSuspect || bounds.clockSuspect, updatedAt: receivedAt })
       .where(eq(executions.id, e.id));
     const audit = await this.audits.openAudit(e.id);
-    const status = nextStatusAfterResubmit(await this.audits.requiresAudit(o.checklistId), audit !== null);
+    // With a reviewer (point 24) the redone run waits for them again before any audit queue.
+    const reviewer = audit === null ? await this.audits.reviewerOf(o.id) : null;
+    if (reviewer) await this.db.tx().update(executions).set({ reviewState: 'pending', reviewedByUserId: null, reviewedAt: null }).where(eq(executions.id, e.id));
+    const status = reviewer ? 'completed' : nextStatusAfterResubmit(await this.audits.requiresAudit(o.checklistId), audit !== null);
     await this.writer.applyTransitions([{ occurrenceId: o.id, from: o.status, to: status, at: resubmittedAt }]);
     if (audit?.status === 'in_progress') await this.audits.resetVerdicts(audit.id, changed);
     await this.events.emit('execution.resubmitted', { tenantId: e.tenantId, executionId: e.id, occurrenceId: o.id, round: request.round, actorUserId: p.userId });

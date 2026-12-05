@@ -15,7 +15,8 @@ import { Label } from '@/components/ui/label';
 import { useSites, useSiteTypes } from '@/features/sites/queries';
 import { siteTypeLabel } from '@/features/sites/site-types';
 import { errorText } from '@/lib/errors';
-import { api, useMe } from '@/lib/session';
+import { api, useCan, useMe } from '@/lib/session';
+import { ReviewPickers } from './review-pickers';
 import { MonthCalendar } from '@/components/month-calendar';
 import { monthGrid, monthOf } from '@/components/month-grid';
 import { formatLocalDate, scheduleSummary, useDebounced, useTenantToday, useWindowText } from './labels';
@@ -81,6 +82,11 @@ export function AssignmentEditor({ initial, preset, today: todayProp, onSaved, o
   const [siteId, setSiteId] = useState(initial?.siteId ?? '');
   const [branchId, setBranchId] = useState('');
   const [assigneeIds, setAssigneeIds] = useState<string[]>(initial?.assignees.map((u) => u.id) ?? []);
+  // Owner and admin (who may view roles) name the auditor and the reviewer (points 10 and 24, 5 Dec 2026).
+  const canName = useCan('roles.view');
+  const [auditorId, setAuditorId] = useState<string | null>(initial?.auditor?.id ?? null);
+  const [reviewerId, setReviewerId] = useState<string | null>(initial?.reviewer?.id ?? null);
+  const named = canName ? { auditorUserId: auditorId, reviewerUserId: reviewerId } : {};
   const [schedule, setSchedule] = useState<Recurrence>(source?.schedule ?? defaultRecurrence('daily', today));
   const [timing, setTiming] = useState<Timing>(source?.timing ?? defaultTiming('fixed', []));
   const [error, setError] = useState<string | null>(null);
@@ -159,8 +165,8 @@ export function AssignmentEditor({ initial, preset, today: todayProp, onSaved, o
     setSaving(true);
     try {
       const result = initial
-        ? await api.assignments.update(initial.id, { revision: initial.revision, name: name.trim() || null, assigneeIds, schedule, timing })
-        : await api.assignments.create({ name: name.trim() || null, checklistId, siteId: effectiveSiteId, assigneeIds, schedule, timing });
+        ? await api.assignments.update(initial.id, { revision: initial.revision, name: name.trim() || null, assigneeIds, schedule, timing, ...named })
+        : await api.assignments.create({ name: name.trim() || null, checklistId, siteId: effectiveSiteId, assigneeIds, schedule, timing, ...named });
       onSaved(result);
     } catch (e) {
       setError(describeError(t, e, [...people, ...(initial?.assignees ?? [])]));
@@ -235,6 +241,16 @@ export function AssignmentEditor({ initial, preset, today: todayProp, onSaved, o
             value={assigneeIds}
             onChange={setAssigneeIds}
             required
+          />
+        )}
+        {canName && effectiveSiteId && (
+          <ReviewPickers
+            auditorId={auditorId}
+            reviewerId={reviewerId}
+            assigneeIds={assigneeIds}
+            onAuditor={setAuditorId}
+            onReviewer={setReviewerId}
+            current={{ auditor: initial?.auditor, reviewer: initial?.reviewer }}
           />
         )}
         <RecurrenceEditor value={schedule} onChange={setSchedule} today={today} />

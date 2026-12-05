@@ -31,7 +31,8 @@ import { applyCorrection } from './correction-apply';
 import { ExecutionLookups } from './execution-lookups';
 import { ExecutionRecalculator } from './recalculation';
 import { ReworkRequests } from './rework-requests';
-import { assertCorrectable, lockRun, snapshotColumns } from './run-locks';
+import { assertCorrectable, type LockedRun, lockRun, snapshotColumns } from './run-locks';
+import type { Principal } from '../common/request';
 
 /** Only the changed items, for the audit log (spec §6.4). */
 export const pickAnswers = (answers: Answers, ids: readonly string[]): Record<string, Answer | null> =>
@@ -123,9 +124,46 @@ export class CorrectionsService {
    * to rework; the snapshot is taken if this is the first change. `dueAt` is informational (spec §3.2).
    */
   async sendBack(a: Actor, id: string, input: SendBackParams): Promise<ReworkRequest> {
-    const now = this.clock.now();
     const run = await lockRun(this.db, this.scope.occurrences(a), id);
     assertCorrectable(run);
+    return this.sendBackLocked(run, input);
+  }
+
+  /**
+   * POST /executions/:id/review/approve (owner feedback of 5 Dec 2026, point 24): the assignment's reviewer confirms the
+   * run; it then joins the audit queue if its checklist requires an audit.
+   */
+  async reviewApprove(p: Principal, id: string): Promise<void> {
+    const now = this.clock.now();
+    const run = await this.lockForReview(p, id);
+    await this.db.tx().update(executions).set({ reviewState: 'approved', reviewedByUserId: p.userId, reviewedAt: now, updatedAt: now }).where(eq(executions.id, run.e.id));
+    if (await this.audits.requiresAudit(run.o.checklistId)) await this.writer.applyTransitions([{ occurrenceId: run.o.id, from: 'completed', to: 'audit_pending', at: now }]);
+    await this.audit.record({ action: 'execution.review_approved', entityType: 'execution', entityId: run.e.id, after: { reviewState: 'approved' } });
+  }
+
+  /** POST /executions/:id/review/reject: the reviewer sends the run back with the questions to redo (point 24). */
+  async reviewReject(p: Principal, id: string, input: SendBackParams): Promise<ReworkRequest> {
+    const run = await this.lockForReview(p, id);
+    await this.db.tx().update(executions).set({ reviewState: null }).where(eq(executions.id, run.e.id));
+    const request = await this.sendBackLocked({ ...run, e: { ...run.e, reviewState: null } }, input);
+    await this.audit.record({ action: 'execution.review_rejected', entityType: 'execution', entityId: run.e.id, after: { round: request.round } });
+    return request;
+  }
+
+  /** Only the assignment's reviewer, not the executor, while the review is pending on a completed run. */
+  private async lockForReview(p: Principal, id: string): Promise<LockedRun> {
+    const run = await lockRun(this.db, undefined, id);
+    const reviewer = await this.audits.reviewerOf(run.o.id);
+    // The named reviewer decides; if they are no longer active, owner and admin (roles.manage) may, so no run is stranded.
+    const reviewerActive = reviewer ? await this.audits.userActive(reviewer) : false;
+    const mayDecide = reviewerActive ? reviewer === p.userId : p.permissions.has('roles.manage');
+    if (!mayDecide || run.e.executorUserId === p.userId) throw new AppError('NOT_FOUND');
+    if (run.e.reviewState !== 'pending' || run.o.status !== 'completed' || run.e.state !== 'completed') throw new AppError('EXECUTION_NOT_CORRECTABLE');
+    return run;
+  }
+
+  private async sendBackLocked(run: LockedRun, input: SendBackParams): Promise<ReworkRequest> {
+    const now = this.clock.now();
     const { e, o } = run;
     const content = await this.lookups.content(e.checklistVersionId);
     const known = new Set<string>();

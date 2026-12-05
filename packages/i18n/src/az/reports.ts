@@ -74,7 +74,7 @@ export default {
     active: 'Aktiv',
     status: 'Status',
     assignees: 'İcraçılar',
-    executor: 'Yoxlayan',
+    executor: 'İcra edən',
     startedAt: 'Başlanıb',
     completedAt: 'Tamamlanıb (cihaz)',
     completedReceivedAt: 'Serverə çatıb',

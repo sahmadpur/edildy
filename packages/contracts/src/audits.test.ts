@@ -208,7 +208,9 @@ describe('permissions, errors, audit actions and notifications', () => {
     expect(SYSTEM_ROLE_DEFAULTS.manager.permissions).not.toContain('audits.perform');
     expect(SYSTEM_ROLE_DEFAULTS.auditor.permissions).toContain('audits.perform');
     expect(SYSTEM_ROLE_DEFAULTS.auditor.permissions).not.toContain('executions.correct');
-    expect(SYSTEM_ROLE_DEFAULTS.admin.permissions).toEqual(ALL_PERMISSIONS);
+    // Owner and admin assign auditors but never audit (owner feedback of 5 Dec 2026, point 10).
+    expect(SYSTEM_ROLE_DEFAULTS.admin.permissions).toEqual(ALL_PERMISSIONS.filter((k) => k !== 'audits.perform'));
+    expect(SYSTEM_ROLE_DEFAULTS.owner.permissions).not.toContain('audits.perform');
     expect(SYSTEM_ROLE_DEFAULTS.worker.permissions).toEqual([]);
   });
 
@@ -238,6 +240,7 @@ describe('permissions, errors, audit actions and notifications', () => {
     expect(AUDIT_FLOW_AUDIT_ACTIONS).toEqual([
       'audit.started', 'audit.finished', 'audit.cancelled', 'audit.report_sent',
       'execution.corrected', 'execution.sent_back', 'execution.send_back_withdrawn', 'execution.resubmitted',
+      'execution.review_approved', 'execution.review_rejected',
     ]);
   });
 

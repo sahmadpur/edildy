@@ -2,6 +2,10 @@ import { RU_NUMBERS } from '../numbers.js';
 
 export default {
   issues: {
+    auditorNotAllowed: 'Выбранный аудитор неактивен или не может проводить аудит.',
+    reviewerNotAllowed: 'Проверяющий должен быть активным сотрудником с доступом к назначениям.',
+    reviewerIsAssignee: 'Исполнитель не может проверять свои выполнения.',
+    reviewerNotAtSite: 'Проверяющий не видит это место: область его роли его не охватывает.',
     endBeforeStart: 'Дата окончания не может быть раньше даты начала.',
     duplicateDate: 'Эта дата уже добавлена.',
     duplicateWeekday: 'День недели повторяется.',
@@ -103,6 +107,10 @@ export default {
     cellLabel: '{{shift}} — {{person}}, {{date}}',
   },
   assignments: {
+    auditor: 'Аудитор',
+    anyAuditor: 'Любой аудитор',
+    reviewer: 'Проверяющий результаты',
+    noReviewer: 'Проверка не нужна',
     title: 'Назначения',
     add: 'Новое назначение',
     empty: 'Назначений пока нет.',

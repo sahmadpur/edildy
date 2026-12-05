@@ -14,6 +14,8 @@ export function auditsControllerFor(mode: RouteMode) {
   const perform = perm(mode, 'audits.perform');
   // Managers see audit outcomes through reports.view (spec §5).
   const performOrReports = permAny(mode, 'audits.perform', 'reports.view');
+  // Owner and admin assign auditors and read every audit but never audit (5 Dec 2026, point 10): they hold roles.manage.
+  const performOrOversee = permAny(mode, 'audits.perform', 'roles.manage');
 
   @RequireFeature('audits')
   @controllerDecorators(mode, 'audits', 'audits')
@@ -24,7 +26,7 @@ export function auditsControllerFor(mode: RouteMode) {
     ) {}
 
     @Get()
-    @perform
+    @performOrOversee
     @ApiOkResponse({ type: AuditQueuePageResponse })
     list(@CurrentActor() a: Actor, @Query() q: AuditQueueQueryDto): Promise<Page<AuditQueueRow>> {
       return this.queue.page(a, q);

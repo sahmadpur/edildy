@@ -2,6 +2,10 @@ import { AZ_NUMBERS } from '../numbers.js';
 
 export default {
   issues: {
+    auditorNotAllowed: 'Seçilmiş auditor aktiv deyil və ya audit edə bilmir.',
+    reviewerNotAllowed: 'Təsdiqləyən aktiv əməkdaş olmalı və təyinatlara baxa bilməlidir.',
+    reviewerIsAssignee: 'İcraçı öz icrasını təsdiqləyə bilməz.',
+    reviewerNotAtSite: 'Təsdiqləyən bu filiala baxa bilmir: rolunun əhatəsi bu yeri tutmur.',
     endBeforeStart: 'Bitmə tarixi başlama tarixindən əvvəl ola bilməz.',
     duplicateDate: 'Bu tarix artıq əlavə olunub.',
     duplicateWeekday: 'Həftə günü təkrarlanır.',
@@ -103,6 +107,10 @@ export default {
     cellLabel: '{{shift}} — {{person}}, {{date}}',
   },
   assignments: {
+    auditor: 'Auditor',
+    anyAuditor: 'İstənilən auditor',
+    reviewer: 'Nəticəni təsdiqləyən',
+    noReviewer: 'Təsdiq tələb olunmur',
     title: 'Təyinatlar',
     add: 'Yeni təyinat',
     empty: 'Hələ təyinat yoxdur.',

@@ -512,6 +512,10 @@ export function createAuditsApi(c: ApiClient) {
     corrections: {
       correct: (executionId: string, body: CorrectAnswersInput) => c.request('POST', `/executions/${executionId}/corrections`, { body, schema: correctionResultSchema }),
       sendBack: (executionId: string, body: SendBackInput) => c.request('POST', `/executions/${executionId}/send-back`, { body, schema: reworkRequestSchema }),
+      /** The assignment reviewer confirms the run (owner feedback of 5 Dec 2026, point 24). */
+      reviewApprove: (executionId: string) => c.request<void>('POST', `/executions/${executionId}/review/approve`, { body: {} }),
+      /** The reviewer sends it back with the questions to redo, like a send-back. */
+      reviewReject: (executionId: string, body: SendBackInput) => c.request('POST', `/executions/${executionId}/review/reject`, { body, schema: reworkRequestSchema }),
       withdraw: (executionId: string) => c.request('POST', `/executions/${executionId}/send-back/cancel`, { body: {}, schema: reworkRequestSchema }),
       history: (executionId: string) => c.request('GET', `/executions/${executionId}/corrections`, { schema: executionCorrectionsSchema }),
     },

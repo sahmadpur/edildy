@@ -21,7 +21,8 @@ import { isNotInFuture, localInputToIso } from './labels';
  * "Geri qaytar" (spec §8.3, decision 12): pick the items the worker must fix, a comment for each, and an optional due
  * date on the tenant's clock. Only the picked items reopen on the worker's phone.
  */
-export function SendBackDialog({ detail, onClose }: { detail: ExecutionDetail; onClose: () => void }) {
+/** `onSubmit` defaults to the manager's send-back; the reviewer's "Rədd et" sends the same body to their own route. */
+export function SendBackDialog({ detail, onClose, onSubmit }: { detail: ExecutionDetail; onClose: () => void; onSubmit?: (body: SendBackInput) => Promise<unknown> }) {
   const { t } = useTranslation();
   const { tenant } = useMe();
   const qc = useQueryClient();
@@ -40,7 +41,7 @@ export function SendBackDialog({ detail, onClose }: { detail: ExecutionDetail; o
       return next;
     });
   const send = useMutation({
-    mutationFn: (body: SendBackInput) => api.corrections.sendBack(detail.id, body),
+    mutationFn: (body: SendBackInput) => (onSubmit ? onSubmit(body) : api.corrections.sendBack(detail.id, body)),
     onSuccess: () => {
       toast.success(t('corrections.web.sendBack.done'));
       onClose();

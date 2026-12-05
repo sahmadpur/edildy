@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
     sites: { list: vi.fn() },
     siteTypes: { list: vi.fn().mockResolvedValue([]) },
     users: { list: vi.fn() },
+    roles: { list: vi.fn().mockResolvedValue([]) },
     shifts: { list: vi.fn() },
   },
 }));

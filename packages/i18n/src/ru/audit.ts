@@ -119,6 +119,8 @@ export default {
     'execution.sent_back': 'Проверка возвращена на исправление',
     'execution.send_back_withdrawn': 'Возврат на исправление отозван',
     'execution.resubmitted': 'Проверка сдана повторно',
+    'execution.review_approved': 'Проверяющий подтвердил выполнение',
+    'execution.review_rejected': 'Проверяющий отклонил выполнение',
   },
   fields: {
     acceptedAt: 'Принято',

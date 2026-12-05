@@ -510,6 +510,10 @@ export const assignments = pgTable(
     revision: integer('revision').notNull().default(1),
     // Every slot starting at or before this instant has been considered (spec §5.1).
     materializedUntil: ts('materialized_until'),
+    /** Who audits its runs (owner feedback of 5 Dec 2026, point 10); null: any auditor. */
+    auditorUserId: uuid('auditor_user_id'),
+    /** Who confirms or rejects each finished run (point 24); null: no review step. */
+    reviewerUserId: uuid('reviewer_user_id'),
     createdByUserId: createdByUser(),
     createdByPlatformAdminId: createdByPlatform(),
     createdAt: createdAt(),
@@ -521,6 +525,8 @@ export const assignments = pgTable(
     foreignKey({ columns: [t.tenantId, t.siteId], foreignColumns: [sites.tenantId, sites.id], name: 'assignments_site_fk' }),
     foreignKey({ columns: [t.tenantId, t.shiftId], foreignColumns: [shifts.tenantId, shifts.id], name: 'assignments_shift_fk' }),
     foreignKey({ columns: [t.tenantId, t.createdByUserId], foreignColumns: [users.tenantId, users.id], name: 'assignments_created_by_fk' }),
+    foreignKey({ columns: [t.tenantId, t.auditorUserId], foreignColumns: [users.tenantId, users.id], name: 'assignments_auditor_fk' }),
+    foreignKey({ columns: [t.tenantId, t.reviewerUserId], foreignColumns: [users.tenantId, users.id], name: 'assignments_reviewer_fk' }),
     oneCreator('assignments_creator_ck', t),
     index('assignments_site_idx').on(t.tenantId, t.siteId),
     index('assignments_checklist_idx').on(t.tenantId, t.checklistId),
@@ -631,6 +637,8 @@ export const problemSeverity = pgEnum('problem_severity', ['normal', 'critical']
 export const correctionKind = pgEnum('correction_kind', ['manual', 'rework']);
 
 /** One attempt to execute an occurrence (SP4 spec §5.2). The id is generated on the phone, so every command is idempotent. */
+export const executionReviewState = pgEnum('execution_review_state', ['pending', 'approved']);
+
 export const executions = pgTable(
   'executions',
   {
@@ -661,6 +669,10 @@ export const executions = pgTable(
     originalCapturedAt: ts('original_captured_at'),
     // Send-back rounds so far.
     reworkRound: integer('rework_round').notNull().default(0),
+    /** The assignment reviewer's step (point 24): 'pending' until they confirm the run, then 'approved'; null: none. */
+    reviewState: executionReviewState('review_state'),
+    reviewedByUserId: uuid('reviewed_by_user_id'),
+    reviewedAt: ts('reviewed_at'),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

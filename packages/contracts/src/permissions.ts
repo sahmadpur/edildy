@@ -37,10 +37,20 @@ export interface SystemRoleDefault {
   editable: boolean;
 }
 
-// Owner always has every permission at runtime (resolved in code), even for keys added later.
+/**
+ * Owner and admin assign auditors but never audit themselves (owner feedback of 5 Dec 2026, point 10): these keys are
+ * never theirs, whatever their role rows say.
+ */
+export const SYSTEM_ROLE_EXCLUDED: Partial<Record<SystemRoleKey, readonly PermissionKey[]>> = { owner: ['audits.perform'], admin: ['audits.perform'] };
+const allBut = (key: SystemRoleKey) => ALL_PERMISSIONS.filter((k) => !SYSTEM_ROLE_EXCLUDED[key]?.includes(k));
+/** A role's permissions with the keys its system role may not hold removed. */
+export const allowedFor = (systemKey: SystemRoleKey | null, keys: readonly PermissionKey[]): PermissionKey[] =>
+  keys.filter((k) => !(systemKey && SYSTEM_ROLE_EXCLUDED[systemKey]?.includes(k)));
+
+// Owner always has every permission at runtime (resolved in code), even for keys added later, except the excluded ones.
 export const SYSTEM_ROLE_DEFAULTS: Record<SystemRoleKey, SystemRoleDefault> = {
-  owner: { name: 'Owner', dataScope: 'all', permissions: ALL_PERMISSIONS, editable: false },
-  admin: { name: 'Admin', dataScope: 'all', permissions: ALL_PERMISSIONS, editable: true },
+  owner: { name: 'Owner', dataScope: 'all', permissions: allBut('owner'), editable: false },
+  admin: { name: 'Admin', dataScope: 'all', permissions: allBut('admin'), editable: true },
   manager: {
     name: 'Manager',
     dataScope: 'site_subtree',

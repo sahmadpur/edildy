@@ -119,6 +119,8 @@ export default {
     'execution.sent_back': 'İcra düzəlişə qaytarıldı',
     'execution.send_back_withdrawn': 'Düzəlişə qaytarma geri götürüldü',
     'execution.resubmitted': 'İcra yenidən təqdim edildi',
+    'execution.review_approved': 'Rəyçi icranı təsdiqlədi',
+    'execution.review_rejected': 'Rəyçi icranı rədd etdi',
   },
   fields: {
     acceptedAt: 'Qəbul edilib',
@@ -240,7 +242,7 @@ export default {
     overdue: 'Gecikir',
     cancelled: 'Ləğv edilib',
     audit_pending: 'Audit gözləyir',
-    awaiting_review: 'Yoxlanış gözləyir',
+    awaiting_review: 'Təsdiq gözləyir',
     passed: 'Keçdi',
     failed: 'Keçmədi',
     critical: 'Kritik',

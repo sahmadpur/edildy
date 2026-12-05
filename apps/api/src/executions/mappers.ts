@@ -7,12 +7,17 @@ export const mediaPendingSql = sql<number>`(select count(*)::int from execution_
 /** Active problems only: a correction's cleared problems no longer count (SP8 spec §4.1). */
 export const problemCountSql = sql<number>`(select count(*)::int from execution_problems pr where pr.execution_id = "executions"."id" and pr.cleared_at is null)`;
 
+/** The reviewer of the run's assignment (owner feedback of 5 Dec 2026, point 24), as { id, fullName } or null. */
+export const reviewerSql = sql<{ id: string; fullName: string } | null>`(select json_build_object('id', u.id, 'fullName', u.full_name)
+  from occurrences o join assignments a on a.id = o.assignment_id join users u on u.id = a.reviewer_user_id where o.id = "executions"."occurrence_id")`;
+
 /** Select shape for summaries: `from(executions).innerJoin(users, executor)`. */
 export const executionSummaryColumns = {
   x: getTableColumns(executions),
   executorName: users.fullName,
   problemCount: problemCountSql,
   mediaPending: mediaPendingSql,
+  reviewer: reviewerSql,
 };
 
 export interface ExecutionSummaryRow {
@@ -20,6 +25,7 @@ export interface ExecutionSummaryRow {
   executorName: string;
   problemCount: number;
   mediaPending: number;
+  reviewer?: { id: string; fullName: string } | null;
 }
 
 export const toExecutionSummary = (r: ExecutionSummaryRow): ExecutionSummary => ({
@@ -37,6 +43,8 @@ export const toExecutionSummary = (r: ExecutionSummaryRow): ExecutionSummary => 
   scorePercent: (r.x.score as ScoreResult | null)?.percent ?? null,
   problemCount: r.problemCount,
   mediaPending: r.mediaPending,
+  // Only runs with a reviewer carry `review`, so every other payload stays as it was.
+  ...(r.x.reviewState && r.reviewer ? { review: { state: r.x.reviewState, reviewer: r.reviewer, reviewedAt: r.x.reviewedAt?.toISOString() ?? null } } : {}),
 });
 
 export const toMediaDto = (r: { m: typeof executionMedia.$inferSelect; capturedByName: string }): ExecutionMediaDto => ({

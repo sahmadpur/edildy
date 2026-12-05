@@ -21,6 +21,10 @@ export const assignmentDtoSchema = z.object({
   status: assignmentStatusSchema,
   revision: z.number().int(),
   assignees: z.array(userRefSchema),
+  /** Who audits its runs (owner feedback of 5 Dec 2026, point 10); null: any auditor. */
+  auditor: userRefSchema.nullable().optional(),
+  /** Who confirms or rejects each finished run (point 24); null: no review step. */
+  reviewer: userRefSchema.nullable().optional(),
   createdAt: isoDateTimeSchema,
   updatedAt: isoDateTimeSchema,
 });
@@ -42,6 +46,8 @@ export const createAssignmentInputSchema = z.object({
   assigneeIds,
   schedule: recurrenceSchema,
   timing: timingSchema,
+  auditorUserId: idSchema.nullable().optional(),
+  reviewerUserId: idSchema.nullable().optional(),
 });
 export type CreateAssignmentInput = z.input<typeof createAssignmentInputSchema>;
 
@@ -52,6 +58,8 @@ export const updateAssignmentInputSchema = z.object({
   assigneeIds: assigneeIds.optional(),
   schedule: recurrenceSchema.optional(),
   timing: timingSchema.optional(),
+  auditorUserId: idSchema.nullable().optional(),
+  reviewerUserId: idSchema.nullable().optional(),
 });
 export type UpdateAssignmentInput = z.input<typeof updateAssignmentInputSchema>;
 

@@ -186,6 +186,8 @@ export interface ExecutionDbRow {
   score: { percent: number | null; problems: unknown[] } | null;
   late: boolean;
   clock_suspect: boolean;
+  /** The assignment reviewer's step (5 Dec 2026, point 24). */
+  review_state: 'pending' | 'approved' | null;
   clock_offset_ms: number | null;
 }
 

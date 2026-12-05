@@ -84,6 +84,8 @@ export interface AssignmentJoinedRow {
   siteName: string;
   shiftName: string | null;
   assignees: UserRef[];
+  auditor?: UserRef | null;
+  reviewer?: UserRef | null;
 }
 
 export const toAssignmentDto = (r: AssignmentJoinedRow): AssignmentDto => ({
@@ -99,6 +101,8 @@ export const toAssignmentDto = (r: AssignmentJoinedRow): AssignmentDto => ({
   status: r.a.status,
   revision: r.a.revision,
   assignees: r.assignees,
+  auditor: r.auditor ?? null,
+  reviewer: r.reviewer ?? null,
   createdAt: r.a.createdAt.toISOString(),
   updatedAt: r.a.updatedAt.toISOString(),
 });

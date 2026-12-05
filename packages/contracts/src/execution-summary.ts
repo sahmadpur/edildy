@@ -30,5 +30,10 @@ export const executionSummarySchema = z.object({
   scorePercent: z.number().nullable(),
   problemCount: z.number().int(),
   mediaPending: z.number().int(),
+  /**
+   * The assignment's reviewer step (owner feedback of 5 Dec 2026, point 24): 'pending' until they confirm it, 'approved'
+   * after. A rejected run goes back through the send-back, so it shows as correction_required. Absent: no reviewer.
+   */
+  review: z.object({ state: z.enum(['pending', 'approved']), reviewer: z.object({ id: idSchema, fullName: z.string() }), reviewedAt: isoDateTimeSchema.nullable() }).nullable().optional(),
 });
 export type ExecutionSummary = z.infer<typeof executionSummarySchema>;

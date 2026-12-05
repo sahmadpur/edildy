@@ -77,6 +77,8 @@ export const AUDIT_FLOW_AUDIT_ACTIONS = [
   'execution.sent_back',
   'execution.send_back_withdrawn',
   'execution.resubmitted',
+  'execution.review_approved',
+  'execution.review_rejected',
 ] as const;
 export type AuditFlowAuditAction = (typeof AUDIT_FLOW_AUDIT_ACTIONS)[number];
 

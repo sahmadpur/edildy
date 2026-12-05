@@ -2,6 +2,10 @@ import { EN_NUMBERS } from '../numbers.js';
 
 export default {
   issues: {
+    auditorNotAllowed: 'The chosen auditor is inactive or cannot audit.',
+    reviewerNotAllowed: 'The reviewer must be an active staff member who can view assignments.',
+    reviewerIsAssignee: 'An assignee cannot review their own runs.',
+    reviewerNotAtSite: 'The reviewer can’t see this place: their role’s scope does not cover it.',
     endBeforeStart: 'The end date cannot be before the start date.',
     duplicateDate: 'This date has already been added.',
     duplicateWeekday: 'This weekday is repeated.',
@@ -103,6 +107,10 @@ export default {
     cellLabel: '{{shift}} — {{person}}, {{date}}',
   },
   assignments: {
+    auditor: 'Auditor',
+    anyAuditor: 'Any auditor',
+    reviewer: 'Reviewer of the results',
+    noReviewer: 'No review needed',
     title: 'Assignments',
     add: 'New assignment',
     empty: 'No assignments yet.',
