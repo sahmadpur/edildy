@@ -55,28 +55,28 @@ test('owner sets up a shift and a roster, then assigns a checklist by shift', as
   await expect(page.getByText('Növbə cədvəli yadda saxlanıldı')).toBeVisible();
 
   // Assignment with shift timing and a live preview (the Təyinatlar tab of Yoxlamalar).
-  await page.getByRole('link', { name: 'Yoxlamalar' }).click();
+  await page.getByRole('link', { name: 'İcralar' }).click();
   await page.getByRole('link', { name: 'Yeni təyinat' }).click();
-  await page.getByLabel('Yoxlama vərəqəsi').selectOption({ label: 'E2E açılış' });
+  await page.getByLabel('İcra vərəqi').selectOption({ label: 'E2E açılış' });
   await page.getByLabel('Filial').selectOption({ label: 'Anbar №1' });
   await page.getByRole('checkbox', { name: 'Nigar Səfərli' }).click();
   await page.getByRole('checkbox', { name: 'Növbəyə görə' }).click();
-  const preview = page.getByRole('complementary', { name: 'Növbəti yoxlamalar' });
+  const preview = page.getByRole('complementary', { name: 'Növbəti icralar' });
   await expect(preview.getByText('Hər gün, Səhər növbəsi')).toBeVisible();
   // The preview is a month calendar with the checks marked on their days (feedback 2026-11-08).
-  await expect(preview.getByRole('button', { name: /, 1 yoxlama$/ }).first()).toBeVisible();
+  await expect(preview.getByRole('button', { name: /, 1 icra$/ }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Təyinat göndər' }).click();
 
   // The assignment page opens; its runs show on the Yoxlama cədvəli month calendar.
   await expect(page.getByRole('heading', { name: 'E2E açılış' })).toBeVisible();
-  await page.getByRole('link', { name: 'Yoxlamalar' }).click();
-  await page.getByRole('link', { name: 'Yoxlama cədvəli' }).click();
+  await page.getByRole('link', { name: 'İcralar' }).click();
+  await page.getByRole('link', { name: 'İcra cədvəli' }).click();
   await expect(page.getByRole('gridcell').getByRole('button', { name: /E2E açılış/ }).first()).toBeVisible();
 
   // The old schedule page is gone (feedback 2026-11-11): its links land on Yoxlama cədvəli.
-  await page.getByRole('link', { name: 'Yoxlamalar' }).click();
+  await page.getByRole('link', { name: 'İcralar' }).click();
   await expect(page.getByRole('link', { name: 'İcra cədvəli' })).toHaveCount(0);
   await page.goto('/schedule');
   await expect(page).toHaveURL(/\/calendar/);
-  await expect(page.getByRole('link', { name: 'Yoxlama cədvəli' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: 'İcra cədvəli' })).toHaveAttribute('aria-current', 'page');
 });
