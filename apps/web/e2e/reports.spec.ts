@@ -141,10 +141,10 @@ test('the dashboard shows the seeded runs; Overdue opens the runs report on its 
   for (const text of ['E2E hesabat', 'Anbar №1', 'Gecikib', 'Nigar S.']) await expect(homeRows.nth(1)).toContainText(text);
   await expect(page).toHaveURL(/\/$/);
 
-  // The runs report, overdue bucket, same period.
-  await page.goto('/reports?period=last_7&tab=runs&bucket=overdue');
+  // The runs report, Gecikən bucket, same period (no separate overdue chip since 2026-12-05).
+  await page.goto('/reports?period=last_7&tab=runs&bucket=late');
   await expect(page.getByRole('tab', { name: 'Yoxlamalar' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('group', { name: 'Yoxlamalar' }).getByRole('button', { name: 'Gecikmiş' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('group', { name: 'Yoxlamalar' }).getByRole('button', { name: 'Gecikən' })).toHaveAttribute('aria-pressed', 'true');
   const rows = page.getByRole('table').getByRole('row');
   await expect(rows).toHaveCount(2);
   for (const text of ['E2E hesabat', 'Anbar №1', 'Gecikib', 'Nigar Səfərli']) await expect(rows.nth(1)).toContainText(text);
