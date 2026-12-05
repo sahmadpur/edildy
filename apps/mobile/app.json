@@ -2,7 +2,7 @@
   "expo": {
     "name": "Edildy",
     "slug": "taskop",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -59,12 +59,6 @@
           "cameraPermission": "Edildy yoxlamalar zamanı foto və video çəkmək üçün kameradan istifadə edir.",
           "microphonePermission": "Edildy video sübutlarda səsi yazmaq üçün mikrofondan istifadə edir.",
           "recordAudioAndroid": true
-        }
-      ],
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "Edildy sübut kimi qalereyadan foto və video seçmək üçün icazə istəyir."
         }
       ],
       [

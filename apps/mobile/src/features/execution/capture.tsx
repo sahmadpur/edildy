@@ -3,7 +3,6 @@ import { CameraView, useCameraPermissions, useMicrophonePermissions } from 'expo
 import { getRandomBytes } from 'expo-crypto';
 import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
-import * as ImagePicker from 'expo-image-picker';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -52,32 +51,6 @@ function prepareRecordedVideo(uri: string): CapturedMedia {
   return persistCapture({
     kind: 'video', source: 'camera', mime: videoMimeFor(uri), bytes, width: null, height: null, durationMs: null,
     localUri: uri, capturedAt: new Date().toISOString(),
-  });
-}
-
-/** Never offered on live-only items: the screen shows only the camera chip there (FR-12.05–06). */
-export async function pickFromGallery(kind: MediaKind): Promise<CapturedMedia | null> {
-  const result = await ImagePicker.launchImageLibraryAsync({
-    mediaTypes: kind === 'photo' ? ['images'] : ['videos'],
-    quality: 1,
-    videoMaxDuration: MEDIA_LIMITS.videoMaxSeconds,
-    allowsMultipleSelection: false,
-  });
-  if (result.canceled) return null;
-  const asset = result.assets[0];
-  if (!asset) return null;
-  if (kind === 'photo') return preparePhoto({ uri: asset.uri, width: asset.width, height: asset.height }, 'gallery');
-  const video = {
-    durationMs: asset.duration ? Math.round(asset.duration) : null,
-    bytes: asset.fileSize ?? new File(asset.uri).size,
-    width: asset.width || null,
-    height: asset.height || null,
-  };
-  const problem = videoProblem(video);
-  if (problem) throw new CaptureError(problem);
-  return persistCapture({
-    kind: 'video', source: 'gallery', mime: videoMimeFor(asset.uri, asset.mimeType), ...video,
-    localUri: asset.uri, capturedAt: new Date().toISOString(),
   });
 }
 

@@ -14,21 +14,22 @@ describe('native configuration', () => {
     expect(options('expo-sqlite')).toEqual({ useSQLCipher: true });
   });
 
-  it('asks for camera, microphone and photo access in Azerbaijani', () => {
+  it('asks for camera and microphone access in Azerbaijani, and never for the photo library (camera only, 5 Dec 2026)', () => {
     expect(options('expo-camera')).toMatchObject({
       recordAudioAndroid: true,
       cameraPermission: expect.stringContaining('kamera'),
       microphonePermission: expect.stringContaining('mikrofon'),
     });
-    expect(options('expo-image-picker')).toMatchObject({ photosPermission: expect.stringContaining('qalereya') });
+    expect(plugins.some((x) => (Array.isArray(x) ? x[0] : x) === 'expo-image-picker')).toBe(false);
     expect(plugins).toContain('expo-video');
   });
 
   it('depends on every Expo module the offline layer uses and builds development builds', () => {
     const deps = Object.keys(pkg.dependencies);
-    for (const m of ['expo-sqlite', 'expo-camera', 'expo-image-picker', 'expo-image-manipulator', 'expo-file-system', 'expo-network', 'expo-video', 'expo-crypto']) {
+    for (const m of ['expo-sqlite', 'expo-camera', 'expo-image-manipulator', 'expo-file-system', 'expo-network', 'expo-video', 'expo-crypto']) {
       expect(deps).toContain(m);
     }
+    expect(deps).not.toContain('expo-image-picker');
     expect(pkg.scripts.ios).toBe('expo run:ios');
     expect(pkg.scripts.android).toBe('expo run:android');
   });

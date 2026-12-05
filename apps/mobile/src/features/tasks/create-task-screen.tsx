@@ -21,10 +21,9 @@ import { Field } from '@/components/field';
 import { FormError, mobileErrorText } from '@/components/form-error';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
-import { CaptureModal, pickFromGallery } from '@/features/execution/capture';
+import { CaptureModal } from '@/features/execution/capture';
 import { toAnswerDatetime } from '@/features/execution/datetime-format';
-import { CaptureError } from '@/features/execution/media-capture';
-import { Chip, Choice } from '@/features/execution/parts';
+import { Chip, Choice, MediaRemoveButton } from '@/features/execution/parts';
 import { api, useSession } from '@/lib/session';
 import { colors, font, spacing, type } from '@/lib/theme';
 import { useOffline } from '@/offline/context';
@@ -161,14 +160,6 @@ export function CreateTaskScreen({ problemReportId = null }: { problemReportId?:
   const pick = (value: TaskAssignee, key: string) => {
     setAssignee({ value, key });
     setFields(({ assignee: _cleared, ...rest }) => rest);
-  };
-  const pickPhoto = async () => {
-    try {
-      const picked = await pickFromGallery('photo');
-      if (picked) setPhotos((xs) => [...xs, picked]);
-    } catch (e) {
-      Alert.alert(e instanceof CaptureError ? t(`mobile.evidence.${e.problem}`) : t('mobile.evidence.failed'));
-    }
   };
   const removePhoto = (p: CapturedMedia) => {
     setPhotos((xs) => xs.filter((x) => x !== p));
@@ -311,12 +302,12 @@ export function CreateTaskScreen({ problemReportId = null }: { problemReportId?:
             style={styles.thumb}
           >
             <Image source={{ uri: p.localUri }} style={styles.thumb} />
+            <MediaRemoveButton label={`${t('executions.mediaKinds.photo')} ${n + 1}`} onPress={() => removePhoto(p)} />
           </Pressable>
         ))}
       </View>
       <View style={styles.row}>
         <Chip label={`${t('executions.mediaKinds.photo')}: ${t('mobile.evidence.camera')}`} disabled={full} onPress={() => setCamera(true)} />
-        <Chip label={`${t('executions.mediaKinds.photo')}: ${t('mobile.evidence.gallery')}`} disabled={full} onPress={() => void pickPhoto()} />
       </View>
 
       <FormError message={error} />

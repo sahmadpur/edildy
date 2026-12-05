@@ -91,6 +91,16 @@ export function LikertScale(p: { options: readonly { id: string; label: string }
   );
 }
 
+/** The ✕ on a thumbnail that drops the photo or video before submitting (owner feedback of 5 Dec 2026, point 12). */
+export function MediaRemoveButton(p: { label: string; onPress: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${t('mobile.evidence.remove')}: ${p.label}`} hitSlop={8} onPress={p.onPress} style={styles.thumbRemove}>
+      <Text style={styles.thumbRemoveText}>✕</Text>
+    </Pressable>
+  );
+}
+
 export function Chip(p: { label: string; disabled?: boolean; onPress: () => void }) {
   return (
     <Pressable
@@ -135,6 +145,8 @@ export function MediaStrip(p: { ids: string[]; media: ReadonlyMap<string, LocalM
             ) : (
               <Text style={styles.thumbText}>▶</Text>
             )}
+            {/* A visible way to drop a photo or video before submitting (owner feedback of 5 Dec 2026, point 12). */}
+            {!p.disabled ? <MediaRemoveButton label={`${t(`executions.mediaKinds.${kind}`)} ${i + 1}`} onPress={() => p.onRemove(id)} /> : null}
           </Pressable>
         );
       })}
@@ -142,7 +154,7 @@ export function MediaStrip(p: { ids: string[]; media: ReadonlyMap<string, LocalM
   );
 }
 
-/** Evidence of one kind: thumbnails, then camera (and gallery unless live-only) chips while under the limit. */
+/** Evidence of one kind: thumbnails, then the camera chip while under the limit. Camera only (5 Dec 2026, point 1). */
 export function EvidenceRow(p: {
   kind: MediaKind;
   ids: string[];
@@ -162,8 +174,6 @@ export function EvidenceRow(p: {
       <MediaStrip ids={p.ids} media={p.media} disabled={p.readOnly} onRemove={p.onRemove} onOpenVideo={p.onOpenVideo} />
       <View style={styles.chips}>
         {open ? <Chip label={`${label}: ${t('mobile.evidence.camera')}`} onPress={() => p.onCapture(p.kind, 'camera')} /> : null}
-        {open && !p.liveOnly ? <Chip label={`${label}: ${t('mobile.evidence.gallery')}`} onPress={() => p.onCapture(p.kind, 'gallery')} /> : null}
-        {p.liveOnly ? <Text style={styles.hint}>{t('mobile.evidence.liveOnly')}</Text> : null}
         <Text style={styles.hint}>{t('mobile.evidence.count', { count: p.ids.length, limit: p.limit })}</Text>
       </View>
     </View>
@@ -172,6 +182,8 @@ export function EvidenceRow(p: {
 
 const styles = StyleSheet.create({
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  thumbRemove: { position: 'absolute', top: 2, right: 2, width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(2, 27, 43, 0.78)' },
+  thumbRemoveText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
   likert: { gap: spacing.xs },
   likertRow: { flexDirection: 'row', gap: spacing.sm },
   likertBox: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },

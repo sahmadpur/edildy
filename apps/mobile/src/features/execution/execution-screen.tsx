@@ -32,7 +32,7 @@ import {
   reworkEditable,
 } from '@/offline/execution-store';
 import { useNow } from '@/offline/hooks';
-import { CaptureModal, pickFromGallery, VideoPreview } from './capture';
+import { CaptureModal, VideoPreview } from './capture';
 import { ItemField } from './item-field';
 import { RunPreview } from './run-preview';
 import { leaveRun } from './run-nav';
@@ -211,14 +211,9 @@ export function ExecutionScreen({
   };
   const startCapture = (kind: MediaKind, source: MediaSource, target: MediaTarget) => {
     const session = draftSession.current;
-    if (source === 'camera') {
-      setCapture({ kind, target, session });
-      return;
-    }
-    run(async () => {
-      const picked = await pickFromGallery(kind);
-      if (picked) await attach(picked, target, session);
-    });
+    // Camera only: the gallery is gone (owner feedback of 5 Dec 2026, point 1).
+    void source;
+    setCapture({ kind, target, session });
   };
   // Problem media are registered as they are attached; those the worker drops from the problem are removed again
   // (a medium the server never registered is forgotten entirely), so nothing unused is uploaded.

@@ -1,7 +1,7 @@
 import { blankContent, type ChecklistContent, MEDIA_LIMITS, type MultiChoiceItem, newItem, newSection, type NumberItem, type SingleChoiceItem } from '@edildy/contracts';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import '@/lib/i18n';
-import { capturedPhoto, type FakeTransport } from '@/offline/testing/fake-transport';
+import { capturedPhoto } from '@/offline/testing/fake-transport';
 import { ME, myExecution, OCC, occurrence, OTHER, OTHER_EXECUTION, syncResponse, T, VERSION2, versionOf } from '@/offline/testing/fixtures';
 import { eventually, renderWithServices } from '@/offline/testing/render';
 import { ScrollView } from 'react-native';
@@ -11,7 +11,16 @@ import { ExecutionScreen } from './execution-screen';
 import { readOnlyReason } from './use-execution';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn(), canGoBack: () => true, navigate: jest.fn(), replace: jest.fn() } }));
-jest.mock('./capture', () => ({ CaptureModal: () => null, VideoPreview: () => null, pickFromGallery: jest.fn() }));
+/** The camera is mocked as a shutter button that hands back `mockShot.next()` (gallery picks are gone, 5 Dec 2026). */
+const mockShot = { next: (): unknown => undefined };
+jest.mock('./capture', () => {
+  const { createElement } = jest.requireActual('react') as typeof import('react');
+  const { Pressable, Text } = jest.requireActual('react-native') as typeof import('react-native');
+  return {
+    CaptureModal: (p: { onCaptured: (m: unknown) => void }) => createElement(Pressable, { accessibilityRole: 'button', accessibilityLabel: 'Çək', onPress: () => p.onCaptured(mockShot.next()) }, createElement(Text, null, 'Çək')),
+    VideoPreview: () => null,
+  };
+});
 
 type Opened = TestServices & { id: string };
 
@@ -113,21 +122,21 @@ describe('ExecutionScreen', () => {
     await eventually(async () => expect((await answers(t))[t.c.temp.id]).toEqual({ number: 10, note: 'Kondisioner xarabdır' }));
   });
 
-  it('offers only the camera on live-only items and attaches gallery photos elsewhere', async () => {
+  it('offers only the camera, never the gallery, and attaches what it takes (5 Dec 2026, point 1)', async () => {
     const t = await opened();
     const problemCard = screen.getByTestId(`item-${t.c.problem.id}`);
-    expect(within(problemCard).getByRole('button', { name: 'Foto: Kamera' })).toBeTruthy();
-    const { pickFromGallery } = jest.requireMock('./capture') as { pickFromGallery: jest.Mock };
-    pickFromGallery.mockResolvedValue(capturedPhoto(t.transport, { source: 'gallery' }));
-    await fireEvent.press(within(problemCard).getByRole('button', { name: 'Foto: Qalereya' }));
+    expect(within(problemCard).queryByRole('button', { name: 'Foto: Qalereya' })).toBeNull();
+    mockShot.next = () => capturedPhoto(t.transport, { source: 'camera' });
+    await fireEvent.press(within(problemCard).getByRole('button', { name: 'Foto: Kamera' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Çək' }));
     await eventually(async () => expect((await answers(t))[t.c.problem.id]?.photos).toHaveLength(1));
-    expect(pickFromGallery).toHaveBeenCalledWith('photo');
+    // A visible ✕ drops it again before submitting (point 12).
+    expect(within(screen.getByTestId(`item-${t.c.problem.id}`)).getByRole('button', { name: 'Sil: Foto 1' })).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Növbəti bölmə' }));
     const photoCard = await screen.findByTestId(`item-${t.c.photo.id}`);
     expect(within(photoCard).getByRole('button', { name: 'Foto: Kamera' })).toBeTruthy();
     expect(within(photoCard).queryByRole('button', { name: 'Foto: Qalereya' })).toBeNull();
-    expect(within(photoCard).getByText('Yalnız kamera')).toBeTruthy();
   });
 
   it('flags a manual problem with a severity and a required note', async () => {
@@ -146,15 +155,17 @@ describe('ExecutionScreen', () => {
 
   it('stops adding problem media at the limit, and cancelling the sheet discards the unsaved media', async () => {
     const t = await opened();
-    const { pickFromGallery } = jest.requireMock('./capture') as { pickFromGallery: jest.Mock };
-    pickFromGallery.mockImplementation(async () => capturedPhoto(t.transport, { source: 'gallery' }));
+    mockShot.next = () => capturedPhoto(t.transport, { source: 'camera' });
     await fireEvent.press(screen.getByRole('button', { name: 'Problem qeyd et: Temperatur' }));
-    const sheet = await screen.findByTestId('problem-sheet');
+    let sheet = await screen.findByTestId('problem-sheet');
     for (let n = 1; n <= MEDIA_LIMITS.problemMaxMedia; n++) {
-      await fireEvent.press(within(sheet).getByRole('button', { name: 'Foto: Qalereya' }));
+      await fireEvent.press(within(sheet).getByRole('button', { name: 'Foto: Kamera' }));
+      await fireEvent.press(await screen.findByRole('button', { name: 'Çək' }));
+      // The sheet comes back after the camera closes.
+      sheet = await screen.findByTestId('problem-sheet');
       expect(await within(sheet).findByRole('button', { name: `Foto ${n}` })).toBeTruthy();
     }
-    expect(within(sheet).getByRole('button', { name: 'Foto: Qalereya' }).props.accessibilityState).toMatchObject({ disabled: true });
+    expect(within(sheet).getByRole('button', { name: 'Foto: Kamera' }).props.accessibilityState).toMatchObject({ disabled: true });
     expect(within(sheet).getByRole('button', { name: 'Video: Kamera' }).props.accessibilityState).toMatchObject({ disabled: true });
     expect(await t.services.store.media(t.id)).toHaveLength(MEDIA_LIMITS.problemMaxMedia);
     await fireEvent.press(within(sheet).getByRole('button', { name: 'İmtina et' }));
@@ -257,18 +268,6 @@ describe('ExecutionScreen', () => {
   });
 });
 
-/** A pick the test resolves later, to act while it is still running. */
-function deferredPick(t: { transport: FakeTransport }) {
-  let resolve!: () => void;
-  const { pickFromGallery } = jest.requireMock('./capture') as { pickFromGallery: jest.Mock };
-  pickFromGallery.mockImplementationOnce(
-    () => new Promise((r) => {
-      resolve = () => r(capturedPhoto(t.transport, { source: 'gallery' }));
-    }),
-  );
-  return { resolve: () => act(async () => resolve()) };
-}
-
 describe('ExecutionScreen inputs and races', () => {
   it('answers single and multi choice, and deselecting every option leaves an empty selection', async () => {
     const single = newItem('single_choice') as SingleChoiceItem;
@@ -340,31 +339,18 @@ describe('ExecutionScreen inputs and races', () => {
     expect(screen.getByTestId('problem-sheet').props.keyboardShouldPersistTaps).toBe('handled');
   });
 
-  it('a gallery pick still running when the execution moves to another id lands on the new id', async () => {
+  it('a photo taken while the execution moves to another id lands on the new id', async () => {
     const t = await opened();
-    const pick = deferredPick(t);
-    await fireEvent.press(within(screen.getByTestId(`item-${t.c.problem.id}`)).getByRole('button', { name: 'Foto: Qalereya' }));
+    mockShot.next = () => capturedPhoto(t.transport, { source: 'camera' });
+    await fireEvent.press(within(screen.getByTestId(`item-${t.c.problem.id}`)).getByRole('button', { name: 'Foto: Kamera' }));
+    const shutter = await screen.findByRole('button', { name: 'Çək' });
     await act(async () => {
       await t.db.run(`UPDATE executions SET id = ?, claim = 'accepted' WHERE id = ?`, [OTHER_EXECUTION, t.id]);
       await t.db.run(`UPDATE outbox SET entity_id = ? WHERE entity_type = 'execution' AND entity_id = ?`, [OTHER_EXECUTION, t.id]);
       t.services.feed.emit();
     });
-    await screen.findByText('Zal');
-    await pick.resolve();
+    await fireEvent.press(shutter);
     await eventually(async () => expect((await answers(t, OTHER_EXECUTION))[t.c.problem.id]?.photos).toHaveLength(1));
-  });
-
-  it('discards a problem medium whose pick finishes after its sheet closed and another item\'s opened', async () => {
-    const t = await opened();
-    await fireEvent.press(screen.getByRole('button', { name: 'Problem qeyd et: Temperatur' }));
-    const pick = deferredPick(t);
-    await fireEvent.press(within(await screen.findByTestId('problem-sheet')).getByRole('button', { name: 'Foto: Qalereya' }));
-    await fireEvent.press(within(screen.getByTestId('problem-sheet')).getByRole('button', { name: 'İmtina et' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Problem qeyd et: Soyuducuda problem varmı?' }));
-    const sheet = await screen.findByTestId('problem-sheet');
-    await pick.resolve();
-    await eventually(async () => expect(await t.services.store.media(t.id)).toEqual([]));
-    expect(within(sheet).queryByRole('button', { name: 'Foto 1' })).toBeNull();
   });
 });
 

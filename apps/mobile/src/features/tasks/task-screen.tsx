@@ -6,7 +6,7 @@ import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'rea
 import { CommitInput } from '@/components/commit-input';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
-import { CaptureModal, pickFromGallery, VideoPreview } from '@/features/execution/capture';
+import { CaptureModal, VideoPreview } from '@/features/execution/capture';
 import { CaptureError } from '@/features/execution/media-capture';
 import { EvidenceRow } from '@/features/execution/parts';
 import { fileNotAcceptedText, notAcceptedText } from '@/features/sync/refusal-text';
@@ -109,14 +109,9 @@ export function TaskScreen({ taskId }: { taskId: string }) {
   const notes = [task.syncNote, task.failedKey].filter((k): k is string => k !== null).map((k) => notAcceptedText(t, k));
 
   const startCapture = (kind: MediaKind, source: MediaSource) => {
-    if (source === 'camera') {
-      setCamera(kind);
-      return;
-    }
-    run(async () => {
-      const picked = await pickFromGallery(kind);
-      if (picked) await tasks.attachMedia(taskId, picked);
-    });
+    // Camera only: the gallery is gone (owner feedback of 5 Dec 2026, point 1).
+    void source;
+    setCamera(kind);
   };
   const confirmRemove = (mediaId: string) =>
     Alert.alert(t('mobile.evidence.removeTitle'), undefined, [

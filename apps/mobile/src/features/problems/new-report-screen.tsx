@@ -6,9 +6,8 @@ import { ActivityIndicator, Alert, Image, Pressable, StyleSheet, Text, View } fr
 import { FormError } from '@/components/form-error';
 import { PrimaryButton } from '@/components/primary-button';
 import { Screen } from '@/components/screen';
-import { CaptureModal, pickFromGallery } from '@/features/execution/capture';
-import { CaptureError } from '@/features/execution/media-capture';
-import { Chip, Choice } from '@/features/execution/parts';
+import { CaptureModal } from '@/features/execution/capture';
+import { Chip, Choice, MediaRemoveButton } from '@/features/execution/parts';
 import { MultilineInput } from '@/features/tasks/multiline-input';
 import { ScreenHeader } from '@/features/tasks/screen-header';
 import { useSession } from '@/lib/session';
@@ -78,14 +77,6 @@ export function NewReportScreen({ location = nativeLocation }: { location?: Loca
   );
 
   const full = media.length >= PROBLEM_REPORT_LIMITS.maxMedia;
-  const addFromGallery = async (kind: MediaKind) => {
-    try {
-      const picked = await pickFromGallery(kind);
-      if (picked) setMedia((xs) => [...xs, picked]);
-    } catch (e) {
-      Alert.alert(e instanceof CaptureError ? t(`mobile.evidence.${e.problem}`) : t('mobile.evidence.failed'));
-    }
-  };
   const remove = (m: CapturedMedia) => {
     setMedia((xs) => xs.filter((x) => x !== m));
     removeFile(m.localUri);
@@ -164,6 +155,7 @@ export function NewReportScreen({ location = nativeLocation }: { location?: Loca
         {media.map((m, n) => (
           <Pressable key={m.localUri} testID={`report-media-${n}`} accessibilityRole="button" accessibilityLabel={`${t(`executions.mediaKinds.${m.kind}`)} ${n + 1}`} onLongPress={() => remove(m)} style={styles.thumb}>
             {m.kind === 'photo' ? <Image source={{ uri: m.localUri }} style={styles.thumb} /> : <Text style={styles.play}>▶</Text>}
+            <MediaRemoveButton label={`${t(`executions.mediaKinds.${m.kind}`)} ${n + 1}`} onPress={() => remove(m)} />
           </Pressable>
         ))}
       </View>
@@ -171,7 +163,6 @@ export function NewReportScreen({ location = nativeLocation }: { location?: Loca
         {MEDIA_KINDS.map((kind) => (
           <View key={kind} style={styles.row}>
             <Chip label={`${t(`executions.mediaKinds.${kind}`)}: ${t('mobile.evidence.camera')}`} disabled={full} onPress={() => setCamera(kind)} />
-            <Chip label={`${t(`executions.mediaKinds.${kind}`)}: ${t('mobile.evidence.gallery')}`} disabled={full} onPress={() => void addFromGallery(kind)} />
           </View>
         ))}
       </View>
