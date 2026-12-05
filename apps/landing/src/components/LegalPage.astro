@@ -5,6 +5,7 @@ import { LEGAL, linkEmails } from '../legal';
 import Kit from '../layouts/Kit.astro';
 import Closing from './site/Closing.astro';
 import Nav from './site/Nav.astro';
+import PilotDialog from './site/PilotDialog.astro';
 import '../styles/landing.css';
 interface Props {
   lang: Language;
@@ -69,4 +70,5 @@ const path = `${kind}/`;
     </article>
   </main>
   <Closing lang={lang} path={path} />
+  <PilotDialog lang={lang} />
 </Kit>

@@ -360,6 +360,9 @@ importers:
       '@edildy/brand':
         specifier: workspace:*
         version: link:../../packages/brand
+      '@edildy/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@edildy/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n

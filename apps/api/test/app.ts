@@ -41,6 +41,8 @@ export function testEnv(overrides: Record<string, string> = {}): Record<string, 
     RL_LOGIN_IP_PER_MIN: '100000',
     RL_LOGIN_ACCOUNT_PER_MIN: '100000',
     RL_FORGOT_IP_PER_HOUR: '100000',
+    RL_PILOT_IP_PER_HOUR: '100000',
+    PILOT_REQUEST_EMAIL: 'pilots@edildy.test',
     LOG_LEVEL: 'silent',
     JOBS_ENABLED: 'false',
     // Presigning works offline; only the storage tests override these with a real SeaweedFS.

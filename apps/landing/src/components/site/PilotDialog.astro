@@ -1,0 +1,186 @@
+---
+import { COUNTRY_CODES, PILOT_FIRST_COUNTRY, TEAM_SIZES } from '@edildy/contracts';
+import { type Language, strings } from '../../lib/site';
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const t = strings(lang).pilot;
+const email = strings(lang).footer.email;
+
+/** Every country named in the page's language, Azerbaijan first, the rest in that language's alphabetical order. */
+const names = new Intl.DisplayNames([lang], { type: 'region' });
+const collator = new Intl.Collator(lang);
+const countryName = (code: string): string => names.of(code) ?? code;
+const others = COUNTRY_CODES.filter((c) => c !== PILOT_FIRST_COUNTRY)
+  .map((code) => ({ code, name: countryName(code) }))
+  .sort((a, b) => collator.compare(a.name, b.name));
+---
+
+<!-- The "Request a pilot" form: a native modal <dialog> (focus stays inside, Esc closes, focus returns to the
+     button). Every pilot button opens it; without JavaScript they stay mailto links. It posts JSON to
+     /api/v1/public/pilot-requests on the same origin (deploy/Caddyfile in production, the dev proxy locally). -->
+<dialog class="pilot" id="pilot" aria-labelledby="pilot-title" aria-describedby="pilot-lead" data-lang={lang}>
+  <div class="pilot__panel">
+    <button class="pilot__x" type="button" data-pilot-close aria-label={t.close}>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"
+        ><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg
+      >
+    </button>
+    <div class="pilot__body" data-pilot-form-wrap>
+      <h2 class="pilot__title" id="pilot-title">{t.title}</h2>
+      <p class="pilot__lead" id="pilot-lead">{t.lead}</p>
+      <form class="pilot__form" data-pilot-form>
+        <div class="pilot__grid">
+          <label class="pilot__field">
+            <span>{t.name}</span>
+            <input name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" />
+          </label>
+          <label class="pilot__field">
+            <span>{t.company}</span>
+            <input name="company" type="text" required maxlength="160" autocomplete="organization" />
+          </label>
+          <label class="pilot__field">
+            <span>{t.email}</span>
+            <input name="email" type="email" required maxlength="254" autocomplete="email" />
+          </label>
+          <label class="pilot__field">
+            <span>{t.phone} <em>({t.optional})</em></span>
+            <input name="phone" type="tel" maxlength="40" autocomplete="tel" />
+          </label>
+          <label class="pilot__field">
+            <span>{t.country}</span>
+            <select name="country" required autocomplete="country">
+              <option value="">{t.countryPlaceholder}</option>
+              <option value={PILOT_FIRST_COUNTRY}>{countryName(PILOT_FIRST_COUNTRY)}</option>
+              <option disabled>──────────</option>
+              {others.map((c) => <option value={c.code}>{c.name}</option>)}
+            </select>
+          </label>
+          <label class="pilot__field">
+            <span>{t.teamSize} <em>({t.optional})</em></span>
+            <select name="teamSize">
+              <option value="">{t.teamSizePlaceholder}</option>
+              {TEAM_SIZES.map((size) => <option value={size}>{`${size.replace('-', '–')} ${t.people}`}</option>)}
+            </select>
+          </label>
+          <label class="pilot__field pilot__field--wide">
+            <span>{t.message} <em>({t.optional})</em></span>
+            <textarea name="message" rows="4" maxlength="4000" placeholder={t.messageHint}></textarea>
+          </label>
+        </div>
+        <!-- Honeypot: hidden from people and screen readers; a value means a bot (the API then sends nothing). -->
+        <div class="pilot__hp" aria-hidden="true">
+          <label>{t.honeypot}<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <p class="pilot__error" role="alert" data-pilot-error hidden></p>
+        <div class="pilot__actions">
+          <button class="btn btn--primary" type="submit" data-pilot-submit data-sending={t.sending}>{t.submit}</button>
+          <p class="pilot__or">{t.orEmail} <a class="link" href={`mailto:${email}`}>{email}</a></p>
+        </div>
+      </form>
+    </div>
+    <div class="pilot__body pilot__done" data-pilot-done hidden>
+      <h2 class="pilot__title" tabindex="-1" data-pilot-done-title>{t.doneTitle}</h2>
+      <p class="pilot__lead" data-pilot-done-line data-template={t.doneLine}></p>
+      <button class="btn btn--secondary" type="button" data-pilot-close>{t.doneClose}</button>
+    </div>
+  </div>
+  <template data-pilot-messages data-invalid={t.errorInvalid} data-limited={t.errorRateLimited} data-generic={t.errorGeneric}
+  ></template>
+</dialog>
+
+<script>
+  const ENDPOINT = '/api/v1/public/pilot-requests';
+  const dialog = document.querySelector<HTMLDialogElement>('dialog#pilot');
+  const form = dialog?.querySelector<HTMLFormElement>('[data-pilot-form]');
+  if (dialog && form && typeof dialog.showModal === 'function') {
+    const formWrap = dialog.querySelector<HTMLElement>('[data-pilot-form-wrap]')!;
+    const done = dialog.querySelector<HTMLElement>('[data-pilot-done]')!;
+    const doneLine = dialog.querySelector<HTMLElement>('[data-pilot-done-line]')!;
+    const errorBox = dialog.querySelector<HTMLElement>('[data-pilot-error]')!;
+    const submit = dialog.querySelector<HTMLButtonElement>('[data-pilot-submit]')!;
+    const messages = dialog.querySelector<HTMLElement>('[data-pilot-messages]')!.dataset;
+    const submitLabel = submit.textContent ?? '';
+    let opener: HTMLElement | null = null;
+
+    const reset = () => {
+      formWrap.hidden = false;
+      done.hidden = true;
+      errorBox.hidden = true;
+      for (const el of form.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
+    };
+
+    // Every pilot button: a mailto link without JavaScript, the dialog with it.
+    for (const a of document.querySelectorAll<HTMLElement>('[data-pilot-open]')) {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        opener = a;
+        if (!done.hidden) {
+          form.reset();
+          reset();
+        }
+        dialog.showModal();
+        form.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+      });
+    }
+    for (const b of dialog.querySelectorAll('[data-pilot-close]')) b.addEventListener('click', () => dialog.close());
+    // A click on the dim backdrop (the dialog element itself, outside the panel) closes it too.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+
+    const showError = (message: string | undefined) => {
+      errorBox.textContent = message ?? '';
+      errorBox.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.hidden = true;
+      for (const el of form.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
+      const body: Record<string, string> = { language: dialog.dataset.lang ?? 'en' };
+      for (const [key, value] of new FormData(form)) {
+        const text = String(value).trim();
+        if (text) body[key] = text;
+      }
+      submit.disabled = true;
+      submit.textContent = submit.dataset.sending ?? submitLabel;
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (res.ok) {
+          doneLine.textContent = (doneLine.dataset.template ?? '').replace('{{email}}', body.email ?? '');
+          formWrap.hidden = true;
+          done.hidden = false;
+          form.reset();
+          done.querySelector<HTMLElement>('[data-pilot-done-title]')?.focus();
+          return;
+        }
+        const payload = (await res.json().catch(() => null)) as { error?: { code?: string; fields?: Record<string, string> | null } } | null;
+        const code = payload?.error?.code;
+        if (code === 'VALIDATION_FAILED') {
+          const fields = Object.keys(payload?.error?.fields ?? {});
+          for (const name of fields) form.querySelector(`[name="${CSS.escape(name)}"]`)?.setAttribute('aria-invalid', 'true');
+          showError(messages.invalid);
+          form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        } else if (code === 'RATE_LIMITED') {
+          showError(messages.limited);
+        } else {
+          showError(messages.generic);
+        }
+      } catch {
+        showError(messages.generic);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = submitLabel;
+        // Disabling the button dropped focus to the page; bring it back into the dialog.
+        if (!formWrap.hidden && !dialog.contains(document.activeElement)) submit.focus();
+      }
+    });
+  }
+</script>

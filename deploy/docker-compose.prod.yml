@@ -78,6 +78,8 @@ services:
       WEB_URL: ${WEB_URL:-https://admin.edildy.com}
       SMTP_URL: ${SMTP_URL:?}
       MAIL_FROM: ${MAIL_FROM:-Edildy <no-reply@edildy.com>}
+      # Optional: an empty value counts as unset (the pilot form then fails with a logged error).
+      PILOT_REQUEST_EMAIL: ${PILOT_REQUEST_EMAIL:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       TRUST_PROXY: 'true'
       LOG_LEVEL: ${LOG_LEVEL:-info}

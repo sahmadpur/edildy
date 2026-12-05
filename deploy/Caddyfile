@@ -11,10 +11,20 @@
 }
 
 # The public landing page: static files served by the edildy-landing image (apps/landing/Dockerfile),
-# which sets the caching headers and compression itself.
+# which sets the caching headers and compression itself. /api goes to the API too, so the pilot request form
+# (POST /api/v1/public/pilot-requests) is same-origin and needs no CORS.
 {$SITE_SCHEME:https}://edildy.com {
 	header Strict-Transport-Security "max-age=31536000"
-	reverse_proxy landing:80
+	request_body /api/* {
+		max_size 64KB
+	}
+	handle /api/* {
+		# The API trusts one proxy hop (TRUST_PROXY) for the client IP used by the rate limits.
+		reverse_proxy api:3000
+	}
+	handle {
+		reverse_proxy landing:80
+	}
 }
 
 # The product: the API under /api, the web app (edildy-web image, SPA fallback) for everything else.

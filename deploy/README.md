@@ -5,7 +5,7 @@ The production stack, as designed in [the deployment plan](../docs/superpowers/s
 | File | Purpose |
 |---|---|
 | `docker-compose.prod.yml` | The services: `caddy` (edge proxy, HTTPS), `landing`, `web`, `api`, `postgres`, `seaweedfs`, and the one-offs `migrate` and `seaweedfs-init`. |
-| `Caddyfile` | The sites: `edildy.com` (landing, `www` redirects to it), `admin.edildy.com` (web + `/api`), `files.edildy.com` (S3 for presigned uploads). |
+| `Caddyfile` | The sites: `edildy.com` (landing + `/api` for its pilot request form, `www` redirects to it), `admin.edildy.com` (web + `/api`), `files.edildy.com` (S3 for presigned uploads). |
 | `.env.example` | The variables the compose file reads; copy to `.env` (mode 600). |
 | `bootstrap.sh` | One-time server setup: UTC, Docker, firewall, key-only SSH, `deploy` user, swap, cron. |
 | `deploy.sh` | Pull (or build) the images, back up the database, migrate, start, wait for health. |
@@ -54,6 +54,8 @@ unset PLATFORM_ADMIN_PASSWORD
 ```
 
 **Change a setting** (e.g. `SMTP_URL` once Resend is set up): edit `.env`, then `dc up -d api`.
+
+**Pilot requests:** the "Request a pilot" form on edildy.com posts to `/api/v1/public/pilot-requests` on the same origin (the `edildy.com` site in the `Caddyfile` sends `/api/*` to the API), and the API mails every request, from any country, to `PILOT_REQUEST_EMAIL` with the country in the subject and the sender as Reply-To. Set it in `.env`, then `dc up -d api`. While it is unset the form shows an error and `dc logs api` says `PILOT_REQUEST_EMAIL is not set`. Five requests per IP per hour (`RL_PILOT_IP_PER_HOUR`).
 
 **Restore a database dump:**
 

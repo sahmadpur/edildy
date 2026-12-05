@@ -11,8 +11,11 @@ export type LandingStrings = (typeof STRINGS)[Language];
 export const strings = (lang: Language): LandingStrings => STRINGS[lang];
 export const isLanguage = (value: string | undefined): value is Language => (LANGUAGES as readonly string[]).includes(value ?? '');
 
-/** The path of a page in a language: Azerbaijani lives at the root, the others under /en/ and /ru/. */
-export const localePath = (lang: Language, path = ''): string => (lang === 'az' ? `/${path}` : `/${lang}/${path}`);
+/** English, the default, lives at the root; the others under /az/ and /ru/. */
+export const DEFAULT_LANGUAGE: Language = 'en';
+
+/** The path of a page in a language: English at the root, the others under /az/ and /ru/. */
+export const localePath = (lang: Language, path = ''): string => (lang === DEFAULT_LANGUAGE ? `/${path}` : `/${lang}/${path}`);
 
 /** Where Login and Sign up go: the platform web app, from PLATFORM_URL. */
 export const platformUrl = (path: 'login'): string => `${PLATFORM_URL.replace(/\/$/, '')}/${path}`;
