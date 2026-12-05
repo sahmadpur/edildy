@@ -5,7 +5,7 @@ export default {
   create: 'Yarat',
   add: 'Əlavə et',
   edit: 'Düzəliş et',
-  deactivate: 'Ləğv et',
+  deactivate: 'Deaktiv et',
   reactivate: 'Bərpa et',
   active: 'Aktiv',
   inactive: 'Deaktiv',

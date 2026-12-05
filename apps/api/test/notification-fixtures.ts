@@ -12,6 +12,11 @@ import { ownerQuery } from './owner-db';
 import type { Api } from './scheduling-fixtures';
 
 /** An Android device row straight in the DB (owner connection). */
+/** Email notifications are off for new users (owner feedback of 5 Dec 2026, point 32); an email test opts the tenant in. */
+export async function emailOn(tenantId: string): Promise<void> {
+  await ownerQuery('update users set email_notifications = true where tenant_id = $1', [tenantId]);
+}
+
 export async function addDevice(tenantId: string, userId: string, token = `ExponentPushToken[${randomUUID()}]`): Promise<{ id: string; token: string }> {
   const id = uuidv7();
   await ownerQuery(

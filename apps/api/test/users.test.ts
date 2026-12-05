@@ -84,6 +84,24 @@ describe('users', () => {
     expect(wildcard.body.items).toHaveLength(0);
   });
 
+  it('lists deactivated people last, across pages too', async () => {
+    const { s, owner } = await verified();
+    const roleId = await roleIdOf(s.tenantId, 'worker');
+    const ids: string[] = [];
+    for (const name of ['Aysel', 'Bəhruz', 'Cavid']) ids.push((await owner.post('/api/v1/users/workers', { fullName: name, username: name.toLowerCase().replace(/[^a-z]/g, 'x'), roleId })).body.user.id);
+    await owner.post(`/api/v1/users/${ids[0]}/deactivate`);
+    const names: string[] = [];
+    let cursor: string | null = null;
+    do {
+      const res: { body: { items: { fullName: string }[]; nextCursor: string | null } } = await owner.get(`/api/v1/users?limit=1${cursor ? `&cursor=${cursor}` : ''}`);
+      names.push(...res.body.items.map((u) => u.fullName));
+      cursor = res.body.nextCursor;
+    } while (cursor);
+    expect(names.at(-1)).toBe('Aysel');
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toEqual(expect.arrayContaining(['Bəhruz', 'Cavid']));
+  });
+
   it('applies the manager site scope to reads and writes', async () => {
     const { s, owner } = await verified();
     const typeId = await siteTypeIdOf(s.tenantId);

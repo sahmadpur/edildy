@@ -36,7 +36,7 @@ function renderTree(nodes: SiteNode[], onToggleActive = vi.fn(), canAddChild?: (
 describe('SiteTree', () => {
   it('asks for confirmation before deactivating a site', async () => {
     const onToggleActive = renderTree([node('a', 'Alfa', true)]);
-    await userEvent.click(screen.getByRole('button', { name: 'Ləğv et' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Deaktiv et' }));
     expect(onToggleActive).not.toHaveBeenCalled();
     expect(
       screen.getByText('«Alfa» ləğv edilsin? İçindəki zona və bölmələr avtomatik dəyişməyəcək.'),
@@ -47,7 +47,7 @@ describe('SiteTree', () => {
 
   it('cancelling the confirmation keeps the site active', async () => {
     const onToggleActive = renderTree([node('a', 'Alfa', true)]);
-    await userEvent.click(screen.getByRole('button', { name: 'Ləğv et' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Deaktiv et' }));
     await userEvent.click(screen.getByRole('button', { name: 'İmtina et' }));
     expect(onToggleActive).not.toHaveBeenCalled();
   });
@@ -64,7 +64,7 @@ describe('SiteTree', () => {
     const alfa = screen.getByRole('treeitem', { name: 'Alfa' });
     expect(within(alfa).getByRole('treeitem', { name: 'Beta' })).toBeInTheDocument();
     expect(within(alfa).getAllByRole('button', { name: 'Düzəliş et' })[0]).toHaveTextContent('Düzəliş et');
-    expect(within(alfa).getAllByRole('button', { name: 'Ləğv et' })[0]).toHaveTextContent('Ləğv et');
+    expect(within(alfa).getAllByRole('button', { name: 'Deaktiv et' })[0]).toHaveTextContent('Deaktiv et');
   });
 
   it('puts an icon before each worded action and hides adding inside the lowest level (feedback 2026-11-27)', () => {
@@ -72,7 +72,7 @@ describe('SiteTree', () => {
     renderTree([{ ...node('a', 'Alfa', true), children: [child] }], vi.fn(), (n) => n.id === 'a');
     const alfa = screen.getByRole('treeitem', { name: 'Alfa' });
     const beta = within(alfa).getByRole('treeitem', { name: 'Beta' });
-    for (const name of ['Zona / bölmə', 'Düzəliş et', 'Köçür', 'Ləğv et']) {
+    for (const name of ['Zona / bölmə', 'Düzəliş et', 'Köçür', 'Deaktiv et']) {
       const button = within(alfa).getAllByRole('button', { name })[0]!;
       expect(button).toHaveTextContent(name);
       expect(button.querySelector('svg')).not.toBeNull();

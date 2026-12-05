@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { type Page, secretSchemaFor, type UserDto, type UserWithSecret } from '@edildy/contracts';
-import { and, asc, eq, gt, ilike, inArray, or, type SQL, sql } from 'drizzle-orm';
+import { and, asc, eq, ilike, inArray, or, type SQL, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { CredentialService } from '../auth/credential.service';
 import { PasswordHasher } from '../auth/crypto/password-hasher';
@@ -46,10 +46,17 @@ export class UsersService {
       const like = `%${escapeLike(q.q)}%`;
       conditions.push(or(ilike(users.fullName, like), ilike(users.username, like), ilike(users.email, like)));
     }
-    if (q.cursor) conditions.push(gt(users.id, q.cursor));
+    // Deactivated people last (owner feedback of 5 Dec 2026, point 19), so the order is (deactivated, id). The cursor stays
+    // the last user's id; its place in that order comes from that user's own status.
+    const deactivated = sql<boolean>`(${users.status} = 'deactivated')`;
+    if (q.cursor) {
+      conditions.push(
+        sql`(${deactivated}, ${users.id}) > ((select u.status = 'deactivated' from users u where u.id = ${q.cursor}), ${q.cursor}::uuid)`,
+      );
+    }
     const rows = await selectUsers(this.db.tx())
       .where(and(...conditions))
-      .orderBy(asc(users.id))
+      .orderBy(asc(deactivated), asc(users.id))
       .limit(q.limit + 1);
     const items = rows.slice(0, q.limit).map(toUserDto);
     return { items, nextCursor: rows.length > q.limit ? items[items.length - 1]!.id : null };

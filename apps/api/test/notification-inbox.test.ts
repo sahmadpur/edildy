@@ -81,14 +81,14 @@ describe('inbox, preferences and push devices', () => {
     expect((await w.workers[1].api.get('/api/v1/me/notifications/unread-count')).body).toEqual({ count: 1 });
   });
 
-  it('switches email notifications for the caller only, and reports them on GET /me', async () => {
+  it('switches email notifications (off for new users) for the caller only, and reports them on GET /me', async () => {
     const w = await taskWorld(t);
-    expect((await w.manager.api.get('/api/v1/me')).body.user.emailNotifications).toBe(true);
-    const res = await w.manager.api.patch('/api/v1/me/preferences', { emailNotifications: false });
-    expect(res.status).toBe(200);
-    expect(res.body).toEqual({ emailNotifications: false, locale: null });
     expect((await w.manager.api.get('/api/v1/me')).body.user.emailNotifications).toBe(false);
-    expect((await w.owner.get('/api/v1/me')).body.user.emailNotifications).toBe(true);
+    const res = await w.manager.api.patch('/api/v1/me/preferences', { emailNotifications: true });
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ emailNotifications: true, locale: null });
+    expect((await w.manager.api.get('/api/v1/me')).body.user.emailNotifications).toBe(true);
+    expect((await w.owner.get('/api/v1/me')).body.user.emailNotifications).toBe(false);
     // A worker without an email address can still set it; it has no effect.
     expect((await w.workers[0].api.patch('/api/v1/me/preferences', { emailNotifications: false })).body).toEqual({ emailNotifications: false, locale: null });
     expect((await w.workers[0].api.patch('/api/v1/me/preferences', {})).status).toBe(400);
@@ -99,7 +99,7 @@ describe('inbox, preferences and push devices', () => {
     expect((await w.manager.api.get('/api/v1/me')).body.user.locale).toBeNull();
     const res = await w.manager.api.patch('/api/v1/me/preferences', { locale: 'ru' });
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ emailNotifications: true, locale: 'ru' });
+    expect(res.body).toEqual({ emailNotifications: false, locale: 'ru' });
     expect((await w.manager.api.get('/api/v1/me')).body.user.locale).toBe('ru');
     expect((await w.manager.api.patch('/api/v1/me/preferences', { emailNotifications: false })).body).toEqual({ emailNotifications: false, locale: 'ru' });
     expect((await w.manager.api.patch('/api/v1/me/preferences', { locale: null })).body).toEqual({ emailNotifications: false, locale: null });

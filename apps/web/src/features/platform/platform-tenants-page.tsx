@@ -15,19 +15,17 @@ import { errorText } from '@/lib/errors';
 import { STATE_BADGE } from '@/features/subscription/subscription-tab';
 import { CreateTenantDialog } from './create-tenant-dialog';
 import { platformApi, platformSession, usePlatformAdmin } from './platform-session';
-import { TenantSubscriptionDialog } from './tenant-subscription-dialog';
 import { useLocale } from '@/lib/i18n';
 
 interface TableProps {
   tenants: PlatformTenantDto[];
-  onSubscription: (id: string) => void;
   onSuspend: (id: string) => Promise<void> | void;
   onReactivate: (id: string) => Promise<void> | void;
   onOpenChecklists: (id: string) => void;
   onOpen: (id: string) => void;
 }
 
-export function PlatformTenantsTable({ tenants, onSubscription, onSuspend, onReactivate, onOpenChecklists, onOpen }: TableProps) {
+export function PlatformTenantsTable({ tenants, onSuspend, onReactivate, onOpenChecklists, onOpen }: TableProps) {
   const { t } = useTranslation();
   const locale = useLocale();
   return (
@@ -57,12 +55,8 @@ export function PlatformTenantsTable({ tenants, onSubscription, onSuspend, onRea
             <TableCell className="tabular-nums">{tn.orgCode}</TableCell>
             <TableCell>{tn.userCount}</TableCell>
             <TableCell>
-              <span className="flex items-center gap-2 whitespace-nowrap">
-                <span className="font-medium">{t(`subscription.plans.${tn.plan}`)}</span>
-                <Button variant="outline" size="sm" onClick={() => onSubscription(tn.id)}>
-                  {t('platform.org.changePlan')}
-                </Button>
-              </span>
+              {/* The plan is changed on the tenant's own page, not from the list (owner feedback of 5 Dec 2026, point 23). */}
+              <span className="font-medium whitespace-nowrap">{t(`subscription.plans.${tn.plan}`)}</span>
             </TableCell>
             <TableCell>
               <span className="flex items-center gap-2">
@@ -111,7 +105,6 @@ export function PlatformTenantsPage() {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [creating, setCreating] = useState(false);
-  const [editing, setEditing] = useState<string | null>(null);
   const q = useDeferredValue(search.trim());
   const tenants = useQuery({
     queryKey: ['platform', 'tenants', q],
@@ -145,7 +138,6 @@ export function PlatformTenantsPage() {
       />
       <PlatformTenantsTable
         tenants={tenants.data ?? []}
-        onSubscription={setEditing}
         onSuspend={(id) => act(() => platformApi.tenants.suspend(id))}
         onReactivate={(id) => act(() => platformApi.tenants.reactivate(id))}
         onOpen={(id) => void navigate({ to: `/platform/tenants/${id}` as '/platform/tenants' })}
@@ -160,17 +152,6 @@ export function PlatformTenantsPage() {
             setCreating(false);
             toast.success(t('platform.create.created'));
             void qc.invalidateQueries({ queryKey: ['platform', 'tenants'] });
-          }}
-        />
-      )}
-      {editing && (
-        <TenantSubscriptionDialog
-          tenantId={editing}
-          onClose={() => setEditing(null)}
-          onSaved={() => {
-            setEditing(null);
-            toast.success(t('platform.subscription.saved'));
-            void qc.invalidateQueries({ queryKey: ['platform'] });
           }}
         />
       )}

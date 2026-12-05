@@ -33,8 +33,8 @@ afterEach(async () => {
 describe('LanguageMenu', () => {
   it('switches the UI language and keeps the choice on this browser only while signed out', async () => {
     renderWithProviders(<LanguageMenu />);
-    await userEvent.click(screen.getByRole('button', { name: /Azərbaycan dili/ }));
-    await userEvent.click(await screen.findByRole('menuitem', { name: 'English' }));
+    await userEvent.click(screen.getByRole('button', { name: /: AZ/ }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'EN' }));
     await waitFor(() => expect(i18n.language).toBe('en'));
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
     expect(mocks.update).not.toHaveBeenCalled();
@@ -44,8 +44,8 @@ describe('LanguageMenu', () => {
     mocks.state.current = { status: 'authenticated', me };
     mocks.update.mockResolvedValue({ emailNotifications: true, locale: 'ru' });
     renderWithProviders(<LanguageMenu />);
-    await userEvent.click(screen.getByRole('button', { name: /Azərbaycan dili/ }));
-    await userEvent.click(await screen.findByRole('menuitem', { name: 'Русский' }));
+    await userEvent.click(screen.getByRole('button', { name: /: AZ/ }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'RU' }));
     await waitFor(() => expect(mocks.update).toHaveBeenCalledWith({ locale: 'ru' }));
     await waitFor(() => expect(mocks.setMe).toHaveBeenCalledWith({ ...me, user: { ...me.user, locale: 'ru' } }));
     expect(i18n.language).toBe('ru');
@@ -55,8 +55,8 @@ describe('LanguageMenu', () => {
     mocks.state.current = { status: 'authenticated', me };
     mocks.update.mockRejectedValue(new Error('offline'));
     renderWithProviders(<LanguageMenu />);
-    await userEvent.click(screen.getByRole('button', { name: /Azərbaycan dili/ }));
-    await userEvent.click(await screen.findByRole('menuitem', { name: 'English' }));
+    await userEvent.click(screen.getByRole('button', { name: /: AZ/ }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'EN' }));
     await waitFor(() => expect(mocks.update).toHaveBeenCalled());
     expect(i18n.language).toBe('en');
     expect(mocks.setMe).not.toHaveBeenCalled();

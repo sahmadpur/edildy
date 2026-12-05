@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeSchedule, type Translate } from './scheduling-describe.js';
+import { describeSchedule, intervalWord, type Translate } from './scheduling-describe.js';
 
 /** Echoes the key and its variables, so the test pins exactly which strings are asked for. */
 const t: Translate = (key, vars) => (vars ? `${key}(${Object.entries(vars).map(([k, v]) => `${k}=${v}`).join(';')})` : key);
@@ -35,5 +35,14 @@ describe('describeSchedule', () => {
       'scheduling.summary.dates(count=2), scheduling.summary.shift(shift=Səhər)',
     );
     expect(describeSchedule({ kind: 'daily', every: 1, ...r0 }, { mode: 'anytime' }, null, t)).toBe('scheduling.summary.daily, scheduling.summary.anytime');
+  });
+});
+
+describe('intervalWord (owner feedback of 5 Dec 2026, point 18)', () => {
+  const words: Translate = (key) => ({ 'scheduling.numbers.2': 'İki', 'scheduling.numbers.21': 'İyirmi bir' })[key] ?? key;
+  it('uses the locale word, and digits where the locale has none', () => {
+    expect(intervalWord(2, words)).toBe('İki');
+    expect(intervalWord(21, words)).toBe('İyirmi bir');
+    expect(intervalWord(120, words)).toBe('120');
   });
 });

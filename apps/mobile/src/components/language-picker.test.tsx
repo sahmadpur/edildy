@@ -25,41 +25,41 @@ afterEach(async () => {
 describe('LanguagePicker', () => {
   it('lists the three languages in their own names with Azerbaijani selected', async () => {
     await render(<LanguagePicker />);
-    expect(screen.getByRole('radio', { name: 'Azərbaycan dili' }).props.accessibilityState.selected).toBe(true);
-    expect(screen.getByRole('radio', { name: 'English' }).props.accessibilityState.selected).toBe(false);
-    expect(screen.getByRole('radio', { name: 'Русский' })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'AZ' }).props.accessibilityState.selected).toBe(true);
+    expect(screen.getByRole('radio', { name: 'EN' }).props.accessibilityState.selected).toBe(false);
+    expect(screen.getByRole('radio', { name: 'RU' })).toBeTruthy();
   });
 
   it('flags variant shows only the flag but still names the language for assistive tech', async () => {
     await render(<LanguagePicker variant="flags" />);
-    const az = screen.getByRole('radio', { name: 'Azərbaycan dili' });
+    const az = screen.getByRole('radio', { name: 'AZ' });
     expect(az.props.accessibilityState.selected).toBe(true);
     expect(screen.getByText('🇦🇿')).toBeTruthy();
-    expect(screen.queryByText('English')).toBeNull();
-    fireEvent.press(screen.getByRole('radio', { name: 'English' }));
+    expect(screen.queryByText('EN')).toBeNull();
+    fireEvent.press(screen.getByRole('radio', { name: 'EN' }));
     await waitFor(() => expect(i18n.language).toBe('en'));
   });
 
   it('dropdown variant shows the current flag and opens a menu of flags with names', async () => {
     await render(<LanguagePicker variant="dropdown" />);
-    const trigger = screen.getByRole('button', { name: 'Dil: Azərbaycan dili' });
+    const trigger = screen.getByRole('button', { name: 'Dil: AZ' });
     expect(screen.getByText('🇦🇿')).toBeTruthy();
-    expect(screen.queryByRole('radio', { name: 'English' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'EN' })).toBeNull();
     await fireEvent.press(trigger);
-    expect(screen.getByRole('radio', { name: 'Azərbaycan dili' }).props.accessibilityState.selected).toBe(true);
-    expect(screen.getByText('Русский')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('radio', { name: 'English' }));
+    expect(screen.getByRole('radio', { name: 'AZ' }).props.accessibilityState.selected).toBe(true);
+    expect(screen.getByText('RU')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('radio', { name: 'EN' }));
     await waitFor(() => expect(i18n.language).toBe('en'));
-    await waitFor(() => expect(screen.queryByRole('radio', { name: 'English' })).toBeNull());
-    expect(screen.getByRole('button', { name: 'Language: English' })).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole('radio', { name: 'EN' })).toBeNull());
+    expect(screen.getByRole('button', { name: 'Language: EN' })).toBeTruthy();
     expect(await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
   });
 
   it('switches the UI language and stores the choice on the phone', async () => {
     await render(<LanguagePicker />);
-    fireEvent.press(screen.getByRole('radio', { name: 'English' }));
+    fireEvent.press(screen.getByRole('radio', { name: 'EN' }));
     await waitFor(() => expect(i18n.language).toBe('en'));
-    expect(screen.getByRole('radio', { name: 'English' }).props.accessibilityState.selected).toBe(true);
+    expect(screen.getByRole('radio', { name: 'EN' }).props.accessibilityState.selected).toBe(true);
     expect(await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
     expect(mockUpdate).not.toHaveBeenCalled();
   });
@@ -70,7 +70,7 @@ describe('LanguagePicker while signed in', () => {
     mockState.current = { status: 'authenticated', me: { user: { id: 'u1', locale: null } } };
     mockUpdate.mockResolvedValue({ emailNotifications: true, locale: 'ru' });
     await render(<LanguagePicker />);
-    fireEvent.press(screen.getByRole('radio', { name: 'Русский' }));
+    fireEvent.press(screen.getByRole('radio', { name: 'RU' }));
     await waitFor(() => expect(mockUpdate).toHaveBeenCalledWith({ locale: 'ru' }));
     await waitFor(() => expect(mockPatchUser).toHaveBeenCalledWith({ locale: 'ru' }, 'u1'));
     expect(i18n.language).toBe('ru');
@@ -80,7 +80,7 @@ describe('LanguagePicker while signed in', () => {
     mockState.current = { status: 'authenticated', me: { user: { id: 'u1', locale: null } } };
     mockUpdate.mockRejectedValue(new Error('offline'));
     await render(<LanguagePicker />);
-    fireEvent.press(screen.getByRole('radio', { name: 'English' }));
+    fireEvent.press(screen.getByRole('radio', { name: 'EN' }));
     await waitFor(() => expect(mockUpdate).toHaveBeenCalled());
     expect(i18n.language).toBe('en');
     expect(mockPatchUser).not.toHaveBeenCalled();

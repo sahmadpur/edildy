@@ -2,7 +2,7 @@ import { type ProblemReportDto, problemReportState, type ProblemReportStateFilte
 import { and, asc, eq, getTableColumns, inArray, isNotNull, isNull, ne, or, type SQL, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import type { Executor } from '../db/db.service';
-import { problemReportMedia, problemReports, sites, tasks, users } from '../db/schema';
+import { problemReportMedia, problemReports, problemReportViews, sites, tasks, users } from '../db/schema';
 
 const reporter = alias(users, 'reporter');
 const closer = alias(users, 'closer');
@@ -48,9 +48,22 @@ export function stateFilter(state: ProblemReportStateFilter): SQL {
   }
 }
 
-/** DTOs for a page of rows, with each report's media (kind and upload status) in capture order. */
-export async function toProblemReportDtos(tx: Executor, rows: ProblemReportJoinedRow[]): Promise<ProblemReportDto[]> {
+/**
+ * DTOs for a page of rows, with each report's media (kind and upload status) in capture order. With `viewerId`, each also
+ * says whether that user has opened it (point 13 of 5 Dec 2026).
+ */
+export async function toProblemReportDtos(tx: Executor, rows: ProblemReportJoinedRow[], viewerId?: string): Promise<ProblemReportDto[]> {
   if (!rows.length) return [];
+  const seenIds = viewerId
+    ? new Set(
+        (
+          await tx
+            .select({ reportId: problemReportViews.reportId })
+            .from(problemReportViews)
+            .where(and(eq(problemReportViews.userId, viewerId), inArray(problemReportViews.reportId, rows.map((x) => x.r.id))))
+        ).map((v) => v.reportId),
+      )
+    : null;
   const media = await tx
     .select({ id: problemReportMedia.id, reportId: problemReportMedia.reportId, kind: problemReportMedia.kind, status: problemReportMedia.status })
     .from(problemReportMedia)
@@ -73,6 +86,7 @@ export async function toProblemReportDtos(tx: Executor, rows: ProblemReportJoine
     closedAt: r.closedAt?.toISOString() ?? null,
     closedBy: r.closedByUserId ? { id: r.closedByUserId, fullName: closedByName ?? '' } : null,
     closeComment: r.closeComment,
+    ...(seenIds ? { seen: r.reporterUserId === viewerId || seenIds.has(r.id) } : {}),
   }));
 }
 

@@ -45,7 +45,7 @@ function withPreferenceDefaults(raw: unknown): unknown {
   if (typeof user !== 'object' || user === null) return raw;
   return {
     ...raw,
-    user: { emailNotifications: true, locale: null, ...user },
+    user: { emailNotifications: false, locale: null, ...user },
     ...(typeof tenant === 'object' && tenant !== null ? { tenant: { subscription: LEGACY_SUBSCRIPTION, ...tenant } } : {}),
   };
 }

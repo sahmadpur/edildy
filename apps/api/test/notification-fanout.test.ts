@@ -8,7 +8,7 @@ import { JobsService } from '../src/scheduling/jobs.service';
 import { OccurrenceJobs } from '../src/scheduling/occurrence-jobs';
 import { createTestApp, type TestApp } from './app';
 import { FakeClock } from './fake-clock';
-import { addDevice, deliveriesOf, eventRows, fanOutAll, inboxOf, staffAt } from './notification-fixtures';
+import { addDevice, deliveriesOf, eventRows, fanOutAll, inboxOf, staffAt, emailOn } from './notification-fixtures';
 import { ownerQuery } from './owner-db';
 import { createAssignment, MONDAY_0800, occurrenceRows, schedulingWorld } from './scheduling-fixtures';
 import { closedRunWithProblems, createTask, newTaskBody, taskWorld } from './task-fixtures';
@@ -72,6 +72,7 @@ describe('notification fan-out', () => {
     const w = run.w;
     const here = await staffAt(t, w.s.tenantId, w.owner, 'manager', [w.siteId], 'Menecer 1');
     const admin = await staffAt(t, w.s.tenantId, w.owner, 'admin', [], 'Admin');
+    await emailOn(w.s.tenantId);
     await ownerQuery('update users set email_notifications = false where id = $1', [admin.id]);
     // checklist.assigned, the two problems and checklist.completed.
     expect((await fanOutAll(t, w.s.tenantId)).sort()).toEqual(['fanned_out', 'fanned_out', 'fanned_out', 'fanned_out']);
@@ -122,6 +123,7 @@ describe('notification fan-out', () => {
   it('fans a manual message out to the sender’s targets with email when asked', async () => {
     const w = await taskWorld(t);
     await ownerQuery("update users set email = $2 where id = $1", [w.workers[0].id, `isci1-${w.s.tenantId}@example.az`]);
+    await emailOn(w.s.tenantId);
     const payload = { title: 'Diqqət', body: 'Sabah iclas var.', userIds: [], teamIds: [w.teamId], siteIds: [], email: true };
     await t.app.get(DbService).withTenant(w.s.tenantId, w.s.ownerId, () => t.app.get(NotificationEvents).create('manual', payload, w.s.ownerId));
     expect(await fanOutAll(t, w.s.tenantId)).toEqual(['fanned_out']);

@@ -1,5 +1,6 @@
 import type { RoleDto } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
+import { LockIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -46,13 +47,15 @@ export function RolesPanel() {
                 key={role.id}
                 type="button"
                 onClick={() => setSelected(role)}
-                className={`hover:bg-muted flex items-center justify-between rounded-md px-3 py-2 text-left ${selected !== 'new' && selected?.id === role.id ? 'bg-muted' : ''}`}
+                className={`hover:bg-muted grid gap-1 rounded-md px-3 py-2 text-left ${selected !== 'new' && selected?.id === role.id ? 'bg-muted' : ''}`}
               >
-                <span className={role.active ? '' : 'text-muted-foreground line-through'}>
+                <span className={`flex items-center gap-1.5 font-semibold ${role.active ? '' : 'text-muted-foreground line-through'}`}>
+                  {!role.editable && <LockIcon aria-hidden className="text-muted-foreground size-3.5" />}
                   {roleDisplayName(t, role)}
                 </span>
-                <span className="flex items-center gap-2">
-                  {role.systemKey && <Badge variant="outline">{t('roles.system')}</Badge>}
+                <span className="flex flex-wrap items-center gap-2">
+                  {!role.editable && <Badge variant="outline">{t('roles.notEditable')}</Badge>}
+                  {role.systemKey && role.editable && <Badge variant="outline">{t('roles.system')}</Badge>}
                   <span className="text-muted-foreground text-xs">
                     {t('roles.users', { count: role.userCount })}
                   </span>

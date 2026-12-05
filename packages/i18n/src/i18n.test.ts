@@ -1018,3 +1018,13 @@ describe('server-side language', () => {
     }
   });
 });
+
+describe('interval words (owner feedback of 5 Dec 2026, point 18)', () => {
+  it('says the Azerbaijani intervals in words', () => {
+    expect(az.scheduling.numbers['2']).toBe('İki');
+    expect(az.scheduling.numbers['21']).toBe('İyirmi bir');
+    expect(az.scheduling.numbers['90']).toBe('Doxsan');
+    expect(en.scheduling.numbers['42']).toBe('forty-two');
+    expect(az.scheduling.summary.everyNDays.replace('{{n}}', az.scheduling.numbers['2'])).toBe('İki gündən bir');
+  });
+});

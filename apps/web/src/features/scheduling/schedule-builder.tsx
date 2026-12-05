@@ -1,6 +1,7 @@
 import {
   FIXED_MAX_TIMES,
   formatShiftRanges,
+  intervalWord,
   isoWeekday,
   minutesToTime,
   REPEAT_MAX_WINDOWS,
@@ -167,23 +168,45 @@ interface RecurrenceEditorProps {
   disabled?: boolean;
 }
 
+/** The intervals the select offers: up to 30 days, 12 weeks or 12 months, plus a longer one an older assignment already has. */
+const EVERY_LIMIT = { daily: 30, weekly: 12, monthly: 12 } as const;
+function everyChoices(kind: keyof typeof EVERY_LIMIT, current: number): number[] {
+  const list = Array.from({ length: EVERY_LIMIT[kind] }, (_, i) => i + 1);
+  return current > EVERY_LIMIT[kind] ? [...list, current] : list;
+}
+
 export function RecurrenceEditor({ value, onChange, today, disabled }: RecurrenceEditorProps) {
   const { t } = useTranslation();
   const id = useId();
   const everyLabel = { daily: 'everyDays', weekly: 'everyWeeks', monthly: 'everyMonths' } as const;
-  const maxEvery = { daily: 365, weekly: 52, monthly: 12 } as const;
   return (
     // No visible "Cədvəl" heading any more (feedback 2026-11-08); the fieldset keeps it as its accessible name.
     <fieldset className="grid gap-3" disabled={disabled} aria-label={t('scheduling.assignments.schedule')}>
-      <div className="grid gap-1.5">
-        <Label htmlFor={`${id}-kind`}>{t('scheduling.builder.kind')}</Label>
-        <NativeSelect id={`${id}-kind`} value={value.kind} onChange={(e) => onChange(defaultRecurrence(e.target.value as RecurrenceKind, today))}>
-          {RECURRENCE_KINDS.map((k) => (
-            <option key={k} value={k}>
-              {t(`scheduling.builder.kinds.${k}`)}
-            </option>
-          ))}
-        </NativeSelect>
+      {/* Təkrarlanma and the interval share one row (owner feedback of 5 Dec 2026, point 17). */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-1.5">
+          <Label htmlFor={`${id}-kind`}>{t('scheduling.builder.kind')}</Label>
+          <NativeSelect id={`${id}-kind`} value={value.kind} onChange={(e) => onChange(defaultRecurrence(e.target.value as RecurrenceKind, today))}>
+            {RECURRENCE_KINDS.map((k) => (
+              <option key={k} value={k}>
+                {t(`scheduling.builder.kinds.${k}`)}
+              </option>
+            ))}
+          </NativeSelect>
+        </div>
+        {(value.kind === 'daily' || value.kind === 'weekly' || value.kind === 'monthly') && (
+          // The interval as words, "İki gündən bir" (point 18); an older, longer interval stays listed.
+          <div className="grid gap-1.5">
+            <Label htmlFor={`${id}-every`}>{t(`scheduling.builder.${everyLabel[value.kind]}`)}</Label>
+            <NativeSelect id={`${id}-every`} value={String(value.every)} onChange={(e) => onChange({ ...value, every: Number(e.target.value) })}>
+              {everyChoices(value.kind, value.every).map((n) => (
+                <option key={n} value={n}>
+                  {n === 1 ? t(`scheduling.builder.kinds.${value.kind}`) : t(`scheduling.builder.everyOption.${value.kind}`, { n: intervalWord(n, t) })}
+                </option>
+              ))}
+            </NativeSelect>
+          </div>
+        )}
       </div>
 
       {value.kind === 'once' && <DateField id={`${id}-date`} label={t('scheduling.builder.date')} value={value.date} onChange={(date) => date && onChange({ ...value, date })} />}
@@ -193,14 +216,6 @@ export function RecurrenceEditor({ value, onChange, today, disabled }: Recurrenc
 
       {(value.kind === 'daily' || value.kind === 'weekly' || value.kind === 'monthly') && (
         <>
-          <NumberField
-            id={`${id}-every`}
-            label={t(`scheduling.builder.${everyLabel[value.kind]}`)}
-            value={value.every}
-            min={1}
-            max={maxEvery[value.kind]}
-            onChange={(every) => onChange({ ...value, every })}
-          />
           {value.kind === 'weekly' && (
             <fieldset className="grid gap-2">
               <legend className="text-sm font-medium">{t('scheduling.builder.weekdays')}</legend>

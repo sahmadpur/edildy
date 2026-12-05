@@ -41,6 +41,13 @@ export class ProblemReportsController {
     return this.queries.detail(p, id);
   }
 
+  /** The caller opened the report, so it stops showing bold in their list (owner feedback of 5 Dec 2026, point 13). */
+  @Post(':id/seen')
+  @HttpCode(204)
+  markSeen(@CurrentPrincipal() p: Principal, @Param('id', ParseIdPipe) id: string): Promise<void> {
+    return this.queries.markSeen(p, id);
+  }
+
   @Post()
   @ApiCreatedResponse({ type: ProblemReportResponse })
   create(@CurrentPrincipal() p: Principal, @Body() body: CreateProblemReportDto): Promise<ProblemReportDto> {

@@ -12,8 +12,8 @@ export * from './format.js';
 export const LANGUAGES = ['az', 'en', 'ru'] as const;
 export type Language = (typeof LANGUAGES)[number];
 export const DEFAULT_LOCALE: Language = 'az';
-/** Each language's name in itself, which is how a selector should list them. */
-export const LANGUAGE_NAMES: Record<Language, string> = { az: 'Azərbaycan dili', en: 'English', ru: 'Русский' };
+/** Each language as its code, which is how a selector lists them (owner feedback of 5 Dec 2026: "az en ru"). */
+export const LANGUAGE_NAMES: Record<Language, string> = { az: 'AZ', en: 'EN', ru: 'RU' };
 /** Each language's flag, for a picker that shows no words (the mobile profile). */
 export const LANGUAGE_FLAGS: Record<Language, string> = { az: '🇦🇿', en: '🇬🇧', ru: '🇷🇺' };
 

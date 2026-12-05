@@ -81,6 +81,11 @@ export const problemReportDtoSchema = z.object({
   closedAt: isoDateTimeSchema.nullable(),
   closedBy: userRefSchema.nullable(),
   closeComment: z.string().nullable(),
+  /**
+   * Whether the caller has opened it (owner feedback of 5 Dec 2026, point 13); the reporter has always seen their own.
+   * Only the list and detail routes fill it, for the caller; synced copies and task cards leave it out.
+   */
+  seen: z.boolean().optional(),
 });
 export type ProblemReportDto = z.infer<typeof problemReportDtoSchema>;
 

@@ -11,7 +11,7 @@ import { tickOptions } from '@/test/multi-select';
 const mocks = vi.hoisted(() => ({
   canManageTasks: { current: true },
   api: {
-    problemReports: { list: vi.fn(), close: vi.fn(), get: vi.fn() },
+    problemReports: { list: vi.fn(), close: vi.fn(), get: vi.fn(), markSeen: vi.fn() },
     sites: { list: vi.fn() },
     tasks: { create: vi.fn(), assignees: vi.fn() },
   },
@@ -38,6 +38,19 @@ beforeEach(() => {
 const REPORT_CLOSED = '2026-11-02T06:00:00.000Z';
 
 describe('ReportsTab (2026-11-06 design §8)', () => {
+  it('shows an unseen report bold until its row is clicked, and marks it seen once (point 13, 5 Dec 2026)', async () => {
+    mocks.api.problemReports.list.mockResolvedValue({ items: [problemReportDto({ seen: false }), problemReportDto({ id: 'r2', text: 'Lampa yanmır', seen: true })], nextCursor: null });
+    mocks.api.problemReports.markSeen.mockResolvedValue(undefined);
+    renderWithRouter(<ReportsTab />);
+    const unseen = (await screen.findAllByRole('row')).find((r) => r.getAttribute('data-unseen') === 'true')!;
+    expect(unseen).toHaveClass('font-semibold');
+    expect(screen.getByText('Lampa yanmır').closest('tr')).not.toHaveClass('font-semibold');
+    await userEvent.click(within(unseen).getAllByRole('cell')[0]!);
+    await waitFor(() => expect(unseen).not.toHaveClass('font-semibold'));
+    expect(mocks.api.problemReports.markSeen).toHaveBeenCalledTimes(1);
+    expect(mocks.api.problemReports.markSeen).toHaveBeenCalledWith(problemReportDto().id);
+  });
+
   it('a deep link to a closed report switches the state filter to closed and highlights the row', async () => {
     const closed = problemReportDto({ id: 'r9', text: 'Köhnə problem', state: 'closed', closedAt: REPORT_CLOSED, closedBy: { id: 'mgr', fullName: 'Leyla' }, closeComment: 'Dəyişdirildi' });
     mocks.api.problemReports.get.mockResolvedValue(closed);

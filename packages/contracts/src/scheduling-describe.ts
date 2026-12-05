@@ -10,6 +10,16 @@ const weekdayList = (days: number[], t: Translate): string =>
     .map((d) => t(`scheduling.weekdaysShort.${d}`))
     .join(', ');
 
+/**
+ * An interval as a word, e.g. "İki" (owner feedback of 5 Dec 2026, point 18), from the locale's `scheduling.numbers`; a
+ * number the locale has no word for stays digits.
+ */
+export function intervalWord(n: number, t: Translate): string {
+  const key = `scheduling.numbers.${n}`;
+  const word = t(key);
+  return word === key ? String(n) : word;
+}
+
 function describeDays(r: Recurrence, t: Translate): string {
   switch (r.kind) {
     case 'once':
@@ -17,11 +27,11 @@ function describeDays(r: Recurrence, t: Translate): string {
     case 'dates':
       return t('scheduling.summary.dates', { count: r.dates.length });
     case 'daily':
-      return r.every === 1 ? t('scheduling.summary.daily') : t('scheduling.summary.everyNDays', { n: r.every });
+      return r.every === 1 ? t('scheduling.summary.daily') : t('scheduling.summary.everyNDays', { n: intervalWord(r.every, t) });
     case 'weekly':
       return r.every === 1
         ? t('scheduling.summary.weekly', { days: weekdayList(r.weekdays, t) })
-        : t('scheduling.summary.everyNWeeks', { n: r.every, days: weekdayList(r.weekdays, t) });
+        : t('scheduling.summary.everyNWeeks', { n: intervalWord(r.every, t), days: weekdayList(r.weekdays, t) });
     case 'monthly': {
       const day =
         'dayOfMonth' in r.by
@@ -30,7 +40,7 @@ function describeDays(r: Recurrence, t: Translate): string {
               nth: t(`scheduling.nth.${r.by.nth === -1 ? 'last' : r.by.nth}`),
               weekday: t(`scheduling.weekdays.${r.by.weekday}`),
             });
-      return r.every === 1 ? t('scheduling.summary.monthly', { day }) : t('scheduling.summary.everyNMonths', { n: r.every, day });
+      return r.every === 1 ? t('scheduling.summary.monthly', { day }) : t('scheduling.summary.everyNMonths', { n: intervalWord(r.every, t), day });
     }
   }
 }
