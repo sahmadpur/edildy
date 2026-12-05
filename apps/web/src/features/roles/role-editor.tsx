@@ -1,4 +1,4 @@
-import { DATA_SCOPES, type DataScope, type PermissionCatalog, type PermissionKey, type RoleDto } from '@edildy/contracts';
+import { DATA_SCOPES, type DataScope, type PermissionCatalog, type PermissionKey, type RoleDto, SYSTEM_ROLE_EXCLUDED } from '@edildy/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Field } from '@/components/field';
@@ -67,7 +67,7 @@ export function RoleEditor({ role, catalog, held, canManage, onSave, onToggleAct
       </div>
       <div className="grid gap-2">
         <span className="text-sm font-medium">{t('roles.permissions')}</span>
-        <PermissionGrid catalog={catalog} value={draft.permissions} onChange={(permissions) => setDraft({ ...draft, permissions })} held={held} disabled={locked} />
+        <PermissionGrid catalog={catalog} value={draft.permissions} onChange={(permissions) => setDraft({ ...draft, permissions })} held={held} disabled={locked} excluded={(role?.systemKey && SYSTEM_ROLE_EXCLUDED[role.systemKey]) || []} />
       </div>
       <FormError message={error} />
       {!locked && (

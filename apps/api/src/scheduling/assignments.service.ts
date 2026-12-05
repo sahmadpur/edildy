@@ -37,6 +37,8 @@ export const auditView = (d: AssignmentDto) => ({
   schedule: d.schedule,
   timing: d.timing,
   assigneeIds: d.assignees.map((u) => u.id),
+  auditorUserId: d.auditor?.id ?? null,
+  reviewerUserId: d.reviewer?.id ?? null,
   status: d.status,
 });
 
@@ -83,6 +85,7 @@ export class AssignmentsService {
     this.rules.window(a, input.timing, shift);
     const assigneeIds = [...new Set(input.assigneeIds)];
     await this.rules.assignees(input.siteId, assigneeIds);
+    await this.rules.auditorAndReviewer(input, assigneeIds);
     this.rules.nonEmpty(input.schedule, input.timing, shift, await this.writer.tenantTimezone());
 
     const { tenantId } = this.db.context();
@@ -98,6 +101,8 @@ export class AssignmentsService {
         schedule: normaliseSchedule(input.schedule),
         timing: input.timing,
         shiftId: input.timing.mode === 'shift' ? input.timing.shiftId : null,
+        auditorUserId: input.auditorUserId ?? null,
+        reviewerUserId: input.reviewerUserId ?? null,
         createdByUserId: actor.userId,
         createdByPlatformAdminId: actor.platformAdminId,
       })
@@ -133,6 +138,13 @@ export class AssignmentsService {
     // Only added people are checked: a stored assignee who has since left the site or been deactivated can be kept or removed.
     const addedIds = assigneeIds.filter((uid) => !currentIds.includes(uid));
     if (addedIds.length) await this.rules.assignees(row.siteId, addedIds);
+    // Changing only the auditor or reviewer never regenerates runs: it is not schedule, timing or people.
+    const auditorUserId = input.auditorUserId === undefined ? row.auditorUserId : input.auditorUserId;
+    const reviewerUserId = input.reviewerUserId === undefined ? row.reviewerUserId : input.reviewerUserId;
+    await this.rules.auditorAndReviewer(
+      { auditorUserId: auditorUserId !== row.auditorUserId ? auditorUserId : null, reviewerUserId: reviewerUserId !== row.reviewerUserId || assigneesChanged ? reviewerUserId : null },
+      assigneeIds,
+    );
 
     const tx = this.db.tx();
     await tx
@@ -142,6 +154,8 @@ export class AssignmentsService {
         schedule: normaliseSchedule(schedule),
         timing,
         shiftId: timing.mode === 'shift' ? timing.shiftId : null,
+        auditorUserId,
+        reviewerUserId,
         revision: row.revision + 1,
         updatedAt: new Date(),
       })
@@ -253,6 +267,8 @@ export class AssignmentsService {
           select json_agg(json_build_object('id', u.id, 'fullName', u.full_name) order by u.full_name, u.id)
           from assignment_assignees aa join users u on u.id = aa.user_id
           where aa.assignment_id = "assignments"."id"), '[]'::json)`,
+        auditor: sql<{ id: string; fullName: string } | null>`(select json_build_object('id', u.id, 'fullName', u.full_name) from users u where u.id = "assignments"."auditor_user_id")`,
+        reviewer: sql<{ id: string; fullName: string } | null>`(select json_build_object('id', u.id, 'fullName', u.full_name) from users u where u.id = "assignments"."reviewer_user_id")`,
       })
       .from(assignments)
       .innerJoin(checklists, eq(checklists.id, assignments.checklistId))

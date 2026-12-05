@@ -239,8 +239,12 @@ export class ExecutionsService {
     await this.problems.rewrite(e, o, content, answers, receivedAt);
     if (inWindow) {
       const steps: Transition[] = [{ occurrenceId: o.id, from: o.status, to: 'completed', at: completedAt, reason: o.status === 'partial' ? 'late_sync' : null }];
+      // A run whose assignment has a reviewer waits for them first (point 24, 5 Dec 2026): it stays completed with the
+      // review pending, and only their confirmation sends it on to the audit queue.
+      const reviewer = await this.auditLookup.reviewerOf(o.id);
+      if (reviewer) await this.db.tx().update(executions).set({ reviewState: 'pending', reviewedByUserId: null, reviewedAt: null }).where(eq(executions.id, id));
       // SP8 Spec decision 10: a checklist that requires audit puts the run in the audit queue in the same transaction.
-      if (await this.auditLookup.requiresAudit(o.checklistId)) steps.push({ occurrenceId: o.id, from: 'completed', to: 'audit_pending', at: completedAt, system: true });
+      else if (await this.auditLookup.requiresAudit(o.checklistId)) steps.push({ occurrenceId: o.id, from: 'completed', to: 'audit_pending', at: completedAt, system: true });
       await this.writer.applyTransitions(steps);
     } else if (o.status !== 'partial') {
       await this.writer.applyTransitions([{ occurrenceId: o.id, from: o.status, to: 'partial', at: o.closesAt }]);

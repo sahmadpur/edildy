@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
     sites: { list: vi.fn() },
     siteTypes: { list: vi.fn().mockResolvedValue([]) },
     users: { list: vi.fn() },
+    roles: { list: vi.fn().mockResolvedValue([]) },
     shifts: { list: vi.fn() },
     assignments: { create: vi.fn(), update: vi.fn(), preview: vi.fn() },
   },
@@ -105,7 +106,7 @@ describe('AssignmentEditor', () => {
     expect(await screen.findByText(/08:00–10:00$/, { selector: 'li' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Təyinat göndər' }));
     await waitFor(() =>
-      expect(mocks.api.assignments.create).toHaveBeenCalledWith({ name: null, checklistId: 'c1', siteId: 'site1', assigneeIds: ['u1'], schedule: SCHEDULE, timing: TIMING }),
+      expect(mocks.api.assignments.create).toHaveBeenCalledWith({ name: null, checklistId: 'c1', siteId: 'site1', assigneeIds: ['u1'], schedule: SCHEDULE, timing: TIMING, auditorUserId: null, reviewerUserId: null }),
     );
     expect(onSaved).toHaveBeenCalledWith(detail());
   });
@@ -151,7 +152,7 @@ describe('AssignmentEditor', () => {
     await userEvent.type(name, 'Axşam');
     await userEvent.click(screen.getByRole('button', { name: 'Yadda saxla' }));
     await waitFor(() =>
-      expect(mocks.api.assignments.update).toHaveBeenCalledWith('a1', { revision: 3, name: 'Axşam', assigneeIds: ['u1'], schedule: SCHEDULE, timing: TIMING }),
+      expect(mocks.api.assignments.update).toHaveBeenCalledWith('a1', { revision: 3, name: 'Axşam', assigneeIds: ['u1'], schedule: SCHEDULE, timing: TIMING, auditorUserId: null, reviewerUserId: null }),
     );
   });
 

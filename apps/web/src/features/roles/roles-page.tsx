@@ -1,4 +1,4 @@
-import type { RoleDto } from '@edildy/contracts';
+import { type RoleDto, SYSTEM_ROLE_EXCLUDED } from '@edildy/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { LockIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -26,7 +26,9 @@ export function RolesPanel() {
   // Until the user picks one, the first role is open, so the page never starts on an empty editor.
   const selected: RoleDto | 'new' | null = picked ?? roles.data?.[0] ?? null;
   const setSelected = setPicked;
-  const held = new Set(me.permissions);
+  // Owner and admin do not audit but still grant audits.perform to other roles (point 10, 5 Dec 2026).
+  const myKey = me.role?.systemKey;
+  const held = new Set([...me.permissions, ...((myKey && SYSTEM_ROLE_EXCLUDED[myKey]) || [])]);
   const refresh = async () => {
     const list = await qc.fetchQuery({ queryKey: ['roles'], queryFn: api.roles.list, staleTime: 0 });
     if (selected && selected !== 'new') setSelected(list.find((r) => r.id === selected.id) ?? null);

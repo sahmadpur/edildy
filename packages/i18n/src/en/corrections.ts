@@ -1,6 +1,16 @@
 import web from './corrections-web.js';
 
 export default {
+  /** The assignment reviewer's step (owner feedback of 5 Dec 2026, point 24). */
+  review: {
+    pending: 'Awaiting review',
+    approvedBadge: 'Confirmed',
+    by: 'Reviewer: {{name}}',
+    approve: 'Confirm',
+    approveDescription: 'Confirm this run? If it needs an audit, it moves to the audit queue.',
+    approved: 'Run confirmed.',
+    reject: 'Reject',
+  },
   title: 'Corrections',
   kinds: { manual: 'Staff correction', rework: 'Worker correction' },
   original: 'Original',

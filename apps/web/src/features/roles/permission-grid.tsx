@@ -11,9 +11,11 @@ interface Props {
   onChange: (next: PermissionKey[]) => void;
   held: ReadonlySet<PermissionKey>;
   disabled: boolean;
+  /** Keys this role may never hold (audits.perform for owner and admin), left out of the grid. */
+  excluded?: readonly PermissionKey[];
 }
 
-export function PermissionGrid({ catalog, value, onChange, held, disabled }: Props) {
+export function PermissionGrid({ catalog, value, onChange, held, disabled, excluded = [] }: Props) {
   const { t } = useTranslation();
   const id = useId();
   return (
@@ -21,7 +23,7 @@ export function PermissionGrid({ catalog, value, onChange, held, disabled }: Pro
       {catalog.map((group) => (
         <fieldset key={group.group} className="grid gap-2 bg-card shadow-card rounded-xl p-3">
           <legend className="px-1 text-sm font-semibold">{t(`roles.groups.${group.group}`)}</legend>
-          {group.keys.map((key) => {
+          {group.keys.filter((key) => !excluded.includes(key)).map((key) => {
             const checked = value.includes(key);
             const cannotGrant = !held.has(key) && !checked;
             return (

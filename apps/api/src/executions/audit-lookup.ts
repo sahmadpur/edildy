@@ -22,6 +22,13 @@ export class AuditLookup {
     return r.rows[0]?.required ?? false;
   }
 
+  /** The reviewer of the run's assignment (owner feedback of 5 Dec 2026, point 24), or null when it has none. */
+  async reviewerOf(occurrenceId: string): Promise<string | null> {
+    const r = await this.db.tx().execute<{ reviewer: string | null }>(sql`
+      select a.reviewer_user_id as reviewer from occurrences o join assignments a on a.id = o.assignment_id where o.id = ${occurrenceId}`);
+    return r.rows[0]?.reviewer ?? null;
+  }
+
   /** The run's non-cancelled audit (at most one: audits_open_uq). */
   async openAudit(executionId: string): Promise<{ id: string; status: 'in_progress' | 'finished' } | null> {
     const [a] = await this.db

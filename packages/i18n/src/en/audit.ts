@@ -119,6 +119,8 @@ export default {
     'execution.sent_back': 'Inspection sent back for correction',
     'execution.send_back_withdrawn': 'Send-back withdrawn',
     'execution.resubmitted': 'Inspection resubmitted',
+    'execution.review_approved': 'Reviewer confirmed the run',
+    'execution.review_rejected': 'Reviewer rejected the run',
   },
   fields: {
     acceptedAt: 'Accepted',

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { CorrectAnswers } from '@/features/corrections/correct-answers';
 import { ReworkBanner } from '@/features/corrections/rework-banner';
 import { RunActions } from '@/features/corrections/run-actions';
+import { ReviewActions } from '@/features/corrections/review-actions';
 import { errorText } from '@/lib/errors';
 import { useFormatDateTime } from '@/lib/format';
 import { AnswersView } from './answers-view';
@@ -43,6 +44,7 @@ function CountedExecution({ summary, status }: { summary: ExecutionSummary; stat
     <div className="grid gap-4">
       <SummaryView summary={summary} detail={d} />
       {d && <ReworkBanner detail={d} />}
+      {d && !correcting && <ReviewActions detail={d} />}
       {d && !correcting && <RunActions status={status} detail={d} onCorrect={() => setCorrecting(true)} />}
       {d && correcting ? (
         // Keyed by the revision: an ANSWERS_CONFLICT reload starts the edit over from the newest answers.
@@ -100,6 +102,11 @@ function SummaryView({ summary, detail }: { summary: ExecutionSummary; detail?: 
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={executionStateVariant(summary.state)}>{t(`executions.states.${summary.state}`)}</Badge>
         {summary.late && <Badge variant="destructive">{t('executions.flags.late')}</Badge>}
+        {summary.review && (
+          <Badge variant={summary.review.state === 'pending' ? 'warning' : 'default'} title={t('corrections.review.by', { name: summary.review.reviewer.fullName })}>
+            {summary.review.state === 'pending' ? t('corrections.review.pending') : t('corrections.review.approvedBadge')}
+          </Badge>
+        )}
         {summary.clockSuspect && <Badge variant="outline">{t('executions.flags.clockSuspect')}</Badge>}
         {summary.mediaPending > 0 && <Badge variant="outline">{t('executions.flags.mediaPending', { count: summary.mediaPending })}</Badge>}
         {detail?.corrected && <Badge variant="outline">{t('corrections.corrected')}</Badge>}

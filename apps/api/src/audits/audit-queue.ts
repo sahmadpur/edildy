@@ -34,6 +34,14 @@ type QueueRow = {
 const isoOf = (v: string | null): string | null => (v === null ? null : new Date(v).toISOString());
 
 /** GET /audits (Spec decision 13): one row per counted execution, with its non-cancelled audit; keyset pages. */
+/**
+ * True when the user may audit an occurrence's run: its assignment names no auditor, names them, or names someone who is
+ * no longer active (then any auditor may). For SQL over `occurrences`.
+ */
+export const assignedAuditorAllows = (userId: string): SQL => sql`not exists (
+  select 1 from assignments asg join users au_u on au_u.id = asg.auditor_user_id
+  where asg.id = ${occurrences.assignmentId} and au_u.status = 'active' and au_u.id <> ${userId})`;
+
 @Injectable()
 export class AuditQueueQuery {
   constructor(
@@ -47,6 +55,9 @@ export class AuditQueueQuery {
     switch (q.queue) {
       case 'waiting':
         conds.push(sql`${occurrences.status} = 'audit_pending' and au.id is null`);
+        // An auditor sees the runs of assignments that name them, or name nobody, or name someone no longer active
+        // (owner feedback of 5 Dec 2026, point 10). Others reading the queue (reports) see every waiting run.
+        if (a && a.permissions.has('audits.perform')) conds.push(assignedAuditorAllows(a.userId));
         if (q.cursor) {
           conds.push(sql`(x.completed_at, ${occurrences.id}) > (select cx.completed_at, cx.occurrence_id from executions cx where cx.occurrence_id = ${q.cursor} and cx.state <> 'rejected')`);
         }

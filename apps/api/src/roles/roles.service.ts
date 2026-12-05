@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { type FeatureKey, PERMISSION_GROUPS, type PermissionCatalog, type PermissionKey, permissionsOffered, type RoleDto } from '@edildy/contracts';
+import { type FeatureKey, PERMISSION_GROUPS, type PermissionCatalog, type PermissionKey, permissionsOffered, type RoleDto, allowedFor, SYSTEM_ROLE_EXCLUDED } from '@edildy/contracts';
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import { AppError } from '../common/app-error';
 import type { Principal } from '../common/request';
@@ -10,7 +10,9 @@ import type { CreateRoleDto, SetRolePermissionsDto, UpdateRoleDto } from './dto'
 import { loadRolePermissions } from './permission-resolver';
 
 export function assertNoEscalation(p: Principal, permissions: readonly PermissionKey[]): void {
-  if (permissions.some((k) => !p.permissions.has(k))) throw new AppError('ROLE_ESCALATION');
+  // Owner and admin lack audits.perform only because they may not audit (point 10, 5 Dec 2026); they still grant it.
+  const grantable = (k: PermissionKey) => p.permissions.has(k) || (p.systemRoleKey !== null && SYSTEM_ROLE_EXCLUDED[p.systemRoleKey]?.includes(k));
+  if (permissions.some((k) => !grantable(k))) throw new AppError('ROLE_ESCALATION');
 }
 
 const SCOPE_RANK = { all: 3, site_subtree: 2, subordinates: 2, own: 1 } as const;
@@ -82,7 +84,8 @@ export class RolesService {
     const existing = await this.find(id);
     if (!existing.editable) throw new AppError('ROLE_NOT_EDITABLE');
     await this.assertCanEdit(p, existing);
-    const permissions = [...new Set(input.permissions)];
+    // The admin role cannot be given audits.perform (point 10, 5 Dec 2026); a key it may not hold is dropped.
+    const permissions = allowedFor(existing.systemKey, [...new Set(input.permissions)]);
     assertNoEscalation(p, permissions);
     const before = await loadRolePermissions(tx, existing);
     await tx.delete(rolePermissions).where(eq(rolePermissions.roleId, id));

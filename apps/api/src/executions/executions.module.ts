@@ -1,3 +1,4 @@
+import { ReviewController } from './review.controller';
 import { Module } from '@nestjs/common';
 import { PlatformTenantInterceptor } from '../checklists/platform-tenant.interceptor';
 import { NotificationsModule } from '../notifications/notifications.module';
@@ -29,7 +30,7 @@ import { SyncService } from './sync.service';
 /** Sub-projects 4 and 8: execution, evidence, problems and corrections. Depends on scheduling, never the other way round. */
 @Module({
   imports: [PlatformModule, SchedulingModule, TasksModule, NotificationsModule, ProblemReportsModule],
-  controllers: [ExecutionsController, MediaController, ProblemsController, SyncController, TenantCorrectionsController, PlatformTenantCorrectionsController],
+  controllers: [ExecutionsController, MediaController, ProblemsController, SyncController, TenantCorrectionsController, PlatformTenantCorrectionsController, ReviewController],
   providers: [
     ExecutionsService,
     ExecutionQueries,

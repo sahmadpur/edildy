@@ -18,7 +18,8 @@ import {
   type SendAuditReportParams,
   statusAfterAuditCancel,
 } from '@edildy/contracts';
-import { and, asc, count, eq, getTableColumns, inArray, isNull } from 'drizzle-orm';
+import { and, asc, count, eq, getTableColumns, inArray, isNull, sql } from 'drizzle-orm';
+import { assignedAuditorAllows } from './audit-queue';
 import { actorColumns } from '../checklists/actor';
 import { AppError } from '../common/app-error';
 import { Clock } from '../common/clock';
@@ -72,6 +73,12 @@ export class AuditsService {
     const existing = await this.auditLookup.openAudit(e.id);
     if (existing) throw new AppError('AUDIT_EXISTS', { details: { auditId: existing.id } });
     if (!canStartAudit({ status: o.status, executionState: e.state }, false)) throw new AppError('EXECUTION_NOT_CORRECTABLE');
+    // The assignment's reviewer confirms the run first (point 24), and only its named auditor may audit it (point 10).
+    if (e.reviewState === 'pending') throw new AppError('EXECUTION_NOT_CORRECTABLE');
+    if (a) {
+      const r = await tx.execute<{ allowed: boolean }>(sql`select ${assignedAuditorAllows(a.userId)} as allowed from occurrences where occurrences.id = ${o.id}`);
+      if (!r.rows[0]?.allowed) throw new AppError('FORBIDDEN');
+    }
     const actor = actorColumns(this.db);
     const [row] = await tx
       .insert(audits)
