@@ -106,7 +106,7 @@ describe('TaskDrawer', () => {
     expect(instructions).toHaveTextContent('Rezini dəyişin.');
     expect(within(instructions).getByRole('button', { name: 'Bax: Foto' })).toBeInTheDocument();
     const first = within(drawer).getByRole('listitem', { name: 'Cavab 1' });
-    for (const text of ['Hazırdır', 'Geri qaytarılıb', 'Yoxlayanın şərhi: Foto bulanıqdır', 'Leyla Quliyeva']) expect(first).toHaveTextContent(text);
+    for (const text of ['Hazırdır', 'Geri qaytarılıb', 'Təsdiqləyənin şərhi: Foto bulanıqdır', 'Leyla Quliyeva']) expect(first).toHaveTextContent(text);
     const second = within(drawer).getByRole('listitem', { name: 'Cavab 2' });
     expect(second).toHaveTextContent('Yenidən çəkdim');
     expect(within(second).getByRole('img', { name: 'Foto hələ yüklənməyib' })).toBeInTheDocument();

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createTestApp, type TestApp } from './app';
 import { completeRunOn, resubmit, startAudit } from './audit-fixtures';
 import { answersBody, executionRow, executionWorld, statusOf } from './execution-fixtures';
@@ -14,6 +14,7 @@ describe('assignment auditor and reviewer', () => {
   beforeAll(async () => {
     t = await createTestApp({}, { clock });
   });
+  beforeEach(() => clock.set(MONDAY_0800));
   afterAll(() => t.close());
 
   async function world() {
@@ -73,5 +74,22 @@ describe('assignment auditor and reviewer', () => {
     expect((await startAudit(other.api, executionId)).status).toBe(403);
     expect(((await other.api.get('/api/v1/audits?queue=waiting')).body.items as unknown[]).length).toBe(0);
     expect((await startAudit(auditor.api, executionId)).status).toBe(201);
+  });
+
+  it('owner reads the audit queue; a reviewer outside the site is refused; clearing the reviewer releases a waiting run', async () => {
+    const { w, reviewer } = await world();
+    expect((await w.owner.get('/api/v1/audits?queue=waiting')).status).toBe(200);
+    const elsewhere = await staffAt(t, w.s.tenantId, w.owner, 'manager', [w.otherSiteId], 'Başqa filial');
+    let revision = (await w.owner.get(`/api/v1/assignments/${w.assignmentId}`)).body.revision as number;
+    const far = await w.owner.put(`/api/v1/assignments/${w.assignmentId}`, { revision, reviewerUserId: elsewhere.id });
+    expect(far.body.error.fields).toEqual({ reviewerUserId: 'scheduling.issues.reviewerNotAtSite' });
+
+    const { occurrenceId, executionId } = await completeRunOn(t, clock, w, '2026-11-02');
+    expect((await executionRow(executionId)).review_state).toBe('pending');
+    revision = (await w.owner.get(`/api/v1/assignments/${w.assignmentId}`)).body.revision as number;
+    expect((await w.owner.put(`/api/v1/assignments/${w.assignmentId}`, { revision, reviewerUserId: null })).status).toBe(200);
+    expect((await executionRow(executionId)).review_state).toBeNull();
+    expect(await statusOf(occurrenceId)).toBe('audit_pending');
+    void reviewer;
   });
 });

@@ -242,7 +242,7 @@ export default {
     overdue: 'Gecikir',
     cancelled: 'Ləğv edilib',
     audit_pending: 'Audit gözləyir',
-    awaiting_review: 'Yoxlanış gözləyir',
+    awaiting_review: 'Təsdiq gözləyir',
     passed: 'Keçdi',
     failed: 'Keçmədi',
     critical: 'Kritik',
