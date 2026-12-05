@@ -19,6 +19,7 @@ export default {
   messages: 'Mesajlar',
   reports: 'Hesabatlar',
   faq: 'Tez-tez verilən suallar',
+  glossary: 'Lüğət',
   audits: 'Audit',
   logout: 'Çıxış',
   welcome: 'Xoş gəlmisiniz, {{name}}!',

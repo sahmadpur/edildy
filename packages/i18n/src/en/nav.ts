@@ -19,6 +19,7 @@ export default {
   messages: 'Messages',
   reports: 'Reports',
   faq: 'FAQ',
+  glossary: 'Glossary',
   audits: 'Audit',
   logout: 'Log out',
   welcome: 'Welcome, {{name}}!',
