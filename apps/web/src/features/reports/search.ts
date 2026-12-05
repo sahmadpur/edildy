@@ -24,6 +24,15 @@ export const PERIOD_CHOICES: readonly PeriodChoice[] = [...PERIOD_PRESETS, 'cust
 export const DEFAULT_PERIOD: PeriodPreset = 'last_30';
 export const DEFAULT_TAB: ReportKind = 'summary';
 export const DEFAULT_BUCKET: RunBucket = 'all';
+/**
+ * The run buckets Hesabatlar offers: Hamısı, the three Göstəricilər and Problemli (feedback 2026-11-15), then the
+ * single statuses. No "overdue" chip (2026-12-05): it sat beside Gecikən, which already holds those runs, under the
+ * same word. The API still takes the bucket; an old link with it opens on Hamısı.
+ */
+export const SHOWN_RUN_BUCKETS: readonly RunBucket[] = (() => {
+  const leading: readonly RunBucket[] = ['all', 'planned', 'completed', 'late', 'problems'];
+  return [...leading, ...RUN_BUCKETS.filter((b) => !leading.includes(b) && b !== 'overdue')];
+})();
 
 /**
  * The filters of `/reports` (spec §6.1–6.2). Absent means the default: the last 30 days, everything in the viewer's
@@ -84,7 +93,7 @@ export function reportsPageSearch(s: Record<string, unknown>): ReportsPageSearch
   return {
     ...reportSearch(s),
     ...(isOneOf(REPORT_KINDS, s.tab) ? { tab: s.tab } : {}),
-    ...(isOneOf(RUN_BUCKETS, s.bucket) ? { bucket: s.bucket } : {}),
+    ...(isOneOf(SHOWN_RUN_BUCKETS, s.bucket) ? { bucket: s.bucket } : {}),
     ...(isOneOf(PROBLEM_SEVERITIES, s.severity) ? { severity: s.severity } : {}),
     ...(isOneOf(RUN_AUDIT_STATES, s.auditState) ? { auditState: s.auditState } : {}),
   };

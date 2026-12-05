@@ -71,6 +71,11 @@ describe('reportsPageSearch', () => {
     });
   });
 
+  it('opens an old link to the removed "overdue" chip on Hamısı', () => {
+    expect(reportsPageSearch({ tab: 'runs', bucket: 'overdue' })).toEqual({ tab: 'runs' });
+    expect(reportsPageSearch({ tab: 'runs', bucket: 'missed' })).toEqual({ tab: 'runs', bucket: 'missed' });
+  });
+
   it('keeps a valid audit state of the runs table and drops an unknown one', () => {
     expect(reportsPageSearch({ tab: 'runs', auditState: 'failed' })).toEqual({
       tab: 'runs',

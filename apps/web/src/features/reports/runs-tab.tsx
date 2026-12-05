@@ -2,7 +2,6 @@ import {
   isOpenEnded,
   type ReportFiltersQuery as ReportFilters,
   RUN_AUDIT_STATES,
-  RUN_BUCKETS,
   type RunAuditState,
   type RunBucket,
 } from '@edildy/contracts';
@@ -21,13 +20,10 @@ import { ChipGroup } from './chip-group';
 import { RunDrawer } from './drawers';
 import { percentText, runPeople } from './labels';
 import { useReportRuns } from './queries';
+import { SHOWN_RUN_BUCKETS } from './search';
 import { useLocale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { LoadingState, EmptyState } from '@/components/states';
-
-/** The bucket chips: Hamısı, the three Göstəricilər and Problemli (feedback 2026-11-15), then the single statuses. */
-const LEADING: readonly RunBucket[] = ['all', 'planned', 'completed', 'late', 'problems'];
-const BUCKET_CHIPS: readonly RunBucket[] = [...LEADING, ...RUN_BUCKETS.filter((b) => !LEADING.includes(b))];
 
 const COLUMNS = [
   'date',
@@ -68,7 +64,7 @@ export function RunsTab({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <ChipGroup
           label={t('reports.filters.bucket')}
-          options={BUCKET_CHIPS.map((b) => ({ value: b, label: t(`reports.buckets.${b}`) }))}
+          options={SHOWN_RUN_BUCKETS.map((b) => ({ value: b, label: t(`reports.buckets.${b}`) }))}
           value={bucket}
           onChange={onBucket}
         />

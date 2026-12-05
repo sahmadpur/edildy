@@ -47,14 +47,15 @@ describe('RunsTab', () => {
 
   it('switches the bucket with the chips', async () => {
     const onBucket = vi.fn();
-    renderWithRouter(<RunsTab filters={FILTERS} bucket="overdue" onBucket={onBucket} />);
+    renderWithRouter(<RunsTab filters={FILTERS} bucket="late" onBucket={onBucket} />);
     const chips = await screen.findByRole('group', { name: 'Yoxlamalar' });
-    expect(within(chips).getAllByRole('button').map((b) => b.textContent)).toEqual(['Hamısı', 'Planlanmış', 'Tamamlanan', 'Gecikən', 'Problemli', 'Gecikmiş', 'Yarımçıq', 'Buraxılmış', 'Davam edən']);
-    expect(within(chips).getByRole('button', { name: 'Gecikmiş' })).toHaveAttribute('aria-pressed', 'true');
+    // No "Gecikmiş" chip beside Gecikən (2026-12-05).
+    expect(within(chips).getAllByRole('button').map((b) => b.textContent)).toEqual(['Hamısı', 'Planlanmış', 'Tamamlanan', 'Gecikən', 'Problemli', 'Yarımçıq', 'Buraxılmış', 'Davam edən']);
+    expect(within(chips).getByRole('button', { name: 'Gecikən' })).toHaveAttribute('aria-pressed', 'true');
     expect(within(chips).getByRole('button', { name: 'Hamısı' })).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(within(chips).getByRole('button', { name: 'Buraxılmış' }));
     expect(onBucket).toHaveBeenCalledWith('missed');
-    await waitFor(() => expect(mocks.api.reports.runs).toHaveBeenCalledWith({ ...FILTERS, bucket: 'overdue' }));
+    await waitFor(() => expect(mocks.api.reports.runs).toHaveBeenCalledWith({ ...FILTERS, bucket: 'late' }));
   });
 
   it('loads the next page with the cursor and stops on the last one', async () => {
