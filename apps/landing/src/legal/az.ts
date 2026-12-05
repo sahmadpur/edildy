@@ -1,7 +1,7 @@
 import type { LegalTexts } from './types';
 
 export default {
-  updatedOn: '11 noyabr 2026',
+  updatedOn: '5 dekabr 2026',
   privacy: {
     intro: [
       'Bu siyasət Edildy-nin hansı fərdi məlumatları topladığını, nə üçün topladığını, kimlə paylaşdığını və bununla bağlı hansı hüquqlarınız olduğunu izah edir. Siyasət edildy.com saytına, admin.edildy.com veb tətbiqinə və iOS və Android üçün Edildy mobil tətbiqinə aiddir.',
@@ -38,7 +38,7 @@ export default {
               'Texniki məlumatlar: giriş sessiyalarınızın IP ünvanı və brauzer ya cihaz məlumatı (user agent); xidmətdəki əməliyyatların jurnalı — hansı istifadəçi nə etdi, nə vaxt və vebdən, yoxsa mobil tətbiqdən; server jurnalları.',
             ],
           },
-          'edildy.com saytı sizdən fərdi məlumat istəmir. O, yalnız seçdiyiniz dili öz brauzerinizin yaddaşında xatırlayır. Bizə e-poçt yazsanız, ünvanınızdan və məktubunuzdan yalnız cavab vermək üçün istifadə edirik.',
+          'edildy.com saytı fərdi məlumatı yalnız pilot sorğusu formasında istəyir: adınız, şirkətiniz, e-poçt ünvanınız, ölkəniz və əlavə etsəniz, telefon nömrəniz, komandanın ölçüsü və mesajınız. Onları öz poçt qutumuza göndəririk və yalnız cavab vermək və pilotu müzakirə etmək üçün istifadə edirik. Bundan başqa sayt yalnız seçdiyiniz dili öz brauzerinizin yaddaşında xatırlayır. Bizə e-poçt yazsanız, ünvanınızdan və məktubunuzdan yalnız cavab vermək üçün istifadə edirik.',
         ],
       },
       {

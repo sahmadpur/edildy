@@ -96,7 +96,7 @@ describe('legal pages', () => {
     const html = await renderLegal('en', 'privacy');
     expect(html).toContain('<html lang="en"');
     expect(html).toContain(en.landing.legal.privacyTitle);
-    expect(html).toContain('Last updated: 11 November 2026');
+    expect(html).toContain('Last updated: 5 December 2026');
     for (const s of LEGAL.en.privacy.sections) {
       expect(html).toContain(`id="${s.id}"`);
       expect(html).toContain(`href="#${s.id}"`);
@@ -121,7 +121,7 @@ describe('legal pages', () => {
     const html = await renderLegal('az', 'terms');
     expect(html).toContain('<html lang="az"');
     expect(html).toContain(az.landing.legal.termsTitle);
-    expect(html).toContain('Son yenilənmə: 11 noyabr 2026');
+    expect(html).toContain('Son yenilənmə: 5 dekabr 2026');
     expect(html).toContain('Azərbaycan Respublikasının');
   });
 

@@ -111,19 +111,20 @@ const others = COUNTRY_CODES.filter((c) => c !== PILOT_FIRST_COUNTRY)
       for (const el of form.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
     };
 
-    // Every pilot button: a mailto link without JavaScript, the dialog with it.
-    for (const a of document.querySelectorAll<HTMLElement>('[data-pilot-open]')) {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        opener = a;
-        if (!done.hidden) {
-          form.reset();
-          reset();
-        }
-        dialog.showModal();
-        form.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
-      });
-    }
+    // Every pilot button: a mailto link without JavaScript, the dialog with it. One listener on the document, so a
+    // button the kit adds or moves later (the phone menu) opens it too.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element | null)?.closest<HTMLElement>('[data-pilot-open]');
+      if (!a || dialog.open) return;
+      e.preventDefault();
+      opener = a;
+      if (!done.hidden) {
+        form.reset();
+        reset();
+      }
+      dialog.showModal();
+      form.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+    });
     for (const b of dialog.querySelectorAll('[data-pilot-close]')) b.addEventListener('click', () => dialog.close());
     // A click on the dim backdrop (the dialog element itself, outside the panel) closes it too.
     dialog.addEventListener('click', (e) => {
