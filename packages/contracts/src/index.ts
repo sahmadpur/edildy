@@ -39,3 +39,4 @@ export * from './reports.js';
 export * from './audit-logic.js';
 export * from './corrections.js';
 export * from './audits.js';
+export * from './pilot-requests.js';

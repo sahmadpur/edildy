@@ -20,6 +20,13 @@ const configSchema = z.object({
   RL_LOGIN_IP_PER_MIN: z.coerce.number().int().min(1).default(20),
   RL_LOGIN_ACCOUNT_PER_MIN: z.coerce.number().int().min(1).default(10),
   RL_FORGOT_IP_PER_HOUR: z.coerce.number().int().min(1).default(10),
+  /** Pilot requests from the landing page's form, per client IP. */
+  RL_PILOT_IP_PER_HOUR: z.coerce.number().int().min(1).default(5),
+  /**
+   * Where the landing page's pilot requests are mailed. Optional so a server without it still starts (an empty value
+   * counts as unset); until it is set, the form answers with an error and the API logs it.
+   */
+  PILOT_REQUEST_EMAIL: z.preprocess((v) => (v === '' ? undefined : v), z.email().optional()),
   /** Start pg-boss workers (spec §5). Tests turn it off and call OccurrenceJobs directly. */
   JOBS_ENABLED: z.stringbool().default(true),
   /** Register the cron schedules. Off for tests that start workers but must not touch other tenants. */

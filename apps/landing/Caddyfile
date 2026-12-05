@@ -27,6 +27,11 @@
 	# /download/android, so a new version changes only this line. 302, so browsers never cache an old version.
 	redir /download/android https://github.com/sahmadpur/edildy/releases/download/android-v0.1.3/edildy-0.1.3.apk 302
 
+	# English moved from /en/ to the root (Azerbaijani is now /az/). Old links, store listings among them, keep working.
+	redir /en / 301
+	@en path_regexp en ^/en(/.*)$
+	redir @en {re.en.1} 301
+
 	# Each page is a folder with an index.html (trailingSlash: 'always'), so /en → /en/ → /en/index.html.
 	file_server
 }

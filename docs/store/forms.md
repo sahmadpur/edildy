@@ -41,7 +41,7 @@ Tick these data types. For each one, answer: used for **App Functionality** only
 ### App Review Information → Notes
 Paste this text:
 ```
-Edildy is a business (B2B) app. Organisations sign a contract with Edildy, and their administrators create accounts for their staff and field workers in the Edildy web app (https://admin.edildy.com). There is no public sign-up and there are no in-app purchases; organisations are billed directly under separate contracts (guideline 3.1.3(c), enterprise services). Because accounts are created by the organisation, not by the user, account deletion is handled by the organisation's administrator or by e-mailing hello@edildy.com (see https://edildy.com/en/privacy/).
+Edildy is a business (B2B) app. Organisations sign a contract with Edildy, and their administrators create accounts for their staff and field workers in the Edildy web app (https://admin.edildy.com). There is no public sign-up and there are no in-app purchases; organisations are billed directly under separate contracts (guideline 3.1.3(c), enterprise services). Because accounts are created by the organisation, not by the user, account deletion is handled by the organisation's administrator or by e-mailing hello@edildy.com (see https://edildy.com/privacy/).
 
 Demo login (field-worker account in a demo organisation with sample data). The login screen opens on the worker login:
 - Organisation code: <ORG CODE>
@@ -59,7 +59,7 @@ Also fill in the **Sign-in information** fields. They hold only one username and
 ## Google Play Console → App content
 
 ### Privacy policy
-`https://edildy.com/privacy/`
+`https://edildy.com/privacy/` (English, the site's default; Azerbaijani is `https://edildy.com/az/privacy/`)
 
 ### App access
 Choose **All or some functionality is restricted** → **Add instructions**:

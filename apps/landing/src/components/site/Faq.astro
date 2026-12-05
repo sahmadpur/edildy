@@ -16,7 +16,7 @@ const rest = [t.q2, t.q3, t.q4, t.q5];
       <div class="span-5 stack-4 faq-head">
         <h2 id="faq-h">{t.title}</h2>
         <p class="t-lead">{t.lead}</p>
-        <p><a class="link" href={`mailto:${strings(lang).footer.email}`}>{t.email}</a></p>
+        <p><a class="link" href={`mailto:${strings(lang).footer.email}`} data-testid="faq-pilot" data-pilot-open aria-haspopup="dialog" aria-controls="pilot">{t.email}</a></p>
       </div>
       <div class="faq span-6 start-7">
         {

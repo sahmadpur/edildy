@@ -16,6 +16,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@edildy/brand": "workspace:*",
+    "@edildy/contracts": "workspace:*",
     "@edildy/i18n": "workspace:*",
     "astro": "^7.4.0"
   },

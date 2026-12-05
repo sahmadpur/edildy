@@ -13,8 +13,8 @@ Copy these into App Store Connect and Google Play Console. Character limits are 
 | App name | **Edildy** |
 | Support URL | https://edildy.com/ |
 | Marketing URL | https://edildy.com/ |
-| Privacy policy URL | https://edildy.com/privacy/ (az), https://edildy.com/en/privacy/, https://edildy.com/ru/privacy/ |
-| Terms of use | https://edildy.com/terms/ |
+| Privacy policy URL | https://edildy.com/privacy/ (en), https://edildy.com/az/privacy/, https://edildy.com/ru/privacy/ |
+| Terms of use | https://edildy.com/terms/ (en), https://edildy.com/az/terms/, https://edildy.com/ru/terms/ |
 | Contact e-mail | hello@edildy.com |
 | Category | App Store: **Business** (secondary: **Productivity**). Google Play: **Business** |
 | Price | Free (organisations are billed under separate contracts; there are no in-app purchases) |

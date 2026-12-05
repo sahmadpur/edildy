@@ -51,7 +51,7 @@ App Store Connect → **App Information**:
 
 ### 1.3 Privacy
 App Store Connect → **App Privacy**:
-- **Privacy Policy URL**: `https://edildy.com/en/privacy/` (en) and `https://edildy.com/ru/privacy/` (ru).
+- **Privacy Policy URL**: `https://edildy.com/privacy/` (en) and `https://edildy.com/ru/privacy/` (ru). English is the site's default since 5 Dec 2026; the old `/en/` links redirect (301) to the root, and Azerbaijani is at `/az/privacy/`.
 - **Data collection**: answer as in forms.md, then **Publish**.
 
 ### 1.4 Pricing and availability

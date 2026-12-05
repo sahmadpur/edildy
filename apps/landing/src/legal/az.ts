@@ -1,7 +1,7 @@
 import type { LegalTexts } from './types';
 
 export default {
-  updatedOn: '11 noyabr 2026',
+  updatedOn: '5 dekabr 2026',
   privacy: {
     intro: [
       'Bu siyasət Edildy-nin hansı fərdi məlumatları topladığını, nə üçün topladığını, kimlə paylaşdığını və bununla bağlı hansı hüquqlarınız olduğunu izah edir. Siyasət edildy.com saytına, admin.edildy.com veb tətbiqinə və iOS və Android üçün Edildy mobil tətbiqinə aiddir.',
@@ -11,7 +11,7 @@ export default {
         id: 'who',
         title: 'Biz kimik',
         body: [
-          'Edildy icra vərəqələri, yoxlamalar və tapşırıqlar üçün xidmətdir: şirkətlər ondan əməkdaşlarının gördüyü işi təşkil etmək və yoxlamaq üçün istifadə edir. Xidməti fərdi proqramçı Sohrab Ahmadpur idarə edir (bundan sonra "Edildy", "biz").',
+          'Edildy icra vərəqləri, icralar və tapşırıqlar üçün xidmətdir: şirkətlər ondan əməkdaşlarının gördüyü işi təşkil etmək və yoxlamaq üçün istifadə edir. Xidməti fərdi proqramçı Sohrab Ahmadpur idarə edir (bundan sonra "Edildy", "biz").',
           'Məxfilik və fərdi məlumatlarla bağlı suallar üçün sohrab.ahmadpur@gmail.com ünvanına yazın. Digər məsələlər üçün: hello@edildy.com.',
         ],
       },
@@ -31,14 +31,14 @@ export default {
           {
             list: [
               'Hesab məlumatları: adınız, e-poçt ünvanınız (əməkdaşlar) və ya logininiz (sahə işçiləri), əlavə edilibsə telefon nömrəniz, rolunuz və icazələriniz, təşkilatınız, obyektləriniz və komandalarınız, dil və bildiriş seçimləriniz. Parollar və PIN-lər yalnız birtərəfli hash şəklində saxlanılır, onları heç kim, o cümlədən biz oxuya bilmirik.',
-              'İş məlumatları: iş zamanı qeyd etdikləriniz — icra vərəqəsinə cavablar, şərhlər, tapşırıqlar və növbələr, problem bildirişləri, audit nəticələri və düzəlişlər, həmçinin işin görüldüyü vaxt.',
-              'Foto və videolar: yalnız kamera ilə çəkdiyiniz və ya qalereyadan seçdiyiniz və yoxlama cavabına ya problem bildirişinə sübut kimi əlavə etdiyiniz fayllar. Mikrofon yalnız çəkdiyiniz videonun səsini yazmaq üçün istifadə olunur.',
+              'İş məlumatları: iş zamanı qeyd etdikləriniz — icra vərəqinə cavablar, şərhlər, tapşırıqlar və növbələr, problem bildirişləri, audit nəticələri və düzəlişlər, həmçinin işin görüldüyü vaxt.',
+              'Foto və videolar: yalnız kamera ilə çəkdiyiniz və ya qalereyadan seçdiyiniz və icra cavabına ya problem bildirişinə sübut kimi əlavə etdiyiniz fayllar. Mikrofon yalnız çəkdiyiniz videonun səsini yazmaq üçün istifadə olunur.',
               'Məkan: dəqiq məkanınız, yalnız problem bildirişi göndərdiyiniz və məkana icazə verdiyiniz zaman. O, həmin bildirişlə birlikdə saxlanılır (enlik, uzunluq, dəqiqlik və vaxt). Tətbiq arxa planda məkanınızı izləmir.',
               'Push bildirişlər: daxil olduğunuz hər cihaz üçün push tokeni; bildirişləri həmin cihaza çatdırmaq üçün istifadə olunur. Hesabdan çıxanda silinir.',
               'Texniki məlumatlar: giriş sessiyalarınızın IP ünvanı və brauzer ya cihaz məlumatı (user agent); xidmətdəki əməliyyatların jurnalı — hansı istifadəçi nə etdi, nə vaxt və vebdən, yoxsa mobil tətbiqdən; server jurnalları.',
             ],
           },
-          'edildy.com saytı sizdən fərdi məlumat istəmir. O, yalnız seçdiyiniz dili öz brauzerinizin yaddaşında xatırlayır. Bizə e-poçt yazsanız, ünvanınızdan və məktubunuzdan yalnız cavab vermək üçün istifadə edirik.',
+          'edildy.com saytı fərdi məlumatı yalnız pilot sorğusu formasında istəyir: adınız, şirkətiniz, e-poçt ünvanınız, ölkəniz və əlavə etsəniz, telefon nömrəniz, komandanın ölçüsü və mesajınız. Onları öz poçt qutumuza göndəririk və yalnız cavab vermək və pilotu müzakirə etmək üçün istifadə edirik. Bundan başqa sayt yalnız seçdiyiniz dili öz brauzerinizin yaddaşında xatırlayır. Bizə e-poçt yazsanız, ünvanınızdan və məktubunuzdan yalnız cavab vermək üçün istifadə edirik.',
         ],
       },
       {
@@ -120,7 +120,7 @@ export default {
             ],
           },
           'Hesabı müraciətdən sonra 30 gün ərzində silirik.',
-          'Nə saxlanıla bilər: təşkilatınızın saxlamalı olduğu qeydlər, məsələn tamamlanmış yoxlamalar və auditlər, təşkilatın ehtiyaclarına və qanuni öhdəliklərinə uyğun olaraq anonimləşdirilmiş və ya sizin adınızla təşkilatın tarixçəsində qala bilər. Ehtiyat nüsxələrdəki kopyalar nüsxələr yeniləndikcə yox olur.',
+          'Nə saxlanıla bilər: təşkilatınızın saxlamalı olduğu qeydlər, məsələn tamamlanmış icralar və auditlər, təşkilatın ehtiyaclarına və qanuni öhdəliklərinə uyğun olaraq anonimləşdirilmiş və ya sizin adınızla təşkilatın tarixçəsində qala bilər. Ehtiyat nüsxələrdəki kopyalar nüsxələr yeniləndikcə yox olur.',
           'Bütün məlumatlarının silinməsini istəyən təşkilat da eyni qaydada müraciət edə bilər. Mobil tətbiqdə hesabdan çıxmaq oflayn məlumatları və giriş tokenini həmin cihazdan dərhal silir.',
         ],
       },
@@ -150,7 +150,7 @@ export default {
         id: 'service',
         title: 'Xidmət',
         body: [
-          'Edildy biznes müştərilər üçün icra vərəqələri, yoxlamalar və tapşırıqlar xidmətidir və onu Sohrab Ahmadpur idarə edir (bundan sonra "Edildy", "biz"). Xidməti hər təşkilatla bağlanan müqavilə əsasında göstəririk. İstifadəçilər xidmətə öz təşkilatları vasitəsilə çıxış əldə edir; açıq qeydiyyat yoxdur.',
+          'Edildy biznes müştərilər üçün icra vərəqləri, icralar və tapşırıqlar xidmətidir və onu Sohrab Ahmadpur idarə edir (bundan sonra "Edildy", "biz"). Xidməti hər təşkilatla bağlanan müqavilə əsasında göstəririk. İstifadəçilər xidmətə öz təşkilatları vasitəsilə çıxış əldə edir; açıq qeydiyyat yoxdur.',
           'Təşkilatla bağlanan müqavilə bu şərtlərdən fərqli bir şey nəzərdə tutursa, müqavilə tətbiq olunur.',
         ],
       },

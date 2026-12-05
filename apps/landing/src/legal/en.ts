@@ -1,7 +1,7 @@
 import type { LegalTexts } from './types';
 
 export default {
-  updatedOn: '11 November 2026',
+  updatedOn: '5 December 2026',
   privacy: {
     intro: [
       'This policy explains what personal data Edildy collects, why we collect it, who we share it with and what you can do about it. It covers the website edildy.com, the web app at admin.edildy.com and the Edildy mobile app for iOS and Android.',
@@ -38,7 +38,7 @@ export default {
               'Technical data: the IP address and browser or device details (user agent) of your login sessions; an activity log of actions in the service, recording which user did what, when, and whether from the web or the mobile app; and server logs.',
             ],
           },
-          'The website edildy.com does not ask for personal data. It only remembers the language you chose, in your own browser\'s storage. If you write to us by e-mail, we use your address and message only to reply.',
+          'The website edildy.com asks for personal data only in the pilot request form: your name, company, e-mail address, country and, if you add them, your phone number, team size and message. We send them to our own mailbox and use them only to reply and discuss a pilot. Otherwise the site only remembers the language you chose, in your own browser\'s storage. If you write to us by e-mail, we use your address and message only to reply.',
         ],
       },
       {

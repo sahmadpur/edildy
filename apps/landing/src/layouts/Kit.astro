@@ -5,7 +5,7 @@
  * `main > section` to whole screens, so the legal pages wrap their text in an <article> instead.
  */
 import '@fontsource-variable/ibm-plex-sans';
-import { absolute, type Language, LANGUAGES, localePath, strings } from '../lib/site';
+import { absolute, DEFAULT_LANGUAGE, type Language, LANGUAGES, localePath, strings } from '../lib/site';
 interface Props {
   lang: Language;
   /** The page's path without the locale prefix ('' for the home page, 'privacy/' ...). */
@@ -30,7 +30,7 @@ const ogLocale = { az: 'az_AZ', en: 'en_GB', ru: 'ru_RU' }[lang];
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
     {LANGUAGES.map((l) => <link rel="alternate" hreflang={l} href={absolute(localePath(l, path))} />)}
-    <link rel="alternate" hreflang="x-default" href={absolute(localePath('az', path))} />
+    <link rel="alternate" hreflang="x-default" href={absolute(localePath(DEFAULT_LANGUAGE, path))} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -88,13 +88,14 @@ const ogLocale = { az: 'az_AZ', en: 'en_GB', ru: 'ru_RU' }[lang];
     <link rel="modulepreload" href="/assets/moments/lib.js" />
     <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
     <script is:inline>
-      // A visitor who chose a language earlier lands on the root in it. Only on the root, only once per session, and
-      // never when a language was chosen by URL (a /en/ or /ru/ link). Everything else works without JavaScript.
+      // A visitor who chose a language earlier lands on the root in it. The root is English; Azerbaijani and Russian
+      // are /az/ and /ru/. Only on the root, only once per session, and never when a language was chosen by URL
+      // (an /az/ or /ru/ link). Everything else works without JavaScript.
       (function () {
         try {
           if (location.pathname !== '/' || sessionStorage.getItem('edildy.landing.redirected')) return;
           var l = localStorage.getItem('edildy.language');
-          if (l === 'en' || l === 'ru') {
+          if (l === 'az' || l === 'ru') {
             sessionStorage.setItem('edildy.landing.redirected', '1');
             location.replace('/' + l + '/' + location.search + location.hash);
           }

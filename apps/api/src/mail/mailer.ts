@@ -14,6 +14,8 @@ export interface MailMessage {
   to: string;
   subject: string;
   text: string;
+  /** Where a reply goes instead of MAIL_FROM, e.g. the person who sent a pilot request. */
+  replyTo?: string;
   /** SP8: the audit report PDF (spec §7.2). Nodemailer takes this shape as it is. */
   attachments?: MailAttachment[];
 }

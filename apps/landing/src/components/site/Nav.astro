@@ -68,7 +68,7 @@ const contact = `mailto:${t.footer.email}`;
         }
       </nav>
       <a class="nav__link" href={platformUrl('login')} data-testid="login">{n.login}</a>
-      <a class="btn btn--primary" href={contact}>{t.hero.primary}</a>
+      <a class="btn btn--primary" href={contact} data-testid="nav-pilot" data-pilot-open aria-haspopup="dialog" aria-controls="pilot">{t.hero.primary}</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label={n.menu}>
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
@@ -83,7 +83,7 @@ const contact = `mailto:${t.footer.email}`;
   for (const a of document.querySelectorAll<HTMLAnchorElement>('.lang-switch a[data-lang]')) {
     a.addEventListener('click', () => {
       try {
-        localStorage.setItem(LANGUAGE_STORAGE_KEY, a.dataset.lang ?? 'az');
+        localStorage.setItem(LANGUAGE_STORAGE_KEY, a.dataset.lang ?? 'en');
       } catch {
         // Storage blocked: the link still navigates.
       }

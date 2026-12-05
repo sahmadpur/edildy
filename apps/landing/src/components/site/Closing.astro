@@ -22,7 +22,7 @@ const contact = `mailto:${t.footer.email}`;
         <h2 id="close-h">{t.close.title}</h2>
         <p>{t.close.line}</p>
       </div>
-      <a class="btn btn--primary" href={contact}
+      <a class="btn btn--primary" href={contact} data-testid="close-pilot" data-pilot-open aria-haspopup="dialog" aria-controls="pilot"
         >{t.hero.primary}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"
           ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg
         ></a
