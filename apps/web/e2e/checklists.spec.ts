@@ -13,8 +13,8 @@ test('owner builds a checklist from a template, publishes v1 and v2, and v1 stay
   await page.getByRole('button', { name: 'Daxil ol' }).click();
   await expect(page.getByRole('heading', { name: 'Göstəricilər' })).toBeVisible();
 
-  // Create from a Edildy template: the Şablonlar tab of the Yoxlamalar page.
-  await page.getByRole('link', { name: 'Yoxlamalar' }).click();
+  // Create from a Edildy template: the Şablonlar tab of the İcralar page.
+  await page.getByRole('link', { name: 'İcralar' }).click();
   await page.getByRole('link', { name: 'Şablonlar' }).click();
   const card = page.locator('[data-slot="card"]', { hasText: 'Gündəlik təmizlik yoxlaması' });
   await card.getByRole('button', { name: 'İstifadə et' }).click();
