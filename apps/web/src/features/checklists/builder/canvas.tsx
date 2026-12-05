@@ -185,7 +185,6 @@ function SortableItem({ id, disabled, children }: { id: string; disabled: boolea
   const { t } = useTranslation();
   const s = useSortable({ id, disabled });
   const handle = disabled ? null : (
-    // eslint-disable-next-line react-hooks/refs -- dnd-kit ref callbacks are misread as ref reads
     <button type="button" className="text-muted-foreground cursor-grab touch-none" aria-label={t('checklists.builder.dragHandle')} {...s.attributes} {...s.listeners}>
       <GripVertical className="size-4" />
     </button>
