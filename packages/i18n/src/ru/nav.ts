@@ -19,6 +19,7 @@ export default {
   messages: 'Сообщения',
   reports: 'Отчёты',
   faq: 'Частые вопросы',
+  glossary: 'Словарь',
   audits: 'Аудит',
   logout: 'Выйти',
   welcome: 'Добро пожаловать, {{name}}!',

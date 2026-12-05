@@ -77,7 +77,7 @@ describe('AppShell', () => {
     const nav = within(await screen.findByRole('navigation', { name: 'Menyu' }));
     expect(nav.getAllByRole('button').map((b) => b.textContent)).toEqual(['Əsas', 'Əməliyyatlar', 'İdarəetmə', 'Digər']);
     // Problemlər sits right under Göstəricilər; Növbələr and Əməkdaşlar are administration; Audit is in Digər, last.
-    expect(nav.getAllByRole('link').map((l) => l.textContent)).toEqual(['Göstəricilər', 'Problemlər', 'Hesabatlar', 'İcralar', 'Əməkdaşlar', 'Növbələr', 'Parametrlər', 'Audit', 'Tez-tez verilən suallar']);
+    expect(nav.getAllByRole('link').map((l) => l.textContent)).toEqual(['Göstəricilər', 'Problemlər', 'Hesabatlar', 'İcralar', 'Əməkdaşlar', 'Növbələr', 'Parametrlər', 'Audit', 'Tez-tez verilən suallar', 'Lüğət']);
   });
 
   it('hides a group whose pages the user may not open', async () => {
